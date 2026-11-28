@@ -505,6 +505,8 @@ a.cl{color:inherit;text-decoration:none}a.cl:hover{text-decoration:underline}
 .tabbar{grid-template-columns:repeat(3,1fr)!important}@media(min-width:900px){.tabbar{width:380px}}
 
 .jump{position:sticky;top:var(--hdh,104px);z-index:15;padding:6px 0;background:light-dark(rgba(243,238,246,.92),rgba(16,0,20,.92));backdrop-filter:blur(8px)}.jump .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-inline:8px}.jump .in::-webkit-scrollbar{display:none}
+.jump button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.jump button{transition:background .15s,color .15s}}
 @media(min-width:1000px){.jump .in{max-width:1080px;margin-inline:auto;padding-inline:0}}.jump button{flex:none;font:700 13px Heebo,sans-serif;border:1px solid var(--hair);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
 .gls dt{font-weight:900;margin-top:10px}.gls dd{margin:2px 0 0;color:var(--soft);font-size:14px}
 
@@ -662,7 +664,19 @@ body.snapv .cdn{display:none}
 @media(min-width:900px){.lvstand{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .lvsi .p{font:900 15px Heebo,sans-serif;color:var(--soft)}.lvsi .nm{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lvsi .t{font:900 15px Heebo,sans-serif}.lvsi .g{font-size:11.5px;font-weight:800;color:light-dark(#00874a,#00ff87);text-align:left;line-height:1}
 .lvsi.hi{box-shadow:inset 0 0 0 2px light-dark(#00c46a,#00ff87)}
-.lvtl{margin-top:8px;border:0;background:none;color:var(--soft);font:700 13px Heebo,sans-serif;cursor:pointer;padding:6px 0}
+.lvsi[aria-expanded=true]{background:var(--ink);color:var(--bg)}.lvsi[aria-expanded=true] .p{color:inherit;opacity:.7}
+.lvsd{margin-top:8px;background:var(--card);border-radius:16px;padding:12px;box-shadow:inset 0 0 0 1px var(--hair)}
+@media (prefers-reduced-motion:no-preference){.lvsd:not([hidden]){animation:lvsdIn .18s ease-out}@keyframes lvsdIn{from{opacity:0;transform:translateY(-4px)}}}
+.lvsdh{display:flex;align-items:center;gap:2px;flex-wrap:wrap}.lvsdh b{font:900 19px Heebo,sans-serif}.lvsdm{font-size:13px;color:var(--soft);margin-inline-start:8px}
+.lvsdx{margin-inline-start:auto;width:32px;height:32px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.lvsdn{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.lvsdn>span{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border-radius:99px;padding:3px 10px;font-size:12.5px}.lvsdn .cdot{margin:0 0 0 2px}
+.lvsd h4{font:800 14px Heebo,sans-serif;margin:12px 0 6px}
+.lvsdp{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:5px}.lvsdp .lvpc{padding:6px}.lvsdp .lvpc>.shirt{width:26px;height:25px}
+.lvtag{font-size:10.5px;color:var(--soft)}.lvtag.solo{color:#e90052;font-weight:800}.lvtag .nw{white-space:nowrap;color:var(--ink);font-weight:700}
+.lvsdq{display:flex;flex-wrap:wrap;gap:4px}.lvsdk{font-size:11.5px;color:var(--soft);margin:4px 0 0}
+.lvsdl{display:inline-block;margin-top:10px;font:800 13.5px Heebo,sans-serif;color:var(--ink)}
+.lvhint{font-size:11.5px;color:var(--soft);margin:6px 0 0}
+.lvtl{margin-top:2px;border:0;background:none;color:var(--soft);font:700 13px Heebo,sans-serif;cursor:pointer;padding:6px 0}
 .lvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px;margin-top:8px}
 .lvgc{background:var(--card);border-radius:16px;padding:8px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:start}
 .lvgc.solo{background:linear-gradient(160deg,light-dark(#fff0f6,#3a0a26),var(--card) 70%)}
@@ -786,7 +800,14 @@ function jumpify(){meMark();navChrome();dekClamp();setTimeout(imgPrep,0);helloSh
   if(items.length<4)return;const lead=v.querySelector(':scope>section.band.lead');if(!lead)return;
   const nav=document.createElement('nav');nav.className='jump';nav.setAttribute('aria-label','קפיצה לחלק בעמוד');
   nav.innerHTML=`<div class="in">${items.map((it,k)=>`<button type="button" data-jump="${k}">${esc(it.t)}</button>`).join('')}</div>`;lead.after(nav);
-  nav.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const t=items[+b.dataset.jump].x,y=t.getBoundingClientRect().top+scrollY-($('apphd')?$('apphd').offsetHeight:110)-8;scrollTo({top:y,behavior:'smooth'});});}
+  const off=()=>($('apphd')?$('apphd').offsetHeight:110)+nav.offsetHeight+10,btns=[...nav.querySelectorAll('button')];
+  nav.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const t=items[+b.dataset.jump].x,y=t.getBoundingClientRect().top+scrollY-off()+2;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+  /* the section on screen lights up in the bar, and the bar scrolls to keep it visible */
+  if(window.__jspy)removeEventListener('scroll',window.__jspy);let cur=-1,raf=0;
+  const spy=()=>{raf=0;if(!nav.isConnected){removeEventListener('scroll',spy);return;}const o=off()+4;let k=-1;items.forEach((it,i)=>{if(it.x.getBoundingClientRect().top<=o)k=i;});
+    if(k===cur)return;cur=k;btns.forEach((b,i)=>{if(i===k)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});
+    if(k>=0){const b=btns[k],bx=nav.querySelector('.in');const br=b.getBoundingClientRect(),nr=bx.getBoundingClientRect();if(br.left<nr.left+8||br.right>nr.right-8)bx.scrollBy({left:br.left<nr.left+8?br.left-nr.left-24:br.right-nr.right+24,behavior:'smooth'});}};
+  window.__jspy=()=>{if(!raf)raf=requestAnimationFrame(spy);};addEventListener('scroll',window.__jspy,{passive:true});spy();}
 function shotify(){const iss=$('issue').textContent.replace(/^פסיכו פאנטזי · /,'');
   document.querySelectorAll('#view>section.band').forEach(sc=>{if(sc.classList.contains('cplan')||sc.classList.contains('lead')||sc.classList.contains('tabsec')||sc.querySelector(':scope>.in>.shothd'))return;const inn=sc.querySelector(':scope>.in');if(!inn)return;
     sc.querySelectorAll('.note').forEach(n=>{if(n.textContent.length>170&&!n.closest('details')){const d=document.createElement('details');d.className='how';d.innerHTML='<summary>איך זה מחושב?</summary>';n.replaceWith(d);d.appendChild(n);}});
@@ -2388,13 +2409,28 @@ function liveData(g){const M=liveModel(g),ms=MG(),N=ms.length,F=liveFix(g,M),I=l
   const groups=Object.values(gmap).map(G=>{G.ps.sort((a,b)=>a.f.t-b.f.t||b.p.pts-a.p.pts);if(G.o.length===N){G.dead=G.ps.filter(flat);G.ps=G.ps.filter(z=>!flat(z));}return G;})
     .sort((a,b)=>(a.o.length===N)-(b.o.length===N)||b.o.length-a.o.length||b.ps.length-a.ps.length);
   return {M,F,I,played,left,key,head,caps,moments,own,swing,need,race,groups,stillN:stillP.length,fin:F.filter(f=>f.st===2).length,now:F.filter(f=>f.st===1).length};}
+/* one coach, opened from the short table: who he still has, what he needs, who is around him */
+function lvCoachPanel(L,r){const ms=MG(),N=ms.length,m=r.m,F=L.F;
+  const mine=L.M.pl.filter(p=>p.mult[m.id]>0).map(p=>({p,f:F.find(f=>(f.h===p.team||f.a===p.team)&&f.st<2)})).filter(z=>z.f).sort((a,b)=>a.f.t-b.f.t);
+  const tile=({p,f})=>{const home=f.h===p.team,opp=home?f.a:f.h,st=ms.filter(x=>p.mult[x.id]>0).length,tag=st===1?'רק אצלו':st===N?'אצל כולם':`אצל ${st}/${N}`;
+    return `<div class="lvpc${f.st===1?' on':''}">${shirt(p.team,p.pos===1)}<div class="lvpi"><b>${nmb(p.name)}${p.mult[m.id]>=2?` <span class="lvcap">C${p.mult[m.id]===3?'<bdi dir="ltr">×3</bdi>':''}</span>`:''}</b><span class="lvpt">${f.st===1?`🔴 עכשיו · ${p.pts} נק׳`:`מול <bdi>${esc(opp)}</bdi> ${home?'(בית)':'(חוץ)'}`}</span><span class="lvtag${st===1?' solo':''}">${f.st===1?'':`<span class="nw">${esc(f.t.toLocaleString('he-IL',{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'}).replace(/^יום /,''))}</span> · `}${tag}</span></div></div>`;};
+  const nd=L.need.find(z=>z.m.id===m.id)||{up:[],dn:[]},ch=(q,cl)=>`<span class="lpc ${cl}">${nmb(q.p.name)}${q.c?'<b>C</b>':''}</span>`;
+  const below=L.M.rows.find(x=>x.above===r);
+  const near=[r.above?`<span>${r.gapUp?`<b><bdi dir="ltr">${r.gapUp}</bdi></b> מאחורי`:'שווה ל'}${cdot(r.above.m)}${esc(r.above.m.he)}</span>`:'<span><b>ראשון</b> בטבלה</span>',below?`<span>${below.gapUp?`<b><bdi dir="ltr">${below.gapUp}</bdi></b> לפני`:'שווה ל'}${cdot(below.m)}${esc(below.m.he)}</span>`:''].filter(Boolean).join('');
+  return `<div class="lvsdh">${cdot(m)}<b>${esc(m.he)}</b><span class="lvsdm">מקום ${r.pl} · ${r.tot} · <bdi dir="ltr">+${r.live}</bdi> במחזור</span><button type="button" class="lvsdx" data-lvsd-close aria-label="סגירה">×</button></div>
+    <div class="lvsdn">${near}${r.cap?`<span>קפטן: <bdi>${esc(r.cap.name)}</bdi> · ${r.capDone?`<b>${r.capPts}</b>`:'עוד לא שיחק'}</span>`:''}</div>
+    <h4>${mine.length?`נשארו לו ${mine.length}`:'סיים את המחזור'}</h4>${mine.length?`<div class="lvsdp">${mine.map(tile).join('')}</div>`:''}
+    ${nd.up.length||nd.dn.length?`<h4>מה הוא צריך</h4><div class="lvsdq">${nd.up.map(q=>ch(q,'up')).join('')}${nd.dn.map(q=>ch(q,'dn')).join('')}</div><p class="lvsdk">ירוק: שיעשו הרבה · ורוד: שלא יעשו כלום</p>`:''}
+    <a class="lvsdl" href="#coach-${m.slug}">לדף של ${esc(m.he)} ←</a>`;}
 function renderLive(g){
   const L=liveData(g),{M,F}=L,r1=M.rows[0],ms=MG();
   const rows=M.rows.map(r=>{const mv=r.prev-r.pos,capT=r.cap?`קפטן: <bdi>${esc(r.cap.name)}</bdi> · ${r.capDone?`<b>${r.capPts}</b>`:'עוד לא'}`:'';return `<tr><td class="pos">${r.pl}${mv?`<span class="mv ${mv>0?'up':'dn'}">${mv>0?'▲':'▼'}${Math.abs(mv)}</span>`:''}</td><td><a class="team" href="#coach-${r.m.slug}">${cdot(r.m)}${esc(r.m.he)}</a><div class="mgr">${capT}</div></td><td class="n"><span class="gw ${r===M.hiR&&r.live?'hi':''}">${r.live}</span></td><td class="n">${r.left.length}</td><td class="n tot">${r.tot}</td><td class="n">${r1.tot-r.tot?sg(-(r1.tot-r.tot)):'–'}</td></tr>`;}).join('');
   let h=`<section class="band lead lvlead"><div class="in"><p class="lvtop"><span class="lvdot" aria-hidden="true"></span>לייב · נגמרו ${L.fin} מתוך ${F.length} משחקים${L.now?` · ${L.now} עכשיו`:''}</p><h1>${esc(L.head)}</h1>
    ${shareRow('')}<p class="status" id="st" role="status"></p>
    ${(()=>{const bc=[...M.rows].filter(r=>r.cap&&r.capDone).sort((a,b)=>b.capPts-a.capPts)[0],lf=sum(M.rows.map(r=>r.left.length));return `<div class="lvst"><div><b>${M.avg.toFixed(1)}</b><span>ממוצע במחזור</span></div><div><b>${lf}</b><span>שחקנים שעוד לא שיחקו</span></div>${bc?`<div><b>${bc.capPts}</b><span>קפטן מוביל: <bdi>${esc(bc.cap.name)}</bdi></span></div>`:''}</div>`;})()}
-   <div class="lvstand" role="list" aria-label="הטבלה בקצרה">${M.rows.map(r=>`<a role="listitem" class="lvsi${r===M.hiR&&r.live?' hi':''}" href="#coach-${r.m.slug}"><span class="p">${r.pl}</span><span class="nm">${cdot(r.m)}${esc(r.m.he)}</span><span class="t">${r.tot}</span><span class="g">${r.live?`<bdi dir="ltr">+${r.live}</bdi>`:'0'}</span></a>`).join('')}</div>
+   <div class="lvstand" role="list" aria-label="הטבלה בקצרה">${M.rows.map(r=>`<a role="listitem" class="lvsi${r===M.hiR&&r.live?' hi':''}" href="#coach-${r.m.slug}" data-lvsd="${r.m.slug}" aria-expanded="false" aria-controls="lvsd"><span class="p">${r.pl}</span><span class="nm">${cdot(r.m)}${esc(r.m.he)}</span><span class="t">${r.tot}</span><span class="g">${r.live?`<bdi dir="ltr">+${r.live}</bdi>`:'0'}</span></a>`).join('')}</div>
+   <div class="lvsd" id="lvsd" hidden></div>${M.rows.map(r=>`<template data-lvsdt="${r.m.slug}">${lvCoachPanel(L,r)}</template>`).join('')}
+   <p class="lvhint">לחיצה על מאמן: מה נשאר לו ומה הוא צריך</p>
    <button type="button" class="lvtl" data-jump-to="lv-table">לטבלה המלאה ↓</button>
 </div></section>`;
   const tableSec=sec('lv-table','הטבלה בלייב',`<table class="lvt"><thead><tr><th>#</th><th>מאמן</th><th class="n">במחזור</th><th class="n">נשארו</th><th class="n">סה״כ</th><th class="n">פער</th></tr></thead><tbody>${rows}</tbody></table>
@@ -2902,6 +2938,10 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   addEventListener('touchstart',e=>{y0=scrollY<=0&&!$('ov').classList.contains('on')&&!document.body.classList.contains('sheet')?e.touches[0].clientY:null;dy=0;},{passive:true});
   addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);P.style.transform=`translate(-50%,${Math.min(dy,110)-50}px) rotate(${dy*3}deg)`;P.classList.toggle('go',dy>80);},{passive:true});
   addEventListener('touchend',()=>{if(y0==null)return;if(dy>80){P.classList.add('spin');buzz(15);location.reload();}else P.style.transform='';y0=null;},{passive:true});})();
+document.addEventListener('click',e=>{const c=e.target.closest('[data-lvsd-close]'),a=c?null:e.target.closest('a[data-lvsd]');if(!c&&!a)return;const P=$('lvsd');if(!P)return;e.preventDefault();
+  const slug=a?a.dataset.lvsd:null,open=!P.hidden&&P.dataset.for===slug;document.querySelectorAll('a[data-lvsd]').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(c||open){P.hidden=true;P.dataset.for='';return;}const t=document.querySelector(`template[data-lvsdt="${slug}"]`);if(!t)return;P.innerHTML='';P.appendChild(t.content.cloneNode(true));P.dataset.for=slug;P.hidden=false;a.setAttribute('aria-expanded','true');
+  const r=P.getBoundingClientRect();if(r.bottom>innerHeight-80)scrollBy({top:Math.min(r.top-140,r.bottom-innerHeight+100),behavior:'smooth'});});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jump-to]');if(!b)return;const t=$(b.dataset.jumpTo);if(!t)return;const j=document.querySelector('.jump');const y=t.getBoundingClientRect().top+scrollY-($('apphd')?$('apphd').offsetHeight:110)-(j?j.offsetHeight:0)-8;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
 /* a short tick on Android when something happens (iPhone browsers do not support vibration) */
 const buzz=(ms=10)=>{try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}};
