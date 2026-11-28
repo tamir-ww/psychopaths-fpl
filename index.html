@@ -504,7 +504,8 @@ tr.me>td:first-child{box-shadow:inset -4px 0 0 var(--yel)}
 a.cl{color:inherit;text-decoration:none}a.cl:hover{text-decoration:underline}
 .tabbar{grid-template-columns:repeat(3,1fr)!important}@media(min-width:900px){.tabbar{width:380px}}
 
-.jump{position:sticky;top:var(--hdh,104px);z-index:15;padding:6px 0;background:light-dark(rgba(243,238,246,.92),rgba(16,0,20,.92));backdrop-filter:blur(8px)}.jump .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-inline:8px}.jump .in::-webkit-scrollbar{display:none}.jump button{flex:none;font:700 13px Heebo,sans-serif;border:1px solid var(--hair);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.jump{position:sticky;top:var(--hdh,104px);z-index:15;padding:6px 0;background:light-dark(rgba(243,238,246,.92),rgba(16,0,20,.92));backdrop-filter:blur(8px)}.jump .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-inline:8px}.jump .in::-webkit-scrollbar{display:none}
+@media(min-width:1000px){.jump .in{max-width:1080px;margin-inline:auto;padding-inline:0}}.jump button{flex:none;font:700 13px Heebo,sans-serif;border:1px solid var(--hair);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
 .gls dt{font-weight:900;margin-top:10px}.gls dd{margin:2px 0 0;color:var(--soft);font-size:14px}
 
 .front.one{grid-template-columns:minmax(0,1fr)!important}
@@ -625,7 +626,7 @@ body.lvnow .navgw{position:relative}body.lvnow .navgw::after{content:"";position
 body.snapv .cdn{display:none}
 .lvtop{display:flex;align-items:center;gap:8px;margin:0 0 4px;font:800 14px Heebo,sans-serif;color:#e90052}
 .lvdot{width:9px;height:9px;border-radius:50%;background:#e90052;flex:none;animation:lvp 1.4s ease-in-out infinite}
-.lvlead h1{font-size:clamp(22px,5.4vw,34px);line-height:1.15;margin:2px 0 8px}
+#view .band.lead.lvlead h1{font-size:clamp(21px,5.6vw,30px);line-height:1.2;margin:2px 0 10px;letter-spacing:0}
 .lvt td,.lvt th{padding-block:7px}.lvt .mgr{font-size:12px}
 .lvleft{display:grid;gap:6px;padding:0 0 10px;font-size:14px}.lvlr b{margin-inline-end:6px}
 .lvsc{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:6px;margin:0 0 4px}
@@ -641,11 +642,27 @@ body.snapv .cdn{display:none}
 .lvcq .shirt{width:30px;height:28px;flex:none}.lvcq b{font-size:14px;line-height:1.2;overflow-wrap:anywhere}.lvcq>div{flex:1;min-width:0}.lvcq b{display:block;font-size:15px}.lvcq small{font-size:12px;color:var(--soft)}
 .lvcn{font:900 24px/1 Heebo,sans-serif;text-align:center;flex:none}.lvcn small{display:block;font:600 11px Heebo,sans-serif;color:var(--soft)}.lvcq.wait .lvcn small{font-size:12px}
 .lvmo{justify-content:flex-start}.lvmo>.shirt{width:34px;height:32px;flex:none}.lvmo>div{flex:1}
-.lvrace{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
-.lvrc{background:var(--card);border-radius:14px;padding:10px 12px;border-inline-start:4px solid #e90052}
-.lvrh{font-size:17px}.lvrh b{font-weight:900}.lvrh span{color:var(--soft);font-size:15px}.lvrh bdi{color:#e90052;font-weight:900;font-size:18px}
-.lvrs{margin:4px 0 6px;font-size:13.5px;line-height:1.45;color:var(--soft)}.lvrs b{color:var(--ink)}
-.lvrr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px;align-items:center;padding:4px 0}.lvrr>span{font-size:12.5px;font-weight:700;color:var(--soft)}.lvrr>div{display:flex;flex-wrap:wrap;gap:4px}.lvrr small{color:var(--soft);font-size:12.5px}
+.lvrace{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+.lvrc{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:4px;background:var(--card);border-radius:16px;padding:12px 10px}
+.rcol{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.rnm{font-size:16px;white-space:nowrap}.rnm b{font-weight:900}
+.rtot{font:900 24px/1.1 Heebo,sans-serif;margin-top:1px}
+.rleft{display:flex;flex-direction:column;align-items:center;gap:2px;margin:4px 0 8px}.rleft small{font-size:11.5px;color:var(--soft)}
+.rdots{display:flex;gap:2px}.rdots i{width:6px;height:6px;border-radius:50%;background:var(--hair)}.rdots i.on{background:var(--ink)}
+.rch{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.rpc{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+.rpc b{font:900 9px Heebo,sans-serif;background:#ffd400;color:#37003c;border-radius:99px;padding:1px 4px}
+.rnone{font-size:11.5px;color:var(--soft)}
+.rmid{display:flex;flex-direction:column;align-items:center;padding-top:8px}
+.rgap{font:900 30px/1 Heebo,sans-serif;color:#e90052}.rmid>small{font-size:11px;color:var(--soft)}
+.rneed{margin-top:8px;font-size:11px;color:var(--soft);text-align:center;line-height:1.2;background:var(--bg);border-radius:10px;padding:4px 6px}.rneed b{font:900 16px Heebo,sans-serif;color:var(--ink)}
+.lvstand{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:10px 0 0}
+.lvsi{display:grid;grid-template-columns:18px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:6px;padding:6px 10px;border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}
+.lvsi .p{grid-row:1/3}.lvsi .nm{grid-row:1/3}.lvsi .t{grid-column:3;grid-row:1;text-align:left}.lvsi .g{grid-column:3;grid-row:2}
+@media(min-width:900px){.lvstand{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.lvsi .p{font:900 15px Heebo,sans-serif;color:var(--soft)}.lvsi .nm{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lvsi .t{font:900 15px Heebo,sans-serif}.lvsi .g{font-size:11.5px;font-weight:800;color:light-dark(#00874a,#00ff87);text-align:left;line-height:1}
+.lvsi.hi{box-shadow:inset 0 0 0 2px light-dark(#00c46a,#00ff87)}
+.lvtl{margin-top:8px;border:0;background:none;color:var(--soft);font:700 13px Heebo,sans-serif;cursor:pointer;padding:6px 0}
 .lvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px;margin-top:8px}
 .lvgc{background:var(--card);border-radius:16px;padding:8px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;align-items:start}
 .lvgc.solo{background:linear-gradient(160deg,light-dark(#fff0f6,#3a0a26),var(--card) 70%)}
@@ -2374,18 +2391,18 @@ function liveData(g){const M=liveModel(g),ms=MG(),N=ms.length,F=liveFix(g,M),I=l
 function renderLive(g){
   const L=liveData(g),{M,F}=L,r1=M.rows[0],ms=MG();
   const rows=M.rows.map(r=>{const mv=r.prev-r.pos,capT=r.cap?`קפטן: <bdi>${esc(r.cap.name)}</bdi> · ${r.capDone?`<b>${r.capPts}</b>`:'עוד לא'}`:'';return `<tr><td class="pos">${r.pl}${mv?`<span class="mv ${mv>0?'up':'dn'}">${mv>0?'▲':'▼'}${Math.abs(mv)}</span>`:''}</td><td><a class="team" href="#coach-${r.m.slug}">${cdot(r.m)}${esc(r.m.he)}</a><div class="mgr">${capT}</div></td><td class="n"><span class="gw ${r===M.hiR&&r.live?'hi':''}">${r.live}</span></td><td class="n">${r.left.length}</td><td class="n tot">${r.tot}</td><td class="n">${r1.tot-r.tot?sg(-(r1.tot-r.tot)):'–'}</td></tr>`;}).join('');
-  let h=`<section class="band lead lvlead"><div class="in"><p class="lvtop"><span class="lvdot" aria-hidden="true"></span>לייב · ${L.fin} מתוך ${F.length} משחקים נגמרו${L.now?` · ${L.now} עכשיו על הדשא`:''}</p><h1>${esc(L.head)}</h1>
+  let h=`<section class="band lead lvlead"><div class="in"><p class="lvtop"><span class="lvdot" aria-hidden="true"></span>לייב · נגמרו ${L.fin} מתוך ${F.length} משחקים${L.now?` · ${L.now} עכשיו`:''}</p><h1>${esc(L.head)}</h1>
    ${shareRow('')}<p class="status" id="st" role="status"></p>
    ${(()=>{const bc=[...M.rows].filter(r=>r.cap&&r.capDone).sort((a,b)=>b.capPts-a.capPts)[0],lf=sum(M.rows.map(r=>r.left.length));return `<div class="lvst"><div><b>${M.avg.toFixed(1)}</b><span>ממוצע במחזור</span></div><div><b>${lf}</b><span>שחקנים שעוד לא שיחקו</span></div>${bc?`<div><b>${bc.capPts}</b><span>קפטן מוביל: <bdi>${esc(bc.cap.name)}</bdi></span></div>`:''}</div>`;})()}
-   <table class="lvt"><thead><tr><th>#</th><th>מאמן</th><th class="n">במחזור</th><th class="n">נשארו</th><th class="n">סה״כ</th><th class="n">פער</th></tr></thead><tbody>${rows}</tbody></table>
-   <p class="note">כולל קפטן. בלי בונוס זמני ובלי חילופים אוטומטיים. "נשארו": שחקנים בהרכב שעוד לא שיחקו. עודכן ${esc(atStr(M.at))}.</p>
+   <div class="lvstand" role="list" aria-label="הטבלה בקצרה">${M.rows.map(r=>`<a role="listitem" class="lvsi${r===M.hiR&&r.live?' hi':''}" href="#coach-${r.m.slug}"><span class="p">${r.pl}</span><span class="nm">${cdot(r.m)}${esc(r.m.he)}</span><span class="t">${r.tot}</span><span class="g">${r.live?`<bdi dir="ltr">+${r.live}</bdi>`:'0'}</span></a>`).join('')}</div>
+   <button type="button" class="lvtl" data-jump-to="lv-table">לטבלה המלאה ↓</button>
 </div></section>`;
+  const tableSec=sec('lv-table','הטבלה בלייב',`<table class="lvt"><thead><tr><th>#</th><th>מאמן</th><th class="n">במחזור</th><th class="n">נשארו</th><th class="n">סה״כ</th><th class="n">פער</th></tr></thead><tbody>${rows}</tbody></table>
+   <p class="note">כולל קפטן. בלי בונוס זמני ובלי חילופים אוטומטיים. "נשארו": שחקנים בהרכב שעוד לא שיחקו. עודכן ${esc(atStr(M.at))}.</p>`);
   /* the race */
   if(L.race.length){const chip=(z,me,cl)=>`<span class="lpc ${cl}">${nmb(z.p.name)}${z.p.mult[me.id]>=2?'<b>C</b>':''}</span>`;
-    h+=sec('lv-race','מי יכול לעקוף את מי',`<div class="lvrace">${L.race.map(z=>{const {r,a,gap}=z;return `<div class="lvrc"><div class="lvrh">${cdot(r.m)}<b>${esc(r.m.he)}</b> <span>${gap?`<bdi dir="ltr">${gap}</bdi> מאחורי`:'שווה ל'}</span>${gap?' ':''}${cdot(a.m)}<b>${esc(a.m.he)}</b></div>
-      <p class="lvrs">${gap?`כדי לעקוף: <b>${gap+1}</b> נקודות יותר מהשחקנים שבעדו`:'מי שהשחקנים שלו יביאו יותר, עולה'} · נשארו לו ${r.left.length}, ל${esc(a.m.he)} ${a.left.length}</p>
-      ${z.mine.length?`<div class="lvrr"><span>בעדו</span><div>${z.mine.slice(0,4).map(q=>chip(q,r.m,'up')).join('')}</div></div>`:''}
-      ${z.theirs.length?`<div class="lvrr"><span>בעד ${esc(a.m.he)}</span><div>${z.theirs.slice(0,4).map(q=>chip(q,a.m,'dn')).join('')}</div></div>`:`<div class="lvrr"><span>בעד ${esc(a.m.he)}</span><div><small>כלום: כל מה שנשאר לו יש גם ל${esc(r.m.he)}</small></div></div>`}</div>`;}).join('')}</div><p class="note">רק שחקנים שעוד משחקים ושונים בין השניים. קפטן נספר כפול.</p>`);}
+    const side=(c,list,o)=>`<div class="rcol"><div class="rnm">${cdot(c.m)}<b>${esc(c.m.he)}</b></div><div class="rtot">${c.tot}</div><div class="rleft" title="שחקנים בהרכב שעוד לא שיחקו"><span class="rdots">${Array.from({length:11},(_,k)=>`<i class="${k<c.left.length?'on':''}"></i>`).join('')}</span><small>נשארו ${c.left.length}</small></div><div class="rch">${list.length?list.slice(0,4).map(q=>`<span class="rpc" style="--c:${coachCol(c.m)}">${nmb(q.p.name)}${q.p.mult[c.m.id]>=2?'<b>C</b>':''}</span>`).join(''):`<small class="rnone">אין לו שחקן ש${esc(o.m.he)} אין</small>`}</div></div>`;
+    h+=sec('lv-race','מי יכול לעקוף את מי',`<div class="lvrace">${L.race.map(z=>{const {r,a,gap}=z;return `<div class="lvrc">${side(r,z.mine,a)}<div class="rmid"><span class="rgap">${gap?`<bdi dir="ltr">${gap}</bdi>`:'='}</span><small>${gap?'פער':'תיקו'}</small>${gap?`<span class="rneed">צריך<br><b><bdi dir="ltr">+${gap+1}</bdi></b></span>`:''}</div>${side(a,z.theirs.map(q=>({p:q.p})),r)}</div>`;}).join('')}</div><p class="note">מתחת לכל מאמן: השחקנים שעוד משחקים ושיש לו יותר מלשני (C: קפטן שלו). "צריך": כמה נקודות יותר מהשחקנים האלה כדי לעבור.</p>`);}
   /* so far */
   if(L.played.length){
     const sc=L.played.sort((a,b)=>b.st-a.st||a.t-b.t).map(f=>`<span class="lvs${f.st===1?' on':''}"><span dir="ltr">${shirt(f.h)}<b>${esc(f.h)}</b><em>${lvScore(f)}</em><b>${esc(f.a)}</b>${shirt(f.a)}</span>${f.st===1?'<i>עכשיו</i>':''}</span>`).join('');
@@ -2410,8 +2427,9 @@ function renderLive(g){
     const me=meGet(),nd=L.need.filter(z=>z.up.length||z.dn.length).map(z=>`<div class="lvr${z.m.slug===me?' me':''}"><b>${cdot(z.m)}${esc(z.m.he)}</b><div>${z.up.map(q=>pc(q,'up')).join('')}${z.dn.map(q=>pc(q,'dn')).join('')}</div></div>`).join('');
     h+=sec('lv-left',`מה נשאר: ${L.left.length} משחקים`,`${cards?`<h3 class="kar lvh3 first">המשחקים שיכריעו</h3><div class="mts lvcs">${cards}</div>`:''}${rest.length?`<p class="lvo">${cards?'ועוד':'נשארו'} ${rest.length} ${rest.length>1?'משחקים':'משחק'}${rest.some(f=>!f.sw)?', חלק בלי השפעה על הליגה':''}:</p><div class="lvsc">${rest.map(f=>`<span class="lvs${f.sw?'':' dim'}"><span dir="ltr">${shirt(f.h)}<b>${esc(f.h)}</b><em>–</em><b>${esc(f.a)}</b>${shirt(f.a)}</span><i>${esc(f.st===1?'עכשיו':lvWhen(f.t).replace(/^יום /,''))}</i></span>`).join('')}</div>`:''}`);
     if(grp)h+=sec('lv-who','מי עוד משחק, ואצל מי',grp);
+    h+=tableSec;
     if(nd)h+=sec('lv-need','מה כל אחד צריך',`<p class="lvk">מהשחקנים שעוד משחקים: <span class="lpc up">שיעשו הרבה</span> יש לו יותר משאר הליגה. <span class="lpc dn">שלא יעשו כלום</span> יש לאחרים ולא לו. <b class="lcc">C</b> הקפטן שלו.</p><div class="lvn">${nd}</div>`);}
-  else h+=sec('lv-left','כל המשחקים נגמרו',`<p class="lede2">נשארו רק הבונוסים והחילופים האוטומטיים. סיכום הסיום ייצא כשהמחזור ייסגר.</p>`);
+  else h+=tableSec+sec('lv-left','כל המשחקים נגמרו',`<p class="lede2">נשארו רק הבונוסים והחילופים האוטומטיים. סיכום הסיום ייצא כשהמחזור ייסגר.</p>`);
   return h;
 }
 /* the live WhatsApp image: the table, what happened, and the matches that still decide it */
@@ -2884,6 +2902,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   addEventListener('touchstart',e=>{y0=scrollY<=0&&!$('ov').classList.contains('on')&&!document.body.classList.contains('sheet')?e.touches[0].clientY:null;dy=0;},{passive:true});
   addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);P.style.transform=`translate(-50%,${Math.min(dy,110)-50}px) rotate(${dy*3}deg)`;P.classList.toggle('go',dy>80);},{passive:true});
   addEventListener('touchend',()=>{if(y0==null)return;if(dy>80){P.classList.add('spin');buzz(15);location.reload();}else P.style.transform='';y0=null;},{passive:true});})();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jump-to]');if(!b)return;const t=$(b.dataset.jumpTo);if(!t)return;const j=document.querySelector('.jump');const y=t.getBoundingClientRect().top+scrollY-($('apphd')?$('apphd').offsetHeight:110)-(j?j.offsetHeight:0)-8;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
 /* a short tick on Android when something happens (iPhone browsers do not support vibration) */
 const buzz=(ms=10)=>{try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}};
 document.addEventListener('click',e=>{if(e.target.closest('.walink,[data-me],.isme,[data-recapply],[data-trtry],[data-txin],[data-txsw],[data-txact],[data-txchip],[data-txreset],[data-txu]'))buzz(10);},true);
