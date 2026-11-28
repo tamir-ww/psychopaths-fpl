@@ -641,6 +641,11 @@ body.snapv .cdn{display:none}
 .lvcq .shirt{width:30px;height:28px;flex:none}.lvcq b{font-size:14px;line-height:1.2;overflow-wrap:anywhere}.lvcq>div{flex:1;min-width:0}.lvcq b{display:block;font-size:15px}.lvcq small{font-size:12px;color:var(--soft)}
 .lvcn{font:900 24px/1 Heebo,sans-serif;text-align:center;flex:none}.lvcn small{display:block;font:600 11px Heebo,sans-serif;color:var(--soft)}.lvcq.wait .lvcn small{font-size:12px}
 .lvmo{justify-content:flex-start}.lvmo>.shirt{width:34px;height:32px;flex:none}.lvmo>div{flex:1}
+.lvrace{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.lvrc{background:var(--card);border-radius:14px;padding:10px 12px;border-inline-start:4px solid #e90052}
+.lvrh{font-size:17px}.lvrh b{font-weight:900}.lvrh span{color:var(--soft);font-size:15px}.lvrh bdi{color:#e90052;font-weight:900;font-size:18px}
+.lvrs{margin:4px 0 6px;font-size:13.5px;line-height:1.45;color:var(--soft)}.lvrs b{color:var(--ink)}
+.lvrr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px;align-items:center;padding:4px 0}.lvrr>span{font-size:12.5px;font-weight:700;color:var(--soft)}.lvrr>div{display:flex;flex-wrap:wrap;gap:4px}.lvrr small{color:var(--soft);font-size:12.5px}
 .lvr.me{background:light-dark(#fff6d6,#2a2200);border-radius:10px;padding-inline:6px}
 .lcc bdi{font-size:9px}
 .lvh3{font-size:18px;margin:16px 0 0}
@@ -2331,7 +2336,12 @@ function liveData(g){const M=liveModel(g),ms=MG(),N=ms.length,F=liveFix(g,M),I=l
   /* what each coach needs from everything still to play */
   const seen=new Set(),rem=left.flatMap(f=>f.rows).filter(z=>z.sd>0&&!seen.has(z.p.name)&&seen.add(z.p.name));
   const need=M.rows.map(r=>{const m=r.m;return {r,m,up:rem.filter(z=>z.e[m.id]>=0.5).sort((a,b)=>b.e[m.id]-a.e[m.id]).slice(0,3).map(z=>({p:z.p,c:z.p.mult[m.id]>=2})),dn:rem.filter(z=>z.e[m.id]<=-0.5).sort((a,b)=>a.e[m.id]-b.e[m.id]).slice(0,2).map(z=>({p:z.p,c:false}))};});
-  return {M,F,I,played,left,key,head,caps,moments,own,swing,need,fin:F.filter(f=>f.st===2).length,now:F.filter(f=>f.st===1).length};}
+  /* who can still pass whom: neighbours in the table, head to head on the players still to play */
+  const remP=M.pl.filter(p=>F.some(f=>(f.h===p.team||f.a===p.team)&&f.st<2));
+  const race=M.rows.filter(r=>r.above).map(r=>{const a=r.above,gap=r.gapUp,d=remP.map(p=>({p,v:p.mult[r.m.id]-p.mult[a.m.id]})).filter(z=>z.v);
+    const mine=d.filter(z=>z.v>0).sort((x,y)=>y.v-x.v),theirs=d.filter(z=>z.v<0).sort((x,y)=>x.v-y.v);
+    return {r,a,gap,mine,theirs,pow:sum(mine.map(z=>z.v))};}).filter(z=>z.gap===0?(z.mine.length||z.theirs.length):z.mine.length&&z.gap<=Math.min(30,10*z.pow)).sort((x,y)=>x.gap-y.gap).slice(0,4);
+  return {M,F,I,played,left,key,head,caps,moments,own,swing,need,race,fin:F.filter(f=>f.st===2).length,now:F.filter(f=>f.st===1).length};}
 function renderLive(g){
   const L=liveData(g),{M,F}=L,r1=M.rows[0],ms=MG();
   const rows=M.rows.map(r=>{const mv=r.prev-r.pos,capT=r.cap?`קפטן: <bdi>${esc(r.cap.name)}</bdi> · ${r.capDone?`<b>${r.capPts}</b>`:'עוד לא'}`:'';return `<tr><td class="pos">${r.pl}${mv?`<span class="mv ${mv>0?'up':'dn'}">${mv>0?'▲':'▼'}${Math.abs(mv)}</span>`:''}</td><td><a class="team" href="#coach-${r.m.slug}">${esc(r.m.he)}</a><div class="mgr">${capT}</div></td><td class="n"><span class="gw ${r===M.hiR&&r.live?'hi':''}">${r.live}</span></td><td class="n">${r.left.length}</td><td class="n tot">${r.tot}</td><td class="n">${r1.tot-r.tot?sg(-(r1.tot-r.tot)):'–'}</td></tr>`;}).join('');
@@ -2342,6 +2352,12 @@ function renderLive(g){
    <table class="lvt"><thead><tr><th>#</th><th>מאמן</th><th class="n">במחזור</th><th class="n">נשארו</th><th class="n">סה״כ</th><th class="n">פער</th></tr></thead><tbody>${rows}</tbody></table>
    <p class="note">כולל קפטן. בלי בונוס זמני ובלי חילופים אוטומטיים. "נשארו": שחקנים בהרכב שעוד לא שיחקו. עודכן ${esc(atStr(M.at))}.</p>
    ${leftBy?`<details class="fold inner"><summary><span class="ft">מי עוד נשאר לכל מאמן</span><span class="chev" aria-hidden="true"></span></summary><div class="lvleft">${leftBy}</div></details>`:''}</div></section>`;
+  /* the race */
+  if(L.race.length){const chip=(z,me,cl)=>`<span class="lpc ${cl}">${nmb(z.p.name)}${z.p.mult[me.id]>=2?'<b>C</b>':''}</span>`;
+    h+=sec('lv-race','מי יכול לעקוף את מי',`<div class="lvrace">${L.race.map(z=>{const {r,a,gap}=z;return `<div class="lvrc"><div class="lvrh"><b>${esc(r.m.he)}</b> <span>${gap?`<bdi dir="ltr">${gap}</bdi> מאחורי`:'שווה ל'}</span>${gap?' ':''}<b>${esc(a.m.he)}</b></div>
+      <p class="lvrs">${gap?`כדי לעקוף, השחקנים שבעדו צריכים להביא <b>${gap+1}</b> יותר מאלה שבעד ${esc(a.m.he)}`:`מי שהשחקנים שבעדו יביאו יותר, יעלה למעלה`}. נשארו לו ${r.left.length}, ל${esc(a.m.he)} ${a.left.length}.</p>
+      ${z.mine.length?`<div class="lvrr"><span>בעדו</span><div>${z.mine.slice(0,4).map(q=>chip(q,r.m,'up')).join('')}</div></div>`:''}
+      ${z.theirs.length?`<div class="lvrr"><span>בעד ${esc(a.m.he)}</span><div>${z.theirs.slice(0,4).map(q=>chip(q,a.m,'dn')).join('')}</div></div>`:`<div class="lvrr"><span>בעד ${esc(a.m.he)}</span><div><small>כלום: כל מה שנשאר לו יש גם ל${esc(r.m.he)}</small></div></div>`}</div>`;}).join('')}</div><p class="note">רק שחקנים שעוד משחקים ושונים בין השניים. קפטן נספר כפול.</p>`);}
   /* so far */
   if(L.played.length){
     const sc=L.played.sort((a,b)=>b.st-a.st||a.t-b.t).map(f=>`<span class="lvs${f.st===1?' on':''}"><span dir="ltr">${shirt(f.h)}<b>${esc(f.h)}</b><em>${lvScore(f)}</em><b>${esc(f.a)}</b>${shirt(f.a)}</span>${f.st===1?'<i>עכשיו</i>':''}</span>`).join('');
@@ -2363,8 +2379,8 @@ function posterLiveFPL(g,ST){
   const L=liveData(g),{M,F}=L,ms=MG(),{HB}=FK,W=1080,SC=2,R0=W-60,L0=60,CW=W-120,r1=M.rows[0];
   const ink='#ffffff',soft='#c9b6d3',dim='#8f7a9a',GRN='#00ff85',GOLD='#ffd400',PNK='#ff4d8d',RED='#e90052';
   const SCs=L.played.slice().sort((a,b)=>b.st-a.st||a.t-b.t),KEY=L.key,MO=L.moments.slice(0,3);
-  const rowH=66,hHead=200,hTab=56+M.rows.length*rowH,hSc=SCs.length?60+Math.ceil(SCs.length/3)*58+(MO.length?14+MO.length*44:0):0,hKey=KEY.length?60+KEY.length*70:0,ND=L.need.filter(z=>z.up.length||z.dn.length),hNd=ND.length?60+ND.length*56:0,gap=34;
-  const H=Math.max(ST?1920:0,hHead+hTab+gap+(hSc?hSc+gap:0)+(hKey?hKey+gap:0)+(hNd?hNd+gap:0)+90);
+  const rowH=66,hHead=200,hTab=56+M.rows.length*rowH,hSc=SCs.length?60+Math.ceil(SCs.length/3)*58+(MO.length?14+MO.length*44:0):0,hKey=KEY.length?60+KEY.length*70:0,ND=L.need.filter(z=>z.up.length||z.dn.length),hNd=ND.length?60+ND.length*56:0,RC=L.race.slice(0,3),hRc=RC.length?60+RC.length*86:0,gap=34;
+  const H=Math.max(ST?1920:0,hHead+hTab+gap+(hRc?hRc+gap:0)+(hSc?hSc+gap:0)+(hKey?hKey+gap:0)+(hNd?hNd+gap:0)+90);
   const cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;const x=cv.getContext('2d');x.scale(SC,SC);
   const t=(s,X,Y,f,c,al='right',dir='rtl')=>{x.direction=dir;x.font=f;x.fillStyle=c;x.textAlign=al;x.fillText(String(s),X,Y);x.direction='rtl';};
   const fit=(s,f,mw)=>{s=String(s);if(fkTw(s,f)<=mw)return s;while(s.length>2&&fkTw(s+'…',f)>mw)s=s.slice(0,-1);return s+'…';};
@@ -2387,6 +2403,17 @@ function posterLiveFPL(g,ST){
     rr(cG-38,cy-22,76,44,22,r===M.hiR&&r.live?GRN:'rgba(255,255,255,.1)');t(String(r.live),cG,cy+10,`900 26px ${HB}`,r===M.hiR&&r.live?'#13001a':ink,'center','ltr');
     t(String(r.tot),cT,cy+4,`900 28px ${HB}`,ink,'center','ltr');t(r1.tot-r.tot?'-'+(r1.tot-r.tot):'ראשון',cT,cy+26,`600 15px ${HB}`,dim,'center',r1.tot-r.tot?'ltr':'rtl');});
   y+=M.rows.length*rowH+gap+30;
+  /* the race */
+  if(hRc){sect('מי יכול לעקוף את מי',y);y+=16;
+    RC.forEach((z,j)=>{const yy=y+j*86;if(j)line(yy);const {r,a,gap}=z;const f1=`900 27px ${HB}`;
+      t(r.m.he,R0,yy+38,f1,ink);let xx=R0-fkTw(r.m.he,f1)-12;
+      if(gap){t(String(gap),xx,yy+38,`900 27px ${HB}`,PNK,'right','ltr');xx-=fkTw(String(gap),`900 27px ${HB}`)+10;t('מאחורי',xx,yy+37,`600 21px ${HB}`,soft);xx-=fkTw('מאחורי',`600 21px ${HB}`)+10;}
+      else{t('שווה ל',xx,yy+37,`600 21px ${HB}`,soft);xx-=fkTw('שווה ל',`600 21px ${HB}`)+2;}
+      t(a.m.he,xx,yy+38,f1,ink);
+      const nm=(q,m)=>q.p.name+(q.p.mult[m.id]>=2?' (C)':''),f2=`700 20px ${HB}`;let x2=R0;
+      if(z.mine.length){const s1='בעדו: '+z.mine.slice(0,3).map(q=>nm(q,r.m)).join(', ');const s1f=fit(s1,f2,CW*0.58);t(s1f,x2,yy+72,f2,GRN);x2-=fkTw(s1f,f2)+24;}
+      if(z.theirs.length&&x2-L0>160){t(fit(`בעד ${a.m.he}: `+z.theirs.slice(0,3).map(q=>nm(q,a.m)).join(', '),f2,x2-L0),x2,yy+72,f2,PNK);}});
+    y+=RC.length*86+gap+30;}
   /* so far */
   if(hSc){sect('מה היה עד עכשיו',y);y+=22;const cw=(CW-2*14)/3;
     SCs.forEach((f,k)=>{const X=R0-(k%3+1)*cw-(k%3)*14,Y=y+Math.floor(k/3)*58,cx=X+cw/2;rr(X,Y,cw,46,23,f.st===1?'rgba(233,0,82,.28)':'rgba(255,255,255,.07)');
