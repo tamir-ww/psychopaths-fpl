@@ -636,7 +636,17 @@ body.snapv .cdn{display:none}
 .lvs>span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .lvs .shirt{width:20px;height:19px}.lvs em{font:900 16px Heebo,sans-serif;font-style:normal;padding:0 3px}
 .lvs.on{background:light-dark(#fde7ef,#3a0b2a)}.lvs.dim{opacity:.6}.lvs i{font:700 11.5px Heebo,sans-serif;font-style:normal;color:var(--soft)}.lvs.on i{color:#e90052;font-weight:800}
-.lvst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.lvhero{display:grid;gap:12px}
+@media(min-width:900px){.lvhero{grid-template-columns:minmax(0,1.15fr) minmax(320px,1fr);align-items:center;gap:28px}}
+.lvhm .shr{margin-bottom:0}
+.lvhs{display:grid;gap:8px}
+.lvprog{background:var(--card);border-radius:14px;padding:10px 12px}
+.lvph{display:flex;align-items:baseline;gap:8px}.lvph b{font:900 26px/1 Heebo,sans-serif}.lvph b small{font-size:15px;color:var(--soft)}.lvph span{font-size:13px;color:var(--soft)}.lvph em,.lvnx em{font-style:normal;color:#e90052;font-weight:800}
+.lvseg{display:flex;gap:3px;margin:8px 0 6px}.lvseg i{flex:1;height:8px;border-radius:4px;background:var(--hair)}.lvseg i.d{background:var(--ink)}.lvseg i.o{background:#e90052}
+@media (prefers-reduced-motion:no-preference){.lvseg i.o{animation:lvp 1.4s ease-in-out infinite}}
+.lvnx{margin:0;font-size:13px;color:var(--soft);display:flex;align-items:center;gap:4px;flex-wrap:wrap}.lvnx>span{display:inline-flex;align-items:center;gap:4px;color:var(--ink)}.lvnx .shirt{width:18px;height:17px}
+.lvst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+@media(max-width:899px){.lvhs .lvst>div{padding:6px 9px}.lvhs .lvst b{font-size:18px}.lvhs .lvst span{font-size:11px}.lvhs .lvprog{padding:8px 10px}.lvhs .lvph b{font-size:22px}}
 .lvst>div{background:var(--card);border-radius:12px;padding:8px 10px}.lvst b{display:block;font:900 22px/1.1 Heebo,sans-serif}.lvst span{display:block;font-size:12px;color:var(--soft);line-height:1.3;margin-top:2px}
 .lvt .mgr b{color:var(--ink)}
 .lvcp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
@@ -659,11 +669,12 @@ body.snapv .cdn{display:none}
 .rgap{font:900 30px/1 Heebo,sans-serif;color:#e90052}.rmid>small{font-size:11px;color:var(--soft)}
 .rneed{margin-top:8px;font-size:11px;color:var(--soft);text-align:center;line-height:1.2;background:var(--bg);border-radius:10px;padding:4px 6px}.rneed b{font:900 16px Heebo,sans-serif;color:var(--ink)}
 .lvstand{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:10px 0 0}
-.lvsi{display:grid;grid-template-columns:18px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:6px;padding:6px 10px;border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}
-.lvsi .p{grid-row:1/3}.lvsi .nm{grid-row:1/3}.lvsi .t{grid-column:3;grid-row:1;text-align:left}.lvsi .g{grid-column:3;grid-row:2}
+.lvsi{display:grid;grid-template-columns:16px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:6px;row-gap:1px;padding:7px 10px 6px;border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}
+.lvsi .p{grid-row:1;font:900 14px Heebo,sans-serif;color:var(--soft)}.lvsi .nm{grid-row:1;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvsi .gwp{grid-row:1;grid-column:3;font:900 24px/1 Heebo,sans-serif}
+.lvsi .sub{grid-row:2;grid-column:1/4;font-size:11.5px;color:var(--soft);display:flex;align-items:center;gap:4px;white-space:nowrap}
 @media(min-width:900px){.lvstand{grid-template-columns:repeat(7,minmax(0,1fr))}}
-.lvsi .p{font:900 15px Heebo,sans-serif;color:var(--soft)}.lvsi .nm{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lvsi .t{font:900 15px Heebo,sans-serif}.lvsi .g{font-size:11.5px;font-weight:800;color:light-dark(#00874a,#00ff87);text-align:left;line-height:1}
-.lvsi.hi{box-shadow:inset 0 0 0 2px light-dark(#00c46a,#00ff87)}
+.lvsi.hi{box-shadow:inset 0 0 0 2px light-dark(#00c46a,#00ff87)}.lvsi.hi .gwp{color:light-dark(#00874a,#00ff87)}
 .lvsi[aria-expanded=true]{background:var(--ink);color:var(--bg)}.lvsi[aria-expanded=true] .p{color:inherit;opacity:.7}
 .lvsd{margin-top:8px;background:var(--card);border-radius:16px;padding:12px;box-shadow:inset 0 0 0 1px var(--hair)}
 @media (prefers-reduced-motion:no-preference){.lvsd:not([hidden]){animation:lvsdIn .18s ease-out}@keyframes lvsdIn{from{opacity:0;transform:translateY(-4px)}}}
@@ -2425,12 +2436,18 @@ function lvCoachPanel(L,r){const ms=MG(),N=ms.length,m=r.m,F=L.F;
 function renderLive(g){
   const L=liveData(g),{M,F}=L,r1=M.rows[0],ms=MG();
   const rows=M.rows.map(r=>{const mv=r.prev-r.pos,capT=r.cap?`קפטן: <bdi>${esc(r.cap.name)}</bdi> · ${r.capDone?`<b>${r.capPts}</b>`:'עוד לא'}`:'';return `<tr><td class="pos">${r.pl}${mv?`<span class="mv ${mv>0?'up':'dn'}">${mv>0?'▲':'▼'}${Math.abs(mv)}</span>`:''}</td><td><a class="team" href="#coach-${r.m.slug}">${cdot(r.m)}${esc(r.m.he)}</a><div class="mgr">${capT}</div></td><td class="n"><span class="gw ${r===M.hiR&&r.live?'hi':''}">${r.live}</span></td><td class="n">${r.left.length}</td><td class="n tot">${r.tot}</td><td class="n">${r1.tot-r.tot?sg(-(r1.tot-r.tot)):'–'}</td></tr>`;}).join('');
-  let h=`<section class="band lead lvlead"><div class="in"><p class="lvtop"><span class="lvdot" aria-hidden="true"></span>לייב · נגמרו ${L.fin} מתוך ${F.length} משחקים${L.now?` · ${L.now} עכשיו`:''}</p><h1>${esc(L.head)}</h1>
-   ${shareRow('')}<p class="status" id="st" role="status"></p>
-   ${(()=>{const bc=[...M.rows].filter(r=>r.cap&&r.capDone).sort((a,b)=>b.capPts-a.capPts)[0],lf=sum(M.rows.map(r=>r.left.length));return `<div class="lvst"><div><b>${M.avg.toFixed(1)}</b><span>ממוצע במחזור</span></div><div><b>${lf}</b><span>שחקנים שעוד לא שיחקו</span></div>${bc?`<div><b>${bc.capPts}</b><span>קפטן מוביל: <bdi>${esc(bc.cap.name)}</bdi></span></div>`:''}</div>`;})()}
-   <div class="lvstand" role="list" aria-label="הטבלה בקצרה">${M.rows.map(r=>`<a role="listitem" class="lvsi${r===M.hiR&&r.live?' hi':''}" href="#coach-${r.m.slug}" data-lvsd="${r.m.slug}" aria-expanded="false" aria-controls="lvsd"><span class="p">${r.pl}</span><span class="nm">${cdot(r.m)}${esc(r.m.he)}</span><span class="t">${r.tot}</span><span class="g">${r.live?`<bdi dir="ltr">+${r.live}</bdi>`:'0'}</span></a>`).join('')}</div>
+  const FS=[...F].sort((x,y)=>x.t-y.t),nxt=FS.find(f=>f.st===1)||FS.find(f=>f.st===0),capLeft=r=>r.cap&&F.some(f=>(f.h===r.cap.team||f.a===r.cap.team)&&f.st<2);
+  const bc=[...M.rows].filter(r=>r.cap&&r.capDone).sort((a,b)=>b.capPts-a.capPts)[0],lf=sum(M.rows.map(r=>r.left.length));
+  const wd=d=>d.toLocaleString('he-IL',{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'}).replace(/^יום /,'');
+  let h=`<section class="band lead lvlead"><div class="in"><div class="lvhero"><div class="lvhm"><p class="lvtop"><span class="lvdot" aria-hidden="true"></span>לייב · מחזור ${g}</p><h1>${esc(L.head)}</h1>
+   ${shareRow('')}<p class="status" id="st" role="status"></p></div>
+   <aside class="lvhs" aria-label="מצב המחזור"><div class="lvprog"><div class="lvph"><b>${L.fin}</b><span>מתוך ${F.length} משחקים נגמרו${L.now?` · <em>${L.now} עכשיו</em>`:''}</span></div>
+     <div class="lvseg" aria-hidden="true">${FS.map(f=>`<i class="${f.st===2?'d':f.st===1?'o':''}" title="${esc(f.h)}–${esc(f.a)}"></i>`).join('')}</div>
+     ${nxt?`<p class="lvnx">${nxt.st===1?'<em>עכשיו:</em>':'הבא:'} <span dir="ltr">${shirt(nxt.h)}<b>${esc(nxt.h)}</b> ${nxt.st===1?lvScore(nxt):'–'} <b>${esc(nxt.a)}</b>${shirt(nxt.a)}</span>${nxt.st===1?'':` · ${esc(wd(nxt.t))}`}</p>`:'<p class="lvnx">כל המשחקים נגמרו</p>'}</div>
+     <div class="lvst"><div><b>${M.avg.toFixed(1)}</b><span>ממוצע במחזור</span></div><div><b>${lf}</b><span>שחקנים שנשארו</span></div>${bc?`<div><b>${bc.capPts}</b><span>קפטן מוביל: <bdi>${esc(bc.cap.name)}</bdi></span></div>`:''}</div></aside></div>
+   <div class="lvstand" role="list" aria-label="הטבלה בקצרה">${M.rows.map(r=>`<a role="listitem" class="lvsi${r===M.hiR&&r.live?' hi':''}" href="#coach-${r.m.slug}" data-lvsd="${r.m.slug}" aria-expanded="false" aria-controls="lvsd"><span class="p">${r.pl}</span><span class="nm">${cdot(r.m)}${esc(r.m.he)}</span><span class="gwp">${r.live}</span><span class="sub">סה״כ ${r.tot} · נשארו ${r.left.length}${capLeft(r)?' <i class="lcc" title="הקפטן עוד משחק">C</i>':''}</span></a>`).join('')}</div>
    <div class="lvsd" id="lvsd" hidden></div>${M.rows.map(r=>`<template data-lvsdt="${r.m.slug}">${lvCoachPanel(L,r)}</template>`).join('')}
-   <p class="lvhint">לחיצה על מאמן: מה נשאר לו ומה הוא צריך</p>
+   <p class="lvhint">המספר הגדול: נקודות במחזור. <i class="lcc">C</i> הקפטן עוד משחק. לחיצה על מאמן: מה נשאר לו ומה הוא צריך.</p>
    <button type="button" class="lvtl" data-jump-to="lv-table">לטבלה המלאה ↓</button>
 </div></section>`;
   const tableSec=sec('lv-table','הטבלה בלייב',`<table class="lvt"><thead><tr><th>#</th><th>מאמן</th><th class="n">במחזור</th><th class="n">נשארו</th><th class="n">סה״כ</th><th class="n">פער</th></tr></thead><tbody>${rows}</tbody></table>
