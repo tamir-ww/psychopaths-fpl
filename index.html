@@ -666,6 +666,8 @@ body.snapv .cdn{display:none}
 .lvpe{font-size:10.5px;color:var(--soft);opacity:.85}
 .lvcap{font:900 9.5px Heebo,sans-serif;background:#ffd400;color:#37003c;border-radius:99px;padding:1px 5px;vertical-align:2px}.lvcap bdi{font-size:9px}
 .lvz2{font-size:12.5px;color:var(--soft);margin:8px 0 0}
+.cdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-inline-end:6px;vertical-align:1px;flex:none}
+.lvmore{margin-top:8px}.lvmore .lvg{margin-bottom:6px}
 .lvr.me{background:light-dark(#fff6d6,#2a2200);border-radius:10px;padding-inline:6px}
 .lcc bdi{font-size:9px}
 .lvh3{font-size:18px;margin:16px 0 0}
@@ -2335,6 +2337,7 @@ function liveImpact(g,M,F){const ms=MG(),N=ms.length;
     const rows=pl.map(p=>{const mu=ms.map(m=>p.mult[m.id]),S0=sum(mu),mean=S0/N,sd=Math.sqrt(sum(mu.map(z=>(z-mean)**2))/N);sw+=sd;const e={};ms.forEach(m=>{e[m.id]=p.mult[m.id]-(S0-p.mult[m.id])/(N-1);ex[m.id]+=e[m.id];});return {p,sd,e};});
     const same=pl.filter(p=>p.mult[ms[0].id]>0&&ms.every(m=>p.mult[m.id]===p.mult[ms[0].id]));
     return {...f,rows,sw,ex,same};});}
+const COACHC=['#e90052','#1d8cff','#00b862','#ff8a00','#8b5cf6','#0fb5a6','#d4a400'],coachCol=m=>COACHC[Math.max(0,MG().findIndex(x=>x.id===m.id))%COACHC.length],cdot=m=>`<span class="cdot" style="--c:${coachCol(m)}" aria-hidden="true"></span>`;
 const lvWhen=d=>d.toLocaleString('he-IL',{weekday:'long',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'});
 const lvScore=f=>f.hs!=null&&f.as!=null?`${f.hs}–${f.as}`:'–';
 /* what one coach needs from one fixture: his players the others lack, and the others' players he lacks */
@@ -2360,7 +2363,7 @@ function liveData(g){const M=liveModel(g),ms=MG(),N=ms.length,F=liveFix(g,M),I=l
   const remP=M.pl.filter(p=>F.some(f=>(f.h===p.team||f.a===p.team)&&f.st<2));
   const race=M.rows.filter(r=>r.above).map(r=>{const a=r.above,gap=r.gapUp,d=remP.map(p=>({p,v:p.mult[r.m.id]-p.mult[a.m.id]})).filter(z=>z.v);
     const mine=d.filter(z=>z.v>0).sort((x,y)=>y.v-x.v),theirs=d.filter(z=>z.v<0).sort((x,y)=>x.v-y.v);
-    return {r,a,gap,mine,theirs,pow:sum(mine.map(z=>z.v))};}).filter(z=>z.gap===0?(z.mine.length||z.theirs.length):z.mine.length&&z.gap<=Math.min(30,10*z.pow)).sort((x,y)=>x.gap-y.gap).slice(0,4);
+    return {r,a,gap,mine,theirs,pow:sum(mine.map(z=>z.v))};}).filter(z=>z.gap===0?(z.mine.length||z.theirs.length):z.mine.length&&z.gap<=Math.min(30,10*z.pow)).sort((x,y)=>x.gap-y.gap).slice(0,3);
   /* the players still to play, grouped by the exact set of coaches who start them */
   const stillP=M.pl.filter(p=>ms.some(m=>p.mult[m.id]>0)).map(p=>({p,f:F.find(f=>(f.h===p.team||f.a===p.team)&&f.st<2)})).filter(z=>z.f);
   const gmap={};stillP.forEach(z=>{const o=ms.filter(m=>z.p.mult[m.id]>0),k=o.map(m=>m.id).join(',');(gmap[k]=gmap[k]||{o,ps:[]}).ps.push(z);});
@@ -2370,17 +2373,17 @@ function liveData(g){const M=liveModel(g),ms=MG(),N=ms.length,F=liveFix(g,M),I=l
   return {M,F,I,played,left,key,head,caps,moments,own,swing,need,race,groups,stillN:stillP.length,fin:F.filter(f=>f.st===2).length,now:F.filter(f=>f.st===1).length};}
 function renderLive(g){
   const L=liveData(g),{M,F}=L,r1=M.rows[0],ms=MG();
-  const rows=M.rows.map(r=>{const mv=r.prev-r.pos,capT=r.cap?`קפטן: <bdi>${esc(r.cap.name)}</bdi> · ${r.capDone?`<b>${r.capPts}</b>`:'עוד לא'}`:'';return `<tr><td class="pos">${r.pl}${mv?`<span class="mv ${mv>0?'up':'dn'}">${mv>0?'▲':'▼'}${Math.abs(mv)}</span>`:''}</td><td><a class="team" href="#coach-${r.m.slug}">${esc(r.m.he)}</a><div class="mgr">${capT}</div></td><td class="n"><span class="gw ${r===M.hiR&&r.live?'hi':''}">${r.live}</span></td><td class="n">${r.left.length}</td><td class="n tot">${r.tot}</td><td class="n">${r1.tot-r.tot?sg(-(r1.tot-r.tot)):'–'}</td></tr>`;}).join('');
+  const rows=M.rows.map(r=>{const mv=r.prev-r.pos,capT=r.cap?`קפטן: <bdi>${esc(r.cap.name)}</bdi> · ${r.capDone?`<b>${r.capPts}</b>`:'עוד לא'}`:'';return `<tr><td class="pos">${r.pl}${mv?`<span class="mv ${mv>0?'up':'dn'}">${mv>0?'▲':'▼'}${Math.abs(mv)}</span>`:''}</td><td><a class="team" href="#coach-${r.m.slug}">${cdot(r.m)}${esc(r.m.he)}</a><div class="mgr">${capT}</div></td><td class="n"><span class="gw ${r===M.hiR&&r.live?'hi':''}">${r.live}</span></td><td class="n">${r.left.length}</td><td class="n tot">${r.tot}</td><td class="n">${r1.tot-r.tot?sg(-(r1.tot-r.tot)):'–'}</td></tr>`;}).join('');
   let h=`<section class="band lead lvlead"><div class="in"><p class="lvtop"><span class="lvdot" aria-hidden="true"></span>לייב · ${L.fin} מתוך ${F.length} משחקים נגמרו${L.now?` · ${L.now} עכשיו על הדשא`:''}</p><h1>${esc(L.head)}</h1>
    ${shareRow('')}<p class="status" id="st" role="status"></p>
-   ${(()=>{const bc=[...M.rows].filter(r=>r.cap&&r.capDone).sort((a,b)=>b.capPts-a.capPts)[0],lf=sum(M.rows.map(r=>r.left.length));return `<div class="lvst"><div><b>${M.avg.toFixed(1)}</b><span>ממוצע הליגה במחזור</span></div><div><b>${lf}</b><span>שחקנים בהרכבים שעוד לא שיחקו</span></div>${bc?`<div><b>${bc.capPts}</b><span>הקפטן הכי טוב עד עכשיו: <bdi>${esc(bc.cap.name)}</bdi></span></div>`:''}</div>`;})()}
+   ${(()=>{const bc=[...M.rows].filter(r=>r.cap&&r.capDone).sort((a,b)=>b.capPts-a.capPts)[0],lf=sum(M.rows.map(r=>r.left.length));return `<div class="lvst"><div><b>${M.avg.toFixed(1)}</b><span>ממוצע במחזור</span></div><div><b>${lf}</b><span>שחקנים שעוד לא שיחקו</span></div>${bc?`<div><b>${bc.capPts}</b><span>קפטן מוביל: <bdi>${esc(bc.cap.name)}</bdi></span></div>`:''}</div>`;})()}
    <table class="lvt"><thead><tr><th>#</th><th>מאמן</th><th class="n">במחזור</th><th class="n">נשארו</th><th class="n">סה״כ</th><th class="n">פער</th></tr></thead><tbody>${rows}</tbody></table>
    <p class="note">כולל קפטן. בלי בונוס זמני ובלי חילופים אוטומטיים. "נשארו": שחקנים בהרכב שעוד לא שיחקו. עודכן ${esc(atStr(M.at))}.</p>
 </div></section>`;
   /* the race */
   if(L.race.length){const chip=(z,me,cl)=>`<span class="lpc ${cl}">${nmb(z.p.name)}${z.p.mult[me.id]>=2?'<b>C</b>':''}</span>`;
-    h+=sec('lv-race','מי יכול לעקוף את מי',`<div class="lvrace">${L.race.map(z=>{const {r,a,gap}=z;return `<div class="lvrc"><div class="lvrh"><b>${esc(r.m.he)}</b> <span>${gap?`<bdi dir="ltr">${gap}</bdi> מאחורי`:'שווה ל'}</span>${gap?' ':''}<b>${esc(a.m.he)}</b></div>
-      <p class="lvrs">${gap?`כדי לעקוף, השחקנים שבעדו צריכים להביא <b>${gap+1}</b> יותר מאלה שבעד ${esc(a.m.he)}`:`מי שהשחקנים שבעדו יביאו יותר, יעלה למעלה`}. נשארו לו ${r.left.length}, ל${esc(a.m.he)} ${a.left.length}.</p>
+    h+=sec('lv-race','מי יכול לעקוף את מי',`<div class="lvrace">${L.race.map(z=>{const {r,a,gap}=z;return `<div class="lvrc"><div class="lvrh">${cdot(r.m)}<b>${esc(r.m.he)}</b> <span>${gap?`<bdi dir="ltr">${gap}</bdi> מאחורי`:'שווה ל'}</span>${gap?' ':''}${cdot(a.m)}<b>${esc(a.m.he)}</b></div>
+      <p class="lvrs">${gap?`כדי לעקוף: <b>${gap+1}</b> נקודות יותר מהשחקנים שבעדו`:'מי שהשחקנים שלו יביאו יותר, עולה'} · נשארו לו ${r.left.length}, ל${esc(a.m.he)} ${a.left.length}</p>
       ${z.mine.length?`<div class="lvrr"><span>בעדו</span><div>${z.mine.slice(0,4).map(q=>chip(q,r.m,'up')).join('')}</div></div>`:''}
       ${z.theirs.length?`<div class="lvrr"><span>בעד ${esc(a.m.he)}</span><div>${z.theirs.slice(0,4).map(q=>chip(q,a.m,'dn')).join('')}</div></div>`:`<div class="lvrr"><span>בעד ${esc(a.m.he)}</span><div><small>כלום: כל מה שנשאר לו יש גם ל${esc(r.m.he)}</small></div></div>`}</div>`;}).join('')}</div><p class="note">רק שחקנים שעוד משחקים ושונים בין השניים. קפטן נספר כפול.</p>`);}
   /* so far */
@@ -2394,17 +2397,20 @@ function renderLive(g){
     const cards=L.key.map((f,i)=>{const ex=ms.map(m=>({m,v:f.ex[m.id]})).sort((a,b)=>b.v-a.v),up=ex[0],dn=ex[ex.length-1],ownP=f.rows.filter(z=>z.sd>0&&z.p.mult&&ms.some(m=>z.p.mult[m.id]>0)).sort((a,b)=>b.sd-a.sd).slice(0,5);
       return `<div class="mtc${i?'':' top'}"><span class="mtr">${f.st===1?'🔴 עכשיו על הדשא':esc(lvWhen(f.t))}</span><div class="mtt"><div>${shirt(f.h)}<b>${esc(f.h)}</b></div><span class="vs">${f.st===1?`<bdi dir="ltr">${lvScore(f)}</bdi>`:'נגד'}</span><div>${shirt(f.a)}<b>${esc(f.a)}</b></div></div><div class="mtp">${ownP.map(z=>{const st=ms.filter(m=>z.p.mult[m.id]>0).length,cp=ms.filter(m=>z.p.mult[m.id]>=2).length;return `<span>${nmb(z.p.name)} <b>${st}/${N}</b>${cp?` <i class="lcc">C${cp>1?`<bdi dir="ltr">×${cp}</bdi>`:''}</i>`:''}</span>`;}).join('')}</div><p class="mtx">${up.v>0.4?`<b class="eo-g">${esc(up.m.he)}</b> הכי מרוויח`:''}${up.v>0.4&&dn.v<-0.4?' · ':''}${dn.v<-0.4?`<b class="eo-bad">${esc(dn.m.he)}</b> הכי חשוף`:''}</p></div>`;}).join('');
     const rest=L.left.filter(f=>!L.key.includes(f)).sort((a,b)=>a.t-b.t);
-    const COL=['#e90052','#1d8cff','#00b862','#ff8a00','#8b5cf6','#0fb5a6','#d4a400'],cOf=m=>COL[ms.indexOf(m)%COL.length],meS=meGet();
+    const cOf=coachCol,meS=meGet();
     const cc=(m,cl='')=>`<span class="cc${cl}${m.slug===meS?' me':''}" style="--c:${cOf(m)}">${esc(m.he)}</span>`;
     const pcard=z=>{const p=z.p,f=z.f,home=f.h===p.team,opp=home?f.a:f.h,cap=ms.filter(m=>p.mult[m.id]>=2),st=ms.filter(m=>p.mult[m.id]>0).length;
       return `<div class="lvpc${f.st===1?' on':''}">${shirt(p.team,p.pos===1)}<div class="lvpi"><b>${nmb(p.name)}${cap.length?` <span class="lvcap">C${cap.length>1?`<bdi dir="ltr">×${cap.length}</bdi>`:''}</span>`:''}</b>
         <span class="lvpt">${f.st===1?`🔴 עכשיו · ${p.pts} נק׳`:`מול <bdi>${esc(opp)}</bdi> ${home?'(בית)':'(חוץ)'} · ${esc(f.t.toLocaleString('he-IL',{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'}).replace(/^יום /,''))}`}</span>
         ${cap.length&&cap.length<z.o.length?`<span class="lvpx">קפטן אצל ${esc(andJ(cap.map(m=>m.he)))}</span>`:''}<span class="lvpe">ליגה ${Math.round(st/N*100)}% · עולם ${Math.round(p.sel)}%</span></div></div>`;};
-    const grp=L.groups.length?`<h3 class="kar lvh3">מי עוד משחק, ואצל מי</h3><p class="lvk">${L.stillN} שחקנים שפותחים אצל מישהו בליגה עוד לא סיימו. מקובצים לפי המאמנים שמחזיקים בהם.</p><div class="lvg">${L.groups.filter(G=>G.ps.length).map(G=>{const n=G.o.length,miss=ms.filter(m=>!G.o.includes(m));
+    const GG=L.groups.filter(G=>G.ps.length),gcard=G=>{const n=G.o.length,miss=ms.filter(m=>!G.o.includes(m));
         const lab=n===N?'אצל כולם':n===1?'רק אצל':n>N/2?(n===N-1?'אצל כולם חוץ מ':'חסר רק אצל'):`אצל ${n}`,who=n===N?'':n>N/2?miss.map(m=>cc(m,' miss')).join(''):G.o.map(m=>cc(m)).join('');
-        return `<div class="lvgc${n===1?' solo':''}"><div class="lvgh"><span class="lvgl">${lab}</span>${who}</div><div class="lvgp">${G.ps.map(z=>pcard({...z,o:G.o})).join('')}</div></div>`;}).join('')}</div>${(()=>{const D0=L.groups.flatMap(G=>G.dead||[]);return D0.length?`<p class="lvz2">אצל כולם בדיוק אותו דבר, לא משנים כלום בליגה: ${D0.map(z=>nmb(z.p.name)).join(', ')}</p>`:'';})()}`:'';
-    const me=meGet(),nd=L.need.filter(z=>z.up.length||z.dn.length).map(z=>`<div class="lvr${z.m.slug===me?' me':''}"><b>${esc(z.m.he)}</b><div>${z.up.map(q=>pc(q,'up')).join('')}${z.dn.map(q=>pc(q,'dn')).join('')}</div></div>`).join('');
-    h+=sec('lv-left',`מה נשאר: ${L.left.length} משחקים`,`${cards?`<h3 class="kar lvh3 first">המשחקים שיכריעו</h3><div class="mts lvcs">${cards}</div>`:''}${rest.length?`<p class="lvo">${cards?'ועוד':'נשארו'} ${rest.length} ${rest.length>1?'משחקים':'משחק'}${rest.some(f=>!f.sw)?', חלק בלי השפעה על הליגה':''}:</p><div class="lvsc">${rest.map(f=>`<span class="lvs${f.sw?'':' dim'}"><span dir="ltr">${shirt(f.h)}<b>${esc(f.h)}</b><em>–</em><b>${esc(f.a)}</b>${shirt(f.a)}</span><i>${esc(f.st===1?'עכשיו':lvWhen(f.t).replace(/^יום /,''))}</i></span>`).join('')}</div>`:''}${grp}${nd?`<h3 class="kar lvh3">מה כל אחד צריך</h3><p class="lvk">מהשחקנים שעוד משחקים: <span class="lpc up">שיעשו הרבה</span> יש לו יותר משאר הליגה. <span class="lpc dn">שלא יעשו כלום</span> יש לאחרים ולא לו. <b class="lcc">C</b> הקפטן שלו.</p><div class="lvn">${nd}</div>`:''}`);}
+        return `<div class="lvgc${n===1?' solo':''}"><div class="lvgh"><span class="lvgl">${lab}</span>${who}</div><div class="lvgp">${G.ps.map(z=>pcard({...z,o:G.o})).join('')}</div></div>`;};
+    const grp=GG.length?`<p class="lvk">${L.stillN} שחקנים שפותחים אצל מישהו בליגה עוד לא סיימו, מקובצים לפי המאמנים שמחזיקים בהם.</p><div class="lvg">${GG.slice(0,6).map(gcard).join('')}</div>${GG.length>6?`<details class="fold inner lvmore"><summary><span class="ft">עוד ${GG.length-6} קבוצות שחקנים</span><span class="chev" aria-hidden="true"></span></summary><div class="lvg">${GG.slice(6).map(gcard).join('')}</div></details>`:''}${(()=>{const D0=L.groups.flatMap(G=>G.dead||[]);return D0.length?`<p class="lvz2">אצל כולם בדיוק אותו דבר, לא משנים כלום בליגה: ${D0.map(z=>nmb(z.p.name)).join(', ')}</p>`:'';})()}`:'';
+    const me=meGet(),nd=L.need.filter(z=>z.up.length||z.dn.length).map(z=>`<div class="lvr${z.m.slug===me?' me':''}"><b>${cdot(z.m)}${esc(z.m.he)}</b><div>${z.up.map(q=>pc(q,'up')).join('')}${z.dn.map(q=>pc(q,'dn')).join('')}</div></div>`).join('');
+    h+=sec('lv-left',`מה נשאר: ${L.left.length} משחקים`,`${cards?`<h3 class="kar lvh3 first">המשחקים שיכריעו</h3><div class="mts lvcs">${cards}</div>`:''}${rest.length?`<p class="lvo">${cards?'ועוד':'נשארו'} ${rest.length} ${rest.length>1?'משחקים':'משחק'}${rest.some(f=>!f.sw)?', חלק בלי השפעה על הליגה':''}:</p><div class="lvsc">${rest.map(f=>`<span class="lvs${f.sw?'':' dim'}"><span dir="ltr">${shirt(f.h)}<b>${esc(f.h)}</b><em>–</em><b>${esc(f.a)}</b>${shirt(f.a)}</span><i>${esc(f.st===1?'עכשיו':lvWhen(f.t).replace(/^יום /,''))}</i></span>`).join('')}</div>`:''}`);
+    if(grp)h+=sec('lv-who','מי עוד משחק, ואצל מי',grp);
+    if(nd)h+=sec('lv-need','מה כל אחד צריך',`<p class="lvk">מהשחקנים שעוד משחקים: <span class="lpc up">שיעשו הרבה</span> יש לו יותר משאר הליגה. <span class="lpc dn">שלא יעשו כלום</span> יש לאחרים ולא לו. <b class="lcc">C</b> הקפטן שלו.</p><div class="lvn">${nd}</div>`);}
   else h+=sec('lv-left','כל המשחקים נגמרו',`<p class="lede2">נשארו רק הבונוסים והחילופים האוטומטיים. סיכום הסיום ייצא כשהמחזור ייסגר.</p>`);
   return h;
 }
@@ -2431,7 +2437,7 @@ function posterLiveFPL(g,ST){
   /* table */
   const cT=L0+60,cG=L0+190,cL=L0+300;[['סה״כ',cT],['במחזור',cG],['נשארו',cL]].forEach(z=>t(z[0],z[1],y,`700 18px ${HB}`,dim,'center'));y+=16;
   M.rows.forEach((r,j)=>{const yy=y+j*rowH,cy=yy+rowH/2;if(j)line(yy);
-    t(r.pl,R0,cy+10,`900 28px ${HB}`,r.top?GRN:soft,'right','ltr');t(r.m.he,R0-56,cy+2,`900 28px ${HB}`,ink);
+    t(r.pl,R0,cy+10,`900 28px ${HB}`,r.top?GRN:soft,'right','ltr');t(r.m.he,R0-60,cy+2,`900 28px ${HB}`,ink);x.beginPath();x.arc(R0-44,cy-7,6,0,Math.PI*2);x.fillStyle=coachCol(r.m);x.fill();
     if(r.cap)t(fit(`קפטן: ${r.cap.name} · ${r.capDone?r.capPts:'עוד לא שיחק'}`,`600 17px ${HB}`,R0-56-(cL+50)),R0-56,cy+26,`600 17px ${HB}`,dim);
     rr(cL-30,cy-20,60,40,20,r.left.length?'rgba(255,255,255,.1)':'rgba(255,255,255,.04)');t(String(r.left.length),cL,cy+9,`800 22px ${HB}`,r.left.length?ink:dim,'center','ltr');
     rr(cG-38,cy-22,76,44,22,r===M.hiR&&r.live?GRN:'rgba(255,255,255,.1)');t(String(r.live),cG,cy+10,`900 26px ${HB}`,r===M.hiR&&r.live?'#13001a':ink,'center','ltr');
