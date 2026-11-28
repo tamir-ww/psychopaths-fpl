@@ -85,7 +85,7 @@ async function build(get, CUR, log = () => {}) {
   const g0 = nxt ? nxt.id : G + 1, fixtures = {}; Object.values(TS).forEach(s => fixtures[s] = []);
   FX.filter(f => f.event && f.event >= g0 && f.event < g0 + 5).sort((a, b) => a.event - b.event).forEach(f => { fixtures[TS[f.team_h]].push([f.event, TS[f.team_a], 'H', f.team_h_difficulty]); fixtures[TS[f.team_a]].push([f.event, TS[f.team_h], 'A', f.team_a_difficulty]); });
   const gw = {};
-  const kickOf = g => FX.filter(f => f.event === g).sort((a, b) => (a.kickoff_time || '').localeCompare(b.kickoff_time || '')).map(f => [TS[f.team_h], TS[f.team_a], f.kickoff_time]);
+  const kickOf = g => FX.filter(f => f.event === g).sort((a, b) => (a.kickoff_time || '').localeCompare(b.kickoff_time || '')).map(f => [TS[f.team_h], TS[f.team_a], f.kickoff_time, f.team_h_score, f.team_a_score, f.finished || f.finished_provisional ? 2 : f.started ? 1 : 0]);
   const fdrOf = g => { const o = {}; FX.filter(f => f.event === g).forEach(f => { o[TS[f.team_h]] = f.team_h_difficulty; o[TS[f.team_a]] = f.team_a_difficulty; }); return o; };
   if (nxt) { const k = String(nxt.id); gw[k] = gw[k] || {}; gw[k].kick = kickOf(nxt.id); gw[k].fdr = fdrOf(nxt.id); }
   // ---- opening edition (deadline passed) ----
