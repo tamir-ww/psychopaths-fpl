@@ -2136,7 +2136,7 @@ const fkTw=(s,f)=>{fkMeasure.font=f;return fkMeasure.measureText(String(s)).widt
 const fkLines=(s,f,mw,maxL)=>{const w=String(s).split(' '),L=[];let ln='';for(const k of w){const tt=ln?ln+' '+k:k;if(fkTw(tt,f)>mw&&ln){L.push(ln);ln=k;}else ln=tt;}if(ln)L.push(ln);if(L.length>maxL){L.length=maxL;let z=L[maxL-1];while(z.length>2&&fkTw(z+'…',f)>mw)z=z.slice(0,-1);L[maxL-1]=z+'…';}return L;};
 let FK_SPLIT=false;
 /* a feed image taller than about a phone screen and a half is sent as 2-3 images, cut between cards into similar heights; the full image stays the fallback */
-function fkSplit(cv,H,cuts){const toB=c=>new Promise(r=>c.toBlob(r,'image/png'));const split=FK_SPLIT;FK_SPLIT=false;const W=1080,SC=2,LIM=1900,FH=120,CH=92,NX=46,{P,P2,BG,WH,SOFT,HB}=FK,R0=W-56,L0=56;
+function fkSplit(cv,H,cuts){const toB=c=>new Promise(r=>c.toBlob(r,'image/jpeg',0.92));const split=FK_SPLIT;FK_SPLIT=false;const W=1080,SC=2,LIM=1900,FH=120,CH=92,NX=46,{P,P2,BG,WH,SOFT,HB}=FK,R0=W-56,L0=56;
   if(!split||H<=LIM+200)return toB(cv);
   const c=[...new Set(cuts)].sort((a,b)=>a-b).filter(v=>v>260&&v<H-FH-40).map(v=>v-14);if(!c.length)return toB(cv);
   const n=Math.min(3,Math.ceil(H/LIM)),pick=[];let lo=0;
@@ -2496,7 +2496,8 @@ function posterLiveFPL(g,ST){
   const L=liveData(g),{M,F}=L,ms=MG(),{HB}=FK,W=1080,SC=2,R0=W-60,L0=60,CW=W-120;
   const ink='#ffffff',soft='#c9b6d3',dim='#8f7a9a',GRN='#00ff85',GOLD='#ffd400',PNK='#ff4d8d',RED='#e90052';
   const FS=[...F].sort((a,b)=>a.t-b.t),nxt=FS.find(f=>f.st===1)||FS.find(f=>f.st===0),capLeft=r=>r.cap&&F.some(f=>(f.h===r.cap.team||f.a===r.cap.team)&&f.st<2);
-  const SCs=L.played.slice().sort((a,b)=>b.st-a.st||a.t-b.t),KEY=L.key,MO=L.moments.slice(0,2),RC=L.race.slice(0,3),ND=L.need.filter(z=>z.up.length||z.dn.length);
+  /* kept short on purpose: WhatsApp shrinks tall images, so the matches to watch and the needs stay on the site */
+  const SCs=L.played.slice().sort((a,b)=>b.st-a.st||a.t-b.t),KEY=[],MO=L.moments.slice(0,2),RC=L.race.slice(0,3),ND=[];
   const wd=d=>d.toLocaleString('he-IL',{weekday:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'}).replace(/^יום /,'');
   const rowH=62,gap=34,hHead=262,hTab=40+M.rows.length*rowH,hRc=RC.length?52+RC.length*150:0,hSc=SCs.length?52+Math.ceil(SCs.length/3)*58+(MO.length?10+MO.length*44:0):0,hKey=KEY.length?52+KEY.length*70:0,hNd=ND.length?56+ND.length*56:0;
   const H=Math.max(ST?1920:0,hHead+hTab+gap+[hRc,hSc,hKey,hNd].filter(Boolean).reduce((a,b)=>a+b+gap+24,0)+80);
@@ -2556,9 +2557,9 @@ function posterLiveFPL(g,ST){
     ND.forEach((z,j)=>{const yy=y+j*56;if(j)line(yy);dot(R0-7,yy+30,z.m,6);t(z.m.he,R0-20,yy+37,`900 24px ${HB}`,ink);let xx=R0-140;const f=`800 20px ${HB}`;
       [...z.up.map(q=>[q,'g']),...z.dn.map(q=>[q,'b'])].forEach(([q,tn])=>{const lab=q.p.name+(q.c?' (C)':''),w=fkTw(lab,f)+28;if(xx-w<L0)return;rr(xx-w,yy+12,w,36,18,tn==='g'?'rgba(0,255,133,.16)':'rgba(255,77,141,.18)');t(lab,xx-w/2,yy+37,f,tn==='g'?GRN:PNK,'center','ltr');xx-=w+8;});});
     y+=ND.length*56+gap;}
-  t(L.done?'סיכום הסיום יוצא אחרי הבונוסים':`${L.left.length} משחקים נשארו · סיכום הסיום יוצא אחרי המשחק האחרון`,R0,y+16,`600 19px ${HB}`,dim);y+=40;
-  const Hc=ST?H:Math.min(H,Math.ceil(y+30));if(Hc<H){const c2=document.createElement('canvas');c2.width=W*SC;c2.height=Hc*SC;c2.getContext('2d').drawImage(cv,0,0);return new Promise(r=>c2.toBlob(r,'image/png'));}
-  return new Promise(r=>cv.toBlob(r,'image/png'));
+  t(L.done?'סיכום הסיום יוצא אחרי הבונוסים':`${L.left.length} משחקים נשארו · מה כל אחד צריך: באתר`,R0,y+16,`600 19px ${HB}`,dim);y+=40;
+  const Hc=ST?H:Math.min(H,Math.ceil(y+30));if(Hc<H){const c2=document.createElement('canvas');c2.width=W*SC;c2.height=Hc*SC;c2.getContext('2d').drawImage(cv,0,0);return new Promise(r=>c2.toBlob(r,'image/jpeg',0.92));}
+  return new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));
 }
 
 function posterFPL(g,Md,ST){
@@ -2736,8 +2737,8 @@ function posterOpeningCard(g){
   if(hSp){sect('פיקנטריה',y);y+=20;
     SPX.forEach((s2,k)=>{const yy=y+k*42;rr(R0-10,yy+16,10,10,5,PNK);t(fit(s2,`600 22px ${HB}`,CW-30),R0-24,yy+28,`600 22px ${HB}`,soft);});y+=SPX.length*42;}
   /* trim the unused bottom */
-  const Hc=Math.min(H,Math.ceil(y+50));if(Hc<H){const c2=document.createElement('canvas');c2.width=W*SC;c2.height=Hc*SC;c2.getContext('2d').drawImage(cv,0,0);return new Promise(r=>c2.toBlob(r,'image/png'));}
-  return new Promise(r=>cv.toBlob(r,'image/png'));
+  const Hc=Math.min(H,Math.ceil(y+50));if(Hc<H){const c2=document.createElement('canvas');c2.width=W*SC;c2.height=Hc*SC;c2.getContext('2d').drawImage(cv,0,0);return new Promise(r=>c2.toBlob(r,'image/jpeg',0.92));}
+  return new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));
 }
 
 function eoModel(g){
@@ -2855,7 +2856,7 @@ const pill=(act,label,extra='')=>`<div class="shr"><button type="button" class="
 const shareRow=extra=>pill('wa1','תמונה לווטסאפ',extra);
 let IMGP=null;
 const imgKey=()=>location.hash+'|'+S.gw+'|'+S.ph+'|'+(($('jabpick')||{}).value||'');
-const imgName=(fm,MODE)=>MODE==='hall'?`psychopaths-hall-gw${D.current}.png`:MODE==='card'?`psychopaths-card-${(MG().find(z=>z.id===S.coachId)||{}).slug}${fm==='story'?'-story':''}.png`:MODE==='month'?`psychopaths-month-gw${S.gw}.png`:`psychopaths-gw${S.gw}-${MODE==='live'||(!MODE&&S.ph==='preview'&&hasLive(S.gw))?'live':S.ph==='final'?'final':S.ph==='pre'?'deadline':'opening'}${fm==='story'?'-story':''}.png`;
+const imgName=(fm,MODE)=>MODE==='hall'?`psychopaths-hall-gw${D.current}.jpg`:MODE==='card'?`psychopaths-card-${(MG().find(z=>z.id===S.coachId)||{}).slug}${fm==='story'?'-story':''}.jpg`:MODE==='month'?`psychopaths-month-gw${S.gw}.jpg`:`psychopaths-gw${S.gw}-${MODE==='live'||(!MODE&&S.ph==='preview'&&hasLive(S.gw))?'live':S.ph==='final'?'final':S.ph==='pre'?'deadline':'opening'}${fm==='story'?'-story':''}.jpg`;
 function imgPrep(){if(!document.querySelector('[data-act=wa1]'))return;const k=imgKey();if(IMGP&&IMGP.k===k)return;const rec={k,blob:null};IMGP=rec;
   setTimeout(async()=>{if(IMGP!==rec)return;try{if(document.fonts)await document.fonts.ready;const b=await poster('feed','');if(IMGP===rec)rec.blob=b;}catch(e){}},600);}
 document.addEventListener('change',e=>{if(e.target.id==='jabpick'){IMGP=null;setTimeout(imgPrep,50);}});
@@ -2941,15 +2942,15 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   if(b.dataset.act==='wa'){const txt=captionText();try{await navigator.clipboard.writeText(txt);st.textContent='הכיתוב הועתק. מדביקים מתחת לתמונה בקבוצה.';}catch(err){overlay(`<p>ההעתקה האוטומטית נחסמה. סמנו והעתיקו:</p><textarea readonly>${esc(txt)}</textarea>`);}}
   let ACT=b.dataset.act;
   if(ACT==='wa1'){const rec=IMGP&&IMGP.k===imgKey()&&IMGP.blob?IMGP:null;
-    if(rec){const fn=imgName('feed',''),BL=rec.blob.parts||[rec.blob],FL=typeof File!=='undefined'?BL.map((b,i)=>new File([b],BL.length>1?fn.replace('.png',`-${i+1}.png`):fn,{type:'image/png'})):null,cap=captionText();
+    if(rec){const fn=imgName('feed',''),BL=rec.blob.parts||[rec.blob],FL=typeof File!=='undefined'?BL.map((b,i)=>new File([b],BL.length>1?fn.replace('.jpg',`-${i+1}.jpg`):fn,{type:'image/jpeg'})):null,cap=captionText();
       if(FL&&navigator.canShare&&navigator.canShare({files:FL})){try{navigator.clipboard&&navigator.clipboard.writeText(cap).catch(()=>{});}catch(e){}
         try{await navigator.share({files:FL,text:cap});if(st)st.textContent='';}catch(err){if(err&&err.name!=='AbortError'&&st)st.textContent='השיתוף לא נפתח. נסו שוב.';}return;}
-      BL.forEach((b,i)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=BL.length>1?fn.replace('.png',`-${i+1}.png`):fn;document.body.appendChild(a);setTimeout(()=>{a.click();a.remove();},i*400);});
+      BL.forEach((b,i)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=BL.length>1?fn.replace('.jpg',`-${i+1}.jpg`):fn;document.body.appendChild(a);setTimeout(()=>{a.click();a.remove();},i*400);});
       try{await navigator.clipboard.writeText(cap);if(st)st.textContent=BL.length>1?`${BL.length} תמונות ירדו והכיתוב הועתק. שולחים אותן יחד.`:'התמונה ירדה והכיתוב הועתק. מדביקים בקבוצה.';}catch(e){if(st)st.textContent='התמונה ירדה.';}return;}
     ACT='img';}
   const MODE={month:'month',hall:'hall',card:'card',cardstory:'card',liveimg:'live',openimg:'open'}[ACT]||'';if(['img','story','month','hall','card','cardstory','liveimg','openimg'].includes(ACT)){const mo=MODE==='month',fm=(ACT==='story'||ACT==='cardstory')?'story':'feed';if(!st){overlay('<p>מכין…</p>');}else st.textContent='מכין את התמונה…';const blob=await poster(fm,MODE);if(!blob){st.textContent='לא הצלחתי להכין תמונה.';return;}
-    const fn=MODE==='hall'?`psychopaths-hall-gw${D.current}.png`:MODE==='card'?`psychopaths-card-${(MG().find(z=>z.id===S.coachId)||{}).slug}${fm==='story'?'-story':''}.png`:mo?`psychopaths-month-gw${S.gw}.png`:`psychopaths-gw${S.gw}-${MODE==='live'||(!MODE&&S.ph==='preview'&&hasLive(S.gw))?'live':S.ph==='final'?'final':S.ph==='pre'?'deadline':'opening'}${fm==='story'?'-story':''}.png`,u=URL.createObjectURL(blob);st.textContent='';
-    const BL=blob.parts||[blob],US=BL.map(b=>BL.length>1?URL.createObjectURL(b):u),FN=BL.map((b,i)=>BL.length>1?fn.replace('.png',`-${i+1}.png`):fn),FL=typeof File!=='undefined'?BL.map((b,i)=>new File([b],FN[i],{type:'image/png'})):null,file=FL&&FL[0],canSh=!!(FL&&navigator.canShare&&navigator.canShare({files:FL}));
+    const fn=MODE==='hall'?`psychopaths-hall-gw${D.current}.jpg`:MODE==='card'?`psychopaths-card-${(MG().find(z=>z.id===S.coachId)||{}).slug}${fm==='story'?'-story':''}.jpg`:mo?`psychopaths-month-gw${S.gw}.jpg`:`psychopaths-gw${S.gw}-${MODE==='live'||(!MODE&&S.ph==='preview'&&hasLive(S.gw))?'live':S.ph==='final'?'final':S.ph==='pre'?'deadline':'opening'}${fm==='story'?'-story':''}.jpg`,u=URL.createObjectURL(blob);st.textContent='';
+    const BL=blob.parts||[blob],US=BL.map(b=>BL.length>1?URL.createObjectURL(b):u),FN=BL.map((b,i)=>BL.length>1?fn.replace('.jpg',`-${i+1}.jpg`):fn),FL=typeof File!=='undefined'?BL.map((b,i)=>new File([b],FN[i],{type:'image/jpeg'})):null,file=FL&&FL[0],canSh=!!(FL&&navigator.canShare&&navigator.canShare({files:FL}));
     overlay(`${US.map((x,i)=>`<img src="${x}" alt="תמונת מחזור ${S.gw}${BL.length>1?`, חלק ${i+1} מתוך ${BL.length}`:''}">`).join('')}${canSh?`<button class="btn" type="button" id="ovshare">${BL.length>1?`שתף ${BL.length} תמונות לווטסאפ`:'שתף לווטסאפ'}</button>`:''}${US.map((x,i)=>`<a class="btn ${canSh||i?'ghost':''}"${i?'':' id="ovsave"'} href="${x}" download="${FN[i]}">${BL.length>1?`שמור תמונה ${i+1}`:'שמור את התמונה'}</a>`).join('')}${!MODE&&fm==='feed'?'<button class="btn ghost" type="button" data-act="story">גרסה לסטורי</button>':''}<p class="note" id="ovmsg">${isTouch?'אפשר גם לחיצה ארוכה על התמונה ושמירה.':''}</p>`);
     const sh=$('ovshare');if(sh)sh.onclick=async()=>{try{await navigator.share({files:FL,text:captionText()});$('ovmsg').textContent='נשלח.';}catch(err){if(err&&err.name!=='AbortError')$('ovmsg').textContent='השיתוף לא עבד כאן. לחיצה ארוכה על התמונה ושמירה.';}};
     const sv=$('ovsave');if(sv)sv.onclick=()=>{setTimeout(()=>{$('ovmsg').textContent='נשמר בהורדות. אפשר לשלוח בקבוצה.';},400);};}
