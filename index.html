@@ -681,6 +681,7 @@ body.snapv .cdn{display:none}
 @media(min-width:900px){.lvstand{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .lvsi.hi{box-shadow:inset 0 0 0 2px light-dark(#00c46a,#00ff87)}.lvsi.lo{box-shadow:inset 0 0 0 2px #e90052}.lvsi.lo .gwp{color:#e90052}
 .fmv{font-weight:800;font-size:11px}.fmv.up{color:light-dark(#00874a,#00ff87)}.fmv.dn{color:#e90052}
+.fseas{display:flex;flex-wrap:wrap;gap:5px}.fseas span{background:var(--bg);border-radius:99px;padding:3px 10px;font-size:12.5px}.fseas .up{background:light-dark(#dcf7e8,#0d3a24);color:light-dark(#006b3a,#7dffbd);font-weight:700}.fseas .dn{background:light-dark(#fde7ef,#3a0b2a);color:light-dark(#b0003e,#ff8fb4);font-weight:700}
 .ftr{display:grid;gap:5px}.ftr>div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.ftr .fsw{font-size:12px;color:var(--soft)}.ftr>div>b{margin-inline-start:auto;font-size:15px}
 .fmatch{background:var(--card);border-radius:16px;padding:12px;text-align:center}
 .fmt{display:inline-flex;align-items:center;gap:8px;font-size:18px}.fmt .shirt{width:30px;height:28px}.fmt em{font:900 26px Heebo,sans-serif;font-style:normal;color:light-dark(#b8860b,#ffd400);padding:0 4px}
@@ -1014,7 +1015,8 @@ function renderFinal(g){
     return `<div class="lvsdh">${cdot(m)}<b>${esc(m.he)}</b><span class="lvsdm">מקום ${z.pl}${z.mv?` (${z.mv>0?'עלה':'ירד'} ${Math.abs(z.mv)})`:''} · ${z.tot} בטבלה · <bdi dir="ltr">${z.p}</bdi> במחזור</span><button type="button" class="lvsdx" data-lvsd-close aria-label="סגירה">×</button></div>
       <div class="lvsdn">${capN?pill(`קפטן: <bdi>${esc(capN)}</bdi>${d.cap&&!d.cap[2]?' (סגן)':''}`,cp):''}${d.top?pill(`הכי טוב: <bdi>${esc(d.top[0])}</bdi>`,d.top[1]):''}${pill('על הספסל',bench)}${d.chip?`<span><b>${esc(CHIP[d.chip]||d.chip)}</b></span>`:''}${hit?pill('מינוס',`<bdi dir="ltr">−${hit}</bdi>`):''}${pill('עולמי',kr(md(m.id).orank[i]))}</div>
       ${tr.length?`<h4>החילופים</h4><div class="ftr">${tr.map(t=>{const v=t[1]-t[3];return `<div><span class="lpc up">${nmb(t[0])} ${t[1]}</span><span class="fsw">במקום</span><span class="lpc dn">${nmb(t[2])} ${t[3]}</span><b class="${v>0?'eo-g':v<0?'eo-bad':''}">${sg(v)}</b></div>`;}).join('')}</div>`:'<p class="lvsdk">בלי חילופים במחזור הזה.</p>'}
-      ${d.bb&&d.bb[1]>=6?`<p class="lvsdk">הכי טוב על הספסל: <bdi>${esc(d.bb[0])}</bdi> עם ${d.bb[1]}.</p>`:''}<a class="lvsdl" href="#coach-${m.slug}">לדף של ${esc(m.he)} ←</a>`;};
+      ${d.bb&&d.bb[1]>=6?`<p class="lvsdk">הכי טוב על הספסל: <bdi>${esc(d.bb[0])}</bdi> עם ${d.bb[1]}.</p>`:''}
+      <h4>העונה שלו עד עכשיו</h4><div class="fseas">${coachSeason(m,g).map(([t,c])=>`<span class="${c}">${esc(t)}</span>`).join('')}</div><a class="lvsdl" href="#coach-${m.slug}">לדף של ${esc(m.he)} ←</a>`;};
   const pts2=ms.map(m=>md(m.id).pts[i]);
   let h=`<section class="band lead lvlead"><div class="in"><div class="lvhero"><div class="lvhm"><p class="lvtop" style="color:var(--soft)">סיכום · מחזור ${g}</p><h1>${esc(T('headline'))}</h1><p class="dek">${esc(T('dek'))}</p>
    ${shareRow(`${(()=>{const p=phaseOf(g);return p&&g===p[2]&&p[2]>p[1]?`<button class="lnk" type="button" data-act="month">תמונת ${esc(p[0])}</button>`:'';})()}<details class="jabd"><summary class="lnk">איזו עקיצה בתמונה?</summary>${posterCtl(g)}</details>${g===D.current&&D.next&&hasPre(D.next.gw)?`<a class="lnk" href="#gw${D.next.gw}-pre">מחזור ${D.next.gw}: לפני הדדליין ←</a>`:''}`)}<p class="status" id="st" role="status"></p></div>
@@ -1022,7 +1024,7 @@ function renderFinal(g){
      <div class="lvst"><div><b>${lavg}</b><span>ממוצע הליגה · בעולם ${D.glob.avg[i]}</span></div><div><b>${gapTop}</b><span>${gapTop?`הפער בראש: ${esc(o[0].he)} מעל ${esc(andJ(o.filter(m=>md(m.id).tot[i]===md(o[1].id).tot[i]).map(m=>m.he)))}`:`תיקו בראש: ${esc(andJ(o.filter(m=>md(m.id).tot[i]===lead).map(m=>m.he)))}`}</span></div><div><b>${tc[1]}/${ms.length}</b><span>קפטן על <bdi>${esc(tc[0])}</bdi></span></div></div></aside></div>
    <div class="lvstand" role="list" aria-label="הטבלה בקצרה">${ord.map(z=>`<a role="listitem" class="lvsi${z.p==hi?' hi':z.p==lo?' lo':''}" href="#coach-${z.m.slug}" data-lvsd="${z.m.slug}" aria-expanded="false" aria-controls="lvsd"><span class="p">${z.pl}</span><span class="nm">${cdot(z.m)}${esc(z.m.he)}</span><span class="gwp">${z.p}</span><span class="sub"><span>${z.tot} בטבלה</span>${mvS(z.mv)}</span></a>`).join('')}</div>
    <div class="lvsd" id="lvsd" hidden></div>${ord.map(z=>`<template data-lvsdt="${z.m.slug}">${fpanel(z)}</template>`).join('')}
-   <p class="lvhint">המספר הגדול: נקודות במחזור. החצים: תזוזה בטבלה. לחיצה על מאמן: הקפטן, הספסל והחילופים שלו.</p>
+   <p class="lvhint">המספר הגדול: נקודות במחזור. החצים: תזוזה בטבלה. לחיצה על מאמן: הקפטן, הספסל, החילופים והעונה שלו.</p>
    <button type="button" class="lvtl" data-jump-to="f-table">לטבלה המלאה ↓</button></div></section>`;
   const rowsF=ord.map(z=>`<tr><td class="pos">${z.pl}${z.mv?`<span class="mv ${z.mv>0?'up':'dn'}">${z.mv>0?'▲':'▼'}${Math.abs(z.mv)}</span>`:''}</td><td><a class="team" href="#coach-${z.m.slug}">${cdot(z.m)}${esc(z.m.he)}</a></td><td class="n"><span class="gw ${z.p==hi?'hi':z.p==lo?'lo':''}">${z.p}</span></td><td class="n tot">${z.tot}</td><td class="n">${z.r?sg(-(lead-z.tot)):'–'}</td><td class="n" style="color:var(--soft)">${kr(md(z.m.id).orank[i])}</td></tr>`).join('');
   const kingTxt=`<div class="kings fkt"><div class="k king"><div class="lbl">מלך המחזור · ${esc(K.map(m=>m.he).join(', '))} · ${hi}</div><p>${esc(T('king'))}</p></div><div class="k flop"><div class="lbl">תחתית המחזור · ${esc(F.map(m=>m.he).join(', '))} · ${lo}</div><p>${esc(T('flop'))}</p></div></div>`;
@@ -2604,6 +2606,20 @@ function posterLiveFPL(g,ST){
   return waOut(cv,ST?H:Math.min(H,Math.ceil(y+30)),!!ST);
 }
 
+/* one coach's season so far, as short facts for his panel */
+function coachSeason(m,g){const ms=MG(),N=ms.length,v=md(m.id).pts.slice(0,g),out=[],wv=D.glob&&D.glob.avg;
+  const best=k=>Math.max(...ms.map(x=>md(x.id).pts[k])),worst=k=>Math.min(...ms.map(x=>md(x.id).pts[k]));
+  const kn=v.filter((p,k)=>p===best(k)).length,fn=v.filter((p,k)=>p===worst(k)).length;
+  out.push([kn?`מלך המחזור ${kn===1?'פעם אחת':`${kn} פעמים`}`:'עוד לא היה מלך המחזור',kn?'up':'']);
+  if(fn)out.push([`בתחתית ${fn===1?'פעם אחת':`${fn} פעמים`}`,'dn']);
+  if(wv){let n=0;for(let k=g-1;k>=0&&v[k]>wv[k];k--)n++;let u=0;for(let k=g-1;k>=0&&v[k]<wv[k];k--)u++;
+    if(n>=2)out.push([`${n} מחזורים ברצף מעל הממוצע העולמי`,'up']);else if(u>=2)out.push([`${u} מחזורים ברצף מתחת לממוצע העולמי`,'dn']);
+    const ab=v.filter((p,k)=>p>wv[k]).length;out.push([`מעל הממוצע העולמי ב־${ab} מתוך ${g}`,'']);}
+  const rk=k=>orderAt(k).findIndex(z=>z.id==m.id)+1,r=rk(g);let n=0;for(let k=g;k>=1&&rk(k)===r;k--)n++;
+  if(n>=2)out.push([`במקום ${r} כבר ${n} מחזורים`,r===1?'up':r===N?'dn':'']);
+  const hi=Math.max(...v),lo=Math.min(...v);out.push([`שיא: ${hi} (מחזור ${v.indexOf(hi)+1})`,'']);out.push([`שפל: ${lo} (מחזור ${v.indexOf(lo)+1})`,'']);
+  if(v[g-1]===hi&&g>1)out.push(['המחזור הזה: השיא שלו העונה','up']);else if(v[g-1]===lo&&g>1)out.push(['המחזור הזה: השפל שלו העונה','dn']);
+  return out;}
 /* the numbers behind a finished gameweek that the FPL app does not show: who swung the league, the match that decided it, the spice */
 function finalFacts(g){const i=g-1,ms=MG(),N=ms.length,G=D.gw[g]||{},E=(G.preview&&G.preview.eo)||[],K=(G.kick||[]).filter(f=>f[2]);
   const pl=E.map(r=>({name:r[0],team:r[1],pos:r[3],pts:r[5]||0,mult:Object.fromEntries(ms.map(m=>[m.id,(r[6]&&r[6][m.id])||0]))}));
