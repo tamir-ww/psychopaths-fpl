@@ -40,6 +40,11 @@ jobs:
           FORCE: ${{ github.event_name != 'schedule' }}
         run: node update.mjs _site
 
+      # a compressed copy in the log, so the data can be checked without downloading the Pages artifact
+      - name: Data snapshot for checks
+        if: steps.data.outputs.deploy == 'true'
+        run: echo "DATA64:$(gzip -9c _site/data.json | base64 -w0)"
+
       - name: Assemble the site
         if: steps.data.outputs.deploy == 'true'
         env:
