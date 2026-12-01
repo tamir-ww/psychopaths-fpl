@@ -2788,7 +2788,7 @@ function posterFinalCard(g){
   const SP=Fx.spice.filter(z=>!jTop||(z.k||topic(z.t))!==jTop).slice(0,3),spL=SP.map(z=>fkLines(z.t,F(700,25),CW-34,2));
   const mtL=MT?fkLines(`${MT.tot} נקודות לליגה · ${MT.best.m.he} ${plV(MT.best.n,'קיבל','קיבלו')} ממנו ${MT.best.v}, ${MT.worst.m.he} ${MT.worst.n>1?'כל אחד ':''}רק ${MT.worst.v}`,F(600,22),CW-40,2):[];
   const G=26,hHead=96+hl.length*56,hAv=Fx.wAvg!=null?64:0,hKF=PLR?190:136,hIm=IM.length?46+IM.length*72:0,hMt=MT?92+mtL.length*28:0,hSp=SP.length?46+sum(spL.map(l=>l.length*34+12)):0,
-    hJb=jt.length?34+jt.length*38+jl.length*30+22:0,TR=Math.ceil(Md.rows.length/2),hTab=46+TR*58;
+    hJb=jt.length?34+jt.length*38+jl.length*30+22:0,TR=Math.ceil(Md.rows.length/2),hTab=72+TR*58;
   const H=hHead+[hAv,hKF,hIm,hMt,hSp,hJb,hTab].filter(Boolean).reduce((a,b)=>a+b+G,0)+70;
   const cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;const x=cv.getContext('2d');x.scale(SC,SC);
   const t=(s,X,Y,f,c,al='right',dir='rtl')=>{x.direction=dir;x.font=f;x.fillStyle=c;x.textAlign=al;x.fillText(String(s),X,Y);x.direction='rtl';};
@@ -2839,8 +2839,11 @@ function posterFinalCard(g){
   {sect('הטבלה',y+26);
     /* the gap at the top, as a tag beside the title instead of a fake row */
     {const top=Md.rows[0],sec2=Md.rows.filter(r=>r.tot===(Md.rows[1]||{}).tot),gp=Md.rows[1]?top.tot-Md.rows[1].tot:0,lab=Md.rows[1]?(gp?`${top.he} מעל ${andJ(sec2.map(r=>r.he))} ב־${gp}`:`תיקו בראש: ${andJ(Md.rows.filter(r=>r.tot===top.tot).map(r=>r.he))}`):'',f=F(800,21),w=fkTw(lab,f)+36;
-      if(lab){rr(L0,y+2,w,36,18,'rgba(255,212,0,.14)');t(lab,L0+w-18,y+27,f,GOLD);}}
-    y+=46;const cw=(CW-14)/2;
+      if(lab){const tx=R0-fkTw('הטבלה',F(900,31))-18;rr(tx-w,y+2,w,36,18,'rgba(255,212,0,.14)');t(lab,tx-18,y+27,f,GOLD);}}
+    y+=44;const cw=(CW-14)/2;
+    /* small column labels over the numbers */
+    [0,1].forEach(col=>{const X=R0-(col+1)*cw-col*14;if(col&&Md.rows.length<=TR)return;t('מחזור',X+46,y+16,F(700,19),dim,'center');t('סה״כ',X+94,y+16,F(700,19),dim,'left');});
+    y+=26;
     Md.rows.forEach((r,j)=>{const col=j<TR?0:1,row=j%TR,X=R0-(col+1)*cw-col*14,yy=y+row*58,cy=yy+26,RX=X+cw-14,isK=r.pts===Fx.hi,isF=r.pts===Fx.lo;rr(X,yy,cw,50,16,'rgba(255,255,255,.06)');
       t(r.pl,RX,cy+9,F(900,24),r.top?GRN:dim,'right','ltr');dot(RX-36,cy,r.m,6);t(fit(r.he,F(800,25),cw-230),RX-50,cy+9,F(800,25),ink);
       if(r.mv){const up=r.mv>0,ax=RX-50-fkTw(fit(r.he,F(800,25),cw-230),F(800,25))-16;x.fillStyle=up?GRN:PNK;x.beginPath();if(up){x.moveTo(ax-7,cy+5);x.lineTo(ax+7,cy+5);x.lineTo(ax,cy-6);}else{x.moveTo(ax-7,cy-5);x.lineTo(ax+7,cy-5);x.lineTo(ax,cy+6);}x.fill();}
