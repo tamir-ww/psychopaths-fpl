@@ -682,6 +682,12 @@ body.snapv .cdn{display:none}
 .lvsi.hi{box-shadow:inset 0 0 0 2px light-dark(#00c46a,#00ff87)}.lvsi.lo{box-shadow:inset 0 0 0 2px #e90052}.lvsi.lo .gwp{color:#e90052}
 .fmv{font-weight:800;font-size:11px}.fmv.up{color:light-dark(#00874a,#00ff87)}.fmv.dn{color:#e90052}
 .ftr{display:grid;gap:5px}.ftr>div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.ftr .fsw{font-size:12px;color:var(--soft)}.ftr>div>b{margin-inline-start:auto;font-size:15px}
+.fmatch{background:var(--card);border-radius:16px;padding:12px;text-align:center}
+.fmt{display:inline-flex;align-items:center;gap:8px;font-size:18px}.fmt .shirt{width:30px;height:28px}.fmt em{font:900 26px Heebo,sans-serif;font-style:normal;color:light-dark(#b8860b,#ffd400);padding:0 4px}
+.fmatch p{margin:6px 0 0;font-size:14px;line-height:1.5}
+.fsp{list-style:none;padding:0;margin:0;display:grid;gap:8px}.fsp li{position:relative;padding-inline-start:18px;font-size:16px;line-height:1.45}.fsp li::before{content:"";position:absolute;inset-inline-start:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:#e90052}
+.fcaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.fcap{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:700}.fcap small{color:var(--soft);font-weight:600}.fcap b{font:900 16px Heebo,sans-serif}
+.fcap.up{box-shadow:inset 0 0 0 2px light-dark(#00c46a,#00ff87)}.fcap.up b{color:light-dark(#00874a,#00ff87)}.fcap.dn{box-shadow:inset 0 0 0 2px #e90052}.fcap.dn b{color:#e90052}
 .fkt .k{background:var(--card)!important;color:var(--ink)!important;border-radius:16px;border-top:5px solid #00c46a}.fkt .k.flop{border-top-color:#e90052}.fkt .k p{font-size:15px;line-height:1.55;color:var(--ink)}.fkt .lbl{font-weight:800;color:var(--soft)!important}.lvsi.hi .gwp{color:light-dark(#00874a,#00ff87)}
 .lvsi[aria-expanded=true]{background:var(--ink);color:var(--bg)}.lvsi[aria-expanded=true] .p{color:inherit;opacity:.7}
 .lvsd{margin-top:8px;background:var(--card);border-radius:16px;padding:12px;box-shadow:inset 0 0 0 1px var(--hair)}
@@ -1020,7 +1026,14 @@ function renderFinal(g){
    <button type="button" class="lvtl" data-jump-to="f-table">לטבלה המלאה ↓</button></div></section>`;
   const rowsF=ord.map(z=>`<tr><td class="pos">${z.pl}${z.mv?`<span class="mv ${z.mv>0?'up':'dn'}">${z.mv>0?'▲':'▼'}${Math.abs(z.mv)}</span>`:''}</td><td><a class="team" href="#coach-${z.m.slug}">${cdot(z.m)}${esc(z.m.he)}</a></td><td class="n"><span class="gw ${z.p==hi?'hi':z.p==lo?'lo':''}">${z.p}</span></td><td class="n tot">${z.tot}</td><td class="n">${z.r?sg(-(lead-z.tot)):'–'}</td><td class="n" style="color:var(--soft)">${kr(md(z.m.id).orank[i])}</td></tr>`).join('');
   const kingTxt=`<div class="kings fkt"><div class="k king"><div class="lbl">מלך המחזור · ${esc(K.map(m=>m.he).join(', '))} · ${hi}</div><p>${esc(T('king'))}</p></div><div class="k flop"><div class="lbl">תחתית המחזור · ${esc(F.map(m=>m.he).join(', '))} · ${lo}</div><p>${esc(T('flop'))}</p></div></div>`;
-  h+=sec('f-story','מי עשה את המחזור',kingTxt);
+  const Fx=finalFacts(g);
+  if(Fx.imp.length||Fx.match){const mt=Fx.match;
+    h+=sec('f-made','מי עשה את המחזור',`${Fx.imp.length?`<p class="lvk">השחקנים שהזיזו הכי הרבה נקודות בין המאמנים:</p>${Fx.imp.map(z=>`<div class="eo-row lvmo">${shirt(z.p.team,z.p.pos===1)}<div><b>${nmb(z.p.name)}</b> <small>${z.p.pts} נק׳${z.why?` · ${esc(z.why)}`:''}</small><br><span class="${z.v>0?'eo-g':'eo-bad'}">${sg(z.v)} ל${esc(andJ(z.who.map(m=>m.he)))}</span> <small>מול שאר הליגה</small></div></div>`).join('')}`:''}
+      ${mt?`<h3 class="kar lvh3">המשחק של המחזור</h3><div class="fmatch"><div class="fmt" dir="ltr">${shirt(mt.h)}<b>${esc(mt.h)}</b><em>${mt.hs!=null?`${mt.hs}–${mt.as}`:'–'}</em><b>${esc(mt.a)}</b>${shirt(mt.a)}</div><p>${mt.tot} נקודות לליגה. ${cdot(mt.best.m)}<b>${esc(mt.best.m.he)}</b> קיבל ממנו ${mt.best.v}, ${cdot(mt.worst.m)}<b>${esc(mt.worst.m.he)}</b> רק ${mt.worst.v}.</p></div>`:''}`);}
+  if(Fx.spice.length||Fx.caps.length){const best=Math.max(...Fx.caps.map(c=>c.pts)),w0=Math.min(...Fx.caps.map(c=>c.pts)),worst=Fx.caps.filter(c=>c.pts===w0).length===1?w0:-1;
+    h+=sec('f-spice','פיקנטריה',`${Fx.spice.length?`<ul class="fsp">${Fx.spice.map(z=>`<li>${esc(z.t)}</li>`).join('')}</ul>`:''}
+      ${Fx.caps.length?`<h3 class="kar lvh3">הקפטנים</h3><div class="fcaps">${Fx.caps.map(c=>`<span class="fcap${best!==worst&&c.pts===best?' up':best!==worst&&c.pts===worst?' dn':''}"><bdi>${esc(c.name)}</bdi> <small>${c.who.length===1?esc(c.who[0].he):`<bdi dir="ltr">×${c.who.length}</bdi>`}</small><b>${c.pts}</b></span>`).join('')}</div><p class="note">כמה מאמנים שמו עליו קפטן, ומה הביא כולל הסרט.</p>`:''}`);}
+  h+=sec('f-story','מלך ותחתית',kingTxt);
   h+=meFinal(g);
   h+=gwAwardsSection(g);
   h+=betsSection(g);
@@ -2154,6 +2167,13 @@ const fkTw=(s,f)=>{fkMeasure.font=f;return fkMeasure.measureText(String(s)).widt
 const fkLines=(s,f,mw,maxL)=>{const w=String(s).split(' '),L=[];let ln='';for(const k of w){const tt=ln?ln+' '+k:k;if(fkTw(tt,f)>mw&&ln){L.push(ln);ln=k;}else ln=tt;}if(ln)L.push(ln);if(L.length>maxL){L.length=maxL;let z=L[maxL-1];while(z.length>2&&fkTw(z+'…',f)>mw)z=z.slice(0,-1);L[maxL-1]=z+'…';}return L;};
 let FK_SPLIT=false;
 /* a feed image taller than about a phone screen and a half is sent as 2-3 images, cut between cards into similar heights; the full image stays the fallback */
+/* WhatsApp sends images at most 1600px on the long side; doing that resize here, in halving steps, keeps the text sharper than its own resize */
+function waOut(cv,Hc,story){const W0=cv.width,H0=Hc?Math.min(cv.height,Math.round(Hc*cv.width/1080)):cv.height,LIM=story?1920:1600;
+  let c=cv;if(H0<cv.height){c=document.createElement('canvas');c.width=W0;c.height=H0;c.getContext('2d').drawImage(cv,0,0);}
+  const k=Math.min(1,LIM/Math.max(W0,H0));let w=W0,h=H0;
+  const tw=Math.round(W0*k);while(k<1&&w/2>=tw){const n=document.createElement('canvas');n.width=Math.round(w/2);n.height=Math.round(h/2);const nx=n.getContext('2d');nx.imageSmoothingEnabled=true;nx.imageSmoothingQuality='high';nx.drawImage(c,0,0,n.width,n.height);c=n;w=n.width;h=n.height;}
+  if(k<1){const n=document.createElement('canvas');n.width=Math.round(W0*k);n.height=Math.round(H0*k);const nx=n.getContext('2d');nx.imageSmoothingEnabled=true;nx.imageSmoothingQuality='high';nx.drawImage(c,0,0,n.width,n.height);c=n;}
+  return new Promise(r=>c.toBlob(r,'image/jpeg',0.93));}
 function fkSplit(cv,H,cuts){const toB=c=>new Promise(r=>c.toBlob(r,'image/jpeg',0.92));const split=FK_SPLIT;FK_SPLIT=false;const W=1080,SC=2,LIM=1900,FH=120,CH=92,NX=46,{P,P2,BG,WH,SOFT,HB}=FK,R0=W-56,L0=56;
   if(!split||H<=LIM+200)return toB(cv);
   const c=[...new Set(cuts)].sort((a,b)=>a-b).filter(v=>v>260&&v<H-FH-40).map(v=>v-14);if(!c.length)return toB(cv);
@@ -2576,8 +2596,7 @@ function posterLiveFPL(g,ST){
       [...z.up.map(q=>[q,'g']),...z.dn.map(q=>[q,'b'])].forEach(([q,tn])=>{const lab=q.p.name+(q.c?' (C)':''),w=fkTw(lab,f)+28;if(xx-w<L0)return;rr(xx-w,yy+12,w,36,18,tn==='g'?'rgba(0,255,133,.16)':'rgba(255,77,141,.18)');t(lab,xx-w/2,yy+37,f,tn==='g'?GRN:PNK,'center','ltr');xx-=w+8;});});
     y+=ND.length*56+gap;}
   t(L.done?'סיכום הסיום יוצא אחרי הבונוסים':`${L.left.length} משחקים נשארו · מה כל אחד צריך: באתר`,R0,y+16,`600 19px ${HB}`,dim);y+=40;
-  const Hc=ST?H:Math.min(H,Math.ceil(y+30));if(Hc<H){const c2=document.createElement('canvas');c2.width=W*SC;c2.height=Hc*SC;c2.getContext('2d').drawImage(cv,0,0);return new Promise(r=>c2.toBlob(r,'image/jpeg',0.92));}
-  return new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));
+  return waOut(cv,ST?H:Math.min(H,Math.ceil(y+30)),!!ST);
 }
 
 /* the numbers behind a finished gameweek that the FPL app does not show: who swung the league, the match that decided it, the spice */
@@ -2635,7 +2654,7 @@ function posterFinalCard(g){
   const dot=(X,Y,m,r=7)=>{x.beginPath();x.arc(X,Y,r,0,Math.PI*2);x.fillStyle=coachCol(m);x.fill();};
   const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2b0033');bg.addColorStop(1,'#13001a');x.fillStyle=bg;x.fillRect(0,0,W,H);
   const gl=x.createRadialGradient(W*.8,60,0,W*.8,60,560);gl.addColorStop(0,'rgba(140,30,180,.45)');gl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gl;x.fillRect(0,0,W,H);
-  const sect=(s,Y,sub)=>{t(s,R0,Y,`900 30px ${HB}`,ink);if(sub)t(sub,R0-fkTw(s,`900 30px ${HB}`)-16,Y,`600 19px ${HB}`,dim);};
+  const sect=(s,Y,sub)=>{t(s,R0,Y,`900 30px ${HB}`,ink);if(sub)t(sub,R0-fkTw(s,`900 30px ${HB}`)-16,Y,`600 20px ${HB}`,soft);};
   const line=Y=>{x.fillStyle='rgba(255,255,255,.08)';x.fillRect(L0,Y,CW,1.5);};
   /* header */
   fkLogo(x,L0+34,66,34);t(`פסיכו פאנטזי · סיכום מחזור ${g}`,R0,64,`800 26px ${HB}`,GRN);
@@ -2644,12 +2663,12 @@ function posterFinalCard(g){
   /* king and flop, with how often this season */
   const kw=(CW-16)/2;[[Fx.K,Fx.hi,'מלך המחזור',GRN,'rgba(0,255,133,.13)',Fx.K.length===1?(Fx.kingN(Fx.K[0])===1?'פעם ראשונה העונה':`פעם ${Fx.kingN(Fx.K[0])} העונה`):''],[Fx.F,Fx.lo,'תחתית המחזור',PNK,'rgba(255,77,141,.13)',Fx.F.length===1?(Fx.flopN(Fx.F[0])===1?'פעם ראשונה העונה':`פעם ${Fx.flopN(Fx.F[0])} העונה`):'']].forEach(([who,v,lab,c,f,sub],k)=>{const X=R0-(k+1)*kw-k*16;rr(X,y,kw,hKF,22,f);
     t(lab,X+kw-24,y+38,`700 20px ${HB}`,soft);const nmS=who.map(m=>m.he).join(', ');t(fit(nmS,`900 32px ${HB}`,kw-150),X+kw-24,y+84,`900 32px ${HB}`,ink);if(who.length===1)dot(X+kw-36-fkTw(nmS,`900 32px ${HB}`)-10,y+73,who[0]);
-    if(sub)t(sub,X+kw-24,y+118,`600 19px ${HB}`,dim);t(String(v),X+24,y+104,`900 64px ${HB}`,c,'left','ltr');});
+    if(sub)t(sub,X+kw-24,y+118,`600 20px ${HB}`,soft);t(String(v),X+24,y+104,`900 64px ${HB}`,c,'left','ltr');});
   y+=hKF+gap+30;
   /* the players who swung it */
   if(hIm){sect('מי עשה את המחזור',y,'נקודות מול שאר הליגה');y+=14;
     IM.forEach((z,j)=>{const yy=y+j*76;if(j)line(yy);const cy=yy+40;cvShirt(x,R0-22,cy,40,z.p.team,z.p.pos===1);
-      t(z.p.name,R0-54,cy-2,`900 27px ${HB}`,ink,'right','ltr');t(`${z.p.pts} נק׳${z.why?` · ${z.why}`:''}`,R0-54,cy+26,`600 18px ${HB}`,dim);
+      t(z.p.name,R0-54,cy-2,`900 27px ${HB}`,ink,'right','ltr');t(`${z.p.pts} נק׳${z.why?` · ${z.why}`:''}`,R0-54,cy+27,`600 20px ${HB}`,soft);
       const sv=(z.v>0?'+':'−')+Math.abs(z.v),who='ל'+andJ(z.who.map(m=>m.he));t(sv,L0+8,cy+6,`900 36px ${HB}`,z.v>0?GRN:PNK,'left','ltr');const sw=fkTw(sv,`900 36px ${HB}`);
       t(fit(who,`800 21px ${HB}`,CW/2-sw-30),L0+sw+22,cy+4,`800 21px ${HB}`,ink,'left');});
     y+=IM.length*76+gap+30;}
@@ -2657,28 +2676,27 @@ function posterFinalCard(g){
   if(hMt){sect('המשחק של המחזור',y);y+=16;rr(L0,y,CW,108,22,'rgba(255,255,255,.06)');const cx=W/2,cy=y+44;
     const sc=MT.hs!=null?`${MT.hs}–${MT.as}`:'–',sf=`900 40px ${HB}`;t(sc,cx,cy+14,sf,GOLD,'center','ltr');const hw=fkTw(sc,sf)/2;
     t(MT.h,cx-hw-60,cy+12,`900 30px ${HB}`,ink,'right','ltr');cvShirt(x,cx-hw-30,cy,34,MT.h);t(MT.a,cx+hw+60,cy+12,`900 30px ${HB}`,ink,'left','ltr');cvShirt(x,cx+hw+30,cy,34,MT.a);
-    t(fit(`${MT.tot} נקודות לליגה · ${MT.best.m.he} קיבל ממנו ${MT.best.v}, ${MT.worst.m.he} רק ${MT.worst.v}`,`600 20px ${HB}`,CW-40),cx,y+92,`600 20px ${HB}`,soft,'center');
+    t(fit(`${MT.tot} נקודות לליגה · ${MT.best.m.he} קיבל ממנו ${MT.best.v}, ${MT.worst.m.he} רק ${MT.worst.v}`,`600 22px ${HB}`,CW-40),cx,y+94,`600 22px ${HB}`,soft,'center');
     y+=108+gap+30;}
   /* spice */
   if(hSp){sect('פיקנטריה',y);y+=12;
     SP.forEach((z,k)=>{const ls=spL[k];x.beginPath();x.arc(R0-6,y+22,6,0,Math.PI*2);x.fillStyle=PNK;x.fill();ls.forEach((s,q)=>t(s,R0-24,y+30+q*32,`700 23px ${HB}`,ink));y+=ls.length*32+18;});
     y+=gap+18;}
   /* captains */
-  if(hCp){sect('הקפטנים',y,'כמה מאמנים ומה הביא כולל הסרט');y+=18;const best=Math.max(...CP.map(c=>c.pts)),worst=Math.min(...CP.map(c=>c.pts));let xx=R0;
+  if(hCp){sect('הקפטנים',y,'כמה מאמנים ומה הביא כולל הסרט');y+=18;const best=Math.max(...CP.map(c=>c.pts)),w0=Math.min(...CP.map(c=>c.pts)),worst=CP.filter(c=>c.pts===w0).length===1?w0:-1;let xx=R0;
     CP.forEach(c=>{const lab=`${c.name} ${c.who.length===1?c.who[0].he:'×'+c.who.length}`,pv=String(c.pts),f1=`800 21px ${HB}`,f2=`900 22px ${HB}`,w=fkTw(lab,f1)+fkTw(pv,f2)+44;if(xx-w<L0)return;
       rr(xx-w,y,w,46,23,c.pts===best&&best!==worst?'rgba(0,255,133,.16)':c.pts===worst&&best!==worst?'rgba(255,77,141,.16)':'rgba(255,255,255,.08)');t(lab,xx-16,y+31,f1,ink);t(pv,xx-w+16,y+31,f2,c.pts===best&&best!==worst?GRN:c.pts===worst&&best!==worst?PNK:ink,'left','ltr');xx-=w+10;});
     y+=46+gap+30;}
   /* the table, slim */
-  t('במחזור',L0+40,y,`700 16px ${HB}`,dim,'center');t('בטבלה',L0+140,y,`700 16px ${HB}`,dim,'center');y+=10;
+  t('במחזור',L0+40,y,`700 18px ${HB}`,soft,'center');t('בטבלה',L0+140,y,`700 18px ${HB}`,soft,'center');y+=10;
   Md.rows.forEach((r,j)=>{const yy=y+j*rowH,cy=yy+rowH/2;if(j)line(yy);const isK=r.pts===Fx.hi,isF=r.pts===Fx.lo;
     t(r.pl,R0,cy+8,`900 23px ${HB}`,r.top?GRN:dim,'right','ltr');
     if(r.mv){const up=r.mv>0;x.fillStyle=up?GRN:PNK;x.beginPath();const ax=R0-40,ay=cy;if(up){x.moveTo(ax-7,ay+5);x.lineTo(ax+7,ay+5);x.lineTo(ax,ay-6);}else{x.moveTo(ax-7,ay-5);x.lineTo(ax+7,ay-5);x.lineTo(ax,ay+6);}x.fill();}
     dot(R0-62,cy,r.m,6);t(r.he,R0-76,cy+8,`800 24px ${HB}`,ink);
     rr(L0,cy-19,80,38,19,isK?GRN:isF?PNK:'rgba(255,255,255,.1)');t(String(r.pts),L0+40,cy+9,`900 25px ${HB}`,isK?'#13001a':ink,'center','ltr');t(String(r.tot),L0+140,cy+8,`800 22px ${HB}`,soft,'center','ltr');});
   y+=Md.rows.length*rowH+24;
-  if(Md.next){t(`מחזור ${Md.next.gw}: הדדליין ${Md.next.dl}`,R0,y+22,`700 20px ${HB}`,dim);y+=44;}
-  const Hc=Math.min(H,Math.ceil(y+24));if(Hc<H){const c2=document.createElement('canvas');c2.width=W*SC;c2.height=Hc*SC;c2.getContext('2d').drawImage(cv,0,0);return new Promise(r=>c2.toBlob(r,'image/jpeg',0.92));}
-  return new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));
+  if(Md.next){t(`מחזור ${Md.next.gw}: הדדליין ${Md.next.dl}`,R0,y+22,`700 21px ${HB}`,soft);y+=44;}
+  return waOut(cv,Math.min(H,Math.ceil(y+24)));
 }
 
 function posterFPL(g,Md,ST){
@@ -2856,8 +2874,7 @@ function posterOpeningCard(g){
   if(hSp){sect('פיקנטריה',y);y+=20;
     SPX.forEach((s2,k)=>{const yy=y+k*42;rr(R0-10,yy+16,10,10,5,PNK);t(fit(s2,`600 22px ${HB}`,CW-30),R0-24,yy+28,`600 22px ${HB}`,soft);});y+=SPX.length*42;}
   /* trim the unused bottom */
-  const Hc=Math.min(H,Math.ceil(y+50));if(Hc<H){const c2=document.createElement('canvas');c2.width=W*SC;c2.height=Hc*SC;c2.getContext('2d').drawImage(cv,0,0);return new Promise(r=>c2.toBlob(r,'image/jpeg',0.92));}
-  return new Promise(r=>cv.toBlob(r,'image/jpeg',0.92));
+  return waOut(cv,Math.min(H,Math.ceil(y+50)));
 }
 
 function eoModel(g){
@@ -3061,17 +3078,17 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
   if(b.dataset.act==='wa'){const txt=captionText();try{await navigator.clipboard.writeText(txt);st.textContent='הכיתוב הועתק. מדביקים מתחת לתמונה בקבוצה.';}catch(err){overlay(`<p>ההעתקה האוטומטית נחסמה. סמנו והעתיקו:</p><textarea readonly>${esc(txt)}</textarea>`);}}
   let ACT=b.dataset.act;
   if(ACT==='wa1'){const rec=IMGP&&IMGP.k===imgKey()&&IMGP.blob?IMGP:null;
-    if(rec){const fn=imgName('feed',''),BL=rec.blob.parts||[rec.blob],FL=typeof File!=='undefined'?BL.map((b,i)=>new File([b],BL.length>1?fn.replace('.jpg',`-${i+1}.jpg`):fn,{type:'image/jpeg'})):null,cap=captionText();
-      if(FL&&navigator.canShare&&navigator.canShare({files:FL})){try{navigator.clipboard&&navigator.clipboard.writeText(cap).catch(()=>{});}catch(e){}
-        try{await navigator.share({files:FL,text:cap});if(st)st.textContent='';}catch(err){if(err&&err.name!=='AbortError'&&st)st.textContent='השיתוף לא נפתח. נסו שוב.';}return;}
+    if(rec){const fn=imgName('feed',''),BL=rec.blob.parts||[rec.blob],FL=typeof File!=='undefined'?BL.map((b,i)=>new File([b],BL.length>1?fn.replace('.jpg',`-${i+1}.jpg`):fn,{type:'image/jpeg'})):null;
+      if(FL&&navigator.canShare&&navigator.canShare({files:FL})){
+        try{await navigator.share({files:FL});if(st)st.textContent='';}catch(err){if(err&&err.name!=='AbortError'&&st)st.textContent='השיתוף לא נפתח. נסו שוב.';}return;}
       BL.forEach((b,i)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=BL.length>1?fn.replace('.jpg',`-${i+1}.jpg`):fn;document.body.appendChild(a);setTimeout(()=>{a.click();a.remove();},i*400);});
-      try{await navigator.clipboard.writeText(cap);if(st)st.textContent=BL.length>1?`${BL.length} תמונות ירדו והכיתוב הועתק. שולחים אותן יחד.`:'התמונה ירדה והכיתוב הועתק. מדביקים בקבוצה.';}catch(e){if(st)st.textContent='התמונה ירדה.';}return;}
+      if(st)st.textContent=BL.length>1?`${BL.length} תמונות ירדו. שולחים אותן יחד בקבוצה.`:'התמונה ירדה. שולחים אותה בקבוצה.';return;}
     ACT='img';}
   const MODE={month:'month',hall:'hall',card:'card',cardstory:'card',liveimg:'live',openimg:'open'}[ACT]||'';if(['img','story','month','hall','card','cardstory','liveimg','openimg'].includes(ACT)){const mo=MODE==='month',fm=(ACT==='story'||ACT==='cardstory')?'story':'feed';if(!st){overlay('<p>מכין…</p>');}else st.textContent='מכין את התמונה…';const blob=await poster(fm,MODE);if(!blob){st.textContent='לא הצלחתי להכין תמונה.';return;}
     const fn=MODE==='hall'?`psychopaths-hall-gw${D.current}.jpg`:MODE==='card'?`psychopaths-card-${(MG().find(z=>z.id===S.coachId)||{}).slug}${fm==='story'?'-story':''}.jpg`:mo?`psychopaths-month-gw${S.gw}.jpg`:`psychopaths-gw${S.gw}-${MODE==='live'||(!MODE&&S.ph==='preview'&&hasLive(S.gw))?'live':S.ph==='final'?'final':S.ph==='pre'?'deadline':'opening'}${fm==='story'?'-story':''}.jpg`,u=URL.createObjectURL(blob);st.textContent='';
     const BL=blob.parts||[blob],US=BL.map(b=>BL.length>1?URL.createObjectURL(b):u),FN=BL.map((b,i)=>BL.length>1?fn.replace('.jpg',`-${i+1}.jpg`):fn),FL=typeof File!=='undefined'?BL.map((b,i)=>new File([b],FN[i],{type:'image/jpeg'})):null,file=FL&&FL[0],canSh=!!(FL&&navigator.canShare&&navigator.canShare({files:FL}));
     overlay(`${US.map((x,i)=>`<img src="${x}" alt="תמונת מחזור ${S.gw}${BL.length>1?`, חלק ${i+1} מתוך ${BL.length}`:''}">`).join('')}${canSh?`<button class="btn" type="button" id="ovshare">${BL.length>1?`שתף ${BL.length} תמונות לווטסאפ`:'שתף לווטסאפ'}</button>`:''}${US.map((x,i)=>`<a class="btn ${canSh||i?'ghost':''}"${i?'':' id="ovsave"'} href="${x}" download="${FN[i]}">${BL.length>1?`שמור תמונה ${i+1}`:'שמור את התמונה'}</a>`).join('')}${!MODE&&fm==='feed'?'<button class="btn ghost" type="button" data-act="story">גרסה לסטורי</button>':''}<p class="note" id="ovmsg">${isTouch?'אפשר גם לחיצה ארוכה על התמונה ושמירה.':''}</p>`);
-    const sh=$('ovshare');if(sh)sh.onclick=async()=>{try{await navigator.share({files:FL,text:captionText()});$('ovmsg').textContent='נשלח.';}catch(err){if(err&&err.name!=='AbortError')$('ovmsg').textContent='השיתוף לא עבד כאן. לחיצה ארוכה על התמונה ושמירה.';}};
+    const sh=$('ovshare');if(sh)sh.onclick=async()=>{try{await navigator.share({files:FL});$('ovmsg').textContent='נשלח.';}catch(err){if(err&&err.name!=='AbortError')$('ovmsg').textContent='השיתוף לא עבד כאן. לחיצה ארוכה על התמונה ושמירה.';}};
     const sv=$('ovsave');if(sv)sv.onclick=()=>{setTimeout(()=>{$('ovmsg').textContent='נשמר בהורדות. אפשר לשלוח בקבוצה.';},400);};}
 });
 
