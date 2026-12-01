@@ -2683,9 +2683,17 @@ function finalFacts(g){const i=g-1,ms=MG(),N=ms.length,G=D.gw[g]||{},E=(G.previe
   if(D.glob&&D.glob.avg){const wv=k=>D.glob.avg[k];
     const ab=ms.map(m=>({m,n:run(k=>md(m.id).pts[k-1]>wv(k-1))})),mx=Math.max(...ab.map(z=>z.n));if(mx>=4){const who=ab.filter(z=>z.n===mx).map(z=>z.m);S.push({w:58,t:`${andJ(who.map(nm))} ${mx} מחזורים ברצף מעל הממוצע העולמי${who.length>1?', כל אחד':''}`});}
     const lg=Array.from({length:g},(_,k)=>sum(ms.map(m=>md(m.id).pts[k]))/N>wv(k)).filter(Boolean).length;if(lg===g&&g>=5)S.push({w:50,t:`הליגה מעל הממוצע העולמי ב־${g} מתוך ${g} מחזורים`});}
-  {const cb={};ms.forEach(m=>{const v=capPts(m.id,g);(cb[v]=cb[v]||[]).push(m);});const big=Object.entries(cb).sort((a,b)=>b[1].length-a[1].length)[0];if(big&&big[1].length>=N-2&&big[1].length<N)S.push({w:81,t:`${big[1].length} מתוך ${N} קפטנים הביאו בדיוק אותו דבר: ${big[0]} נקודות עם הסרט. רק ${andJ(ms.filter(m=>!big[1].includes(m)).map(nm))} ${plV(N-big[1].length,'יצא','יצאו')} מזה`});}
+  {const cb={};ms.forEach(m=>{const v=capPts(m.id,g);(cb[v]=cb[v]||[]).push(m);});const big=Object.entries(cb).sort((a,b)=>b[1].length-a[1].length)[0];if(big&&big[1].length>=N-2&&big[1].length<N)S.push({w:81,k:'caps',t:`${big[1].length} מתוך ${N} קפטנים הביאו בדיוק אותו דבר: ${big[0]} נקודות עם הסרט. רק ${andJ(ms.filter(m=>!big[1].includes(m)).map(nm))} ${plV(N-big[1].length,'יצא','יצאו')} מזה`});}
   if(i>0){const up=ms.filter(m=>md(m.id).orank[i]<md(m.id).orank[i-1]);if(up.length===1)S.push({w:55,t:`${nm(up[0])} היחיד שעלה בדירוג העולמי השבוע`});else if(up.length===N-1){const dn=ms.find(m=>!up.includes(m));S.push({w:55,t:`כולם עלו בדירוג העולמי חוץ מ${nm(dn)}`});}}
   ms.forEach(m=>{const v=md(m.id).pts;if(g>=4&&v[i]>=Math.max(...v.slice(0,g))&&v[i]<Math.max(...allP))S.push({w:63,t:`${v[i]}: המחזור הכי טוב של ${nm(m)} העונה`});});
+  /* last week's favourite captain, dropped by everyone, and then he scores */
+  if(g>1){const cnt={};ms.forEach(m=>{const d0=md(m.id).d[i-1];if(d0&&d0.cap){const c=d0.cap[2]?d0.cap[0]:d0.vc[0];cnt[c]=(cnt[c]||0)+1;}});
+    Object.entries(cnt).forEach(([c,n])=>{const p=pl.find(z=>z.name===c);if(n>=Math.ceil(N/2)&&!caps.some(z=>z.name===c)&&p&&p.pts>=8)S.push({w:92,k:'capshift',t:`במחזור שעבר ${n} מתוך ${N} שמו קפטן על ${c}. השבוע אף אחד, והוא עשה ${p.pts}`});});}
+  /* the king who is still last: one line instead of two */
+  if(Km.length===1&&rk(Km[0],g)===N){const kn=kingN(Km[0]),ln=run(k=>rk(Km[0],k)===N);
+    for(let q=S.length-1;q>=0;q--)if(S[q].t.startsWith(`${nm(Km[0])} מלך המחזור בפעם`)||S[q].t.startsWith(`${nm(Km[0])} אחרון כבר`)||S[q].t.startsWith(`פעם ראשונה העונה ש${nm(Km[0])}`))S.splice(q,1);
+    S.push({w:90,k:'king',t:`${nm(Km[0])} מלך המחזור, ועדיין אחרון בטבלה${ln>=2?` כבר ${ln} מחזורים ברצף`:''}`});}
+  S.forEach(z=>{z.t=z.t.replace(/\bHaaland\b/g,'האלנד');});
   const spice=S.sort((a,b)=>b.w-a.w).filter((z,k,A)=>A.findIndex(y=>y.t===z.t)===k).slice(0,4);
   const topOf=m=>pl.filter(p=>p.mult[m.id]>0&&p.pts).map(p=>({p,v:p.pts*p.mult[m.id],c:p.mult[m.id]>=2})).sort((a,b)=>b.v-a.v).slice(0,3);
   const wAvg=D.glob&&D.glob.avg?D.glob.avg[i]:null,lgAbove=wAvg==null?null:Array.from({length:g},(_,k)=>sum(ms.map(m=>md(m.id).pts[k]))/N>D.glob.avg[k]).filter(Boolean).length;
@@ -2702,8 +2710,8 @@ function posterFinalCard(g){
   const JC=(D.gw[g]&&D.gw[g].final&&D.gw[g].final.jabs)||autoFinal(g).jabs||[],JB=JC.find(j=>Md.jab&&Md.jab.startsWith(j[0]+'. ')),jTitle=JB?JB[0]:'',jWho=JB?JB[1]:'',jText=JB?Md.jab.slice(JB[0].length+2):(Md.jab||'');
   const jt=jTitle?fkLines(jTitle,F(900,29),CW-50,2):[],jl=jText?fkLines(jText,F(600,23),CW-50,2):[];
   const TOP=[['caps',/קפטן|הסרט/],['bench',/ספסל/],['tr',/חילוף|העברה|במקום|מכר|קנה/],['king',/מלך המחזור/],['flop',/תחתית/],['frozen',/לא זזה|קפוא|אותו סדר/],['tight',/צמוד/],['world',/העולם|עולמי/],['gap',/הפער בראש/]];
-  const topic=s=>(TOP.find(([,re])=>re.test(s))||[''])[0],jTop=topic(jTitle+' '+jText);
-  const SP=Fx.spice.filter(z=>!jTop||topic(z.t)!==jTop).slice(0,3),spL=SP.map(z=>fkLines(z.t,F(700,25),CW-34,2));
+  const topic=s=>(TOP.find(([,re])=>re.test(s))||[''])[0],jTop=topic(jTitle||jText);
+  const SP=Fx.spice.filter(z=>!jTop||(z.k||topic(z.t))!==jTop).slice(0,3),spL=SP.map(z=>fkLines(z.t,F(700,25),CW-34,2));
   const mtL=MT?fkLines(`${MT.tot} נקודות לליגה · ${MT.best.m.he} ${plV(MT.best.n,'קיבל','קיבלו')} ממנו ${MT.best.v}, ${MT.worst.m.he} ${MT.worst.n>1?'כל אחד ':''}רק ${MT.worst.v}`,F(600,22),CW-40,2):[];
   const G=26,hHead=96+hl.length*56,hAv=Fx.wAvg!=null?64:0,hKF=PLR?190:136,hIm=IM.length?46+IM.length*72:0,hMt=MT?92+mtL.length*28:0,hSp=SP.length?46+sum(spL.map(l=>l.length*34+12)):0,
     hJb=jt.length?34+jt.length*38+jl.length*30+22:0,TR=Math.ceil(Md.rows.length/2),hTab=46+TR*58;
