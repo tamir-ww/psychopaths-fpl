@@ -2701,7 +2701,9 @@ function posterFinalCard(g){
   /* the jab picked on the page: title, who, first sentence */
   const JC=(D.gw[g]&&D.gw[g].final&&D.gw[g].final.jabs)||autoFinal(g).jabs||[],JB=JC.find(j=>Md.jab&&Md.jab.startsWith(j[0]+'. ')),jTitle=JB?JB[0]:'',jWho=JB?JB[1]:'',jText=JB?Md.jab.slice(JB[0].length+2):(Md.jab||'');
   const jt=jTitle?fkLines(jTitle,F(900,29),CW-50,2):[],jl=jText?fkLines(jText,F(600,23),CW-50,2):[];
-  const SP=Fx.spice.slice(0,3),spL=SP.map(z=>fkLines(z.t,F(700,25),CW-34,2));
+  const TOP=[['caps',/קפטן|הסרט/],['bench',/ספסל/],['tr',/חילוף|העברה|במקום|מכר|קנה/],['king',/מלך המחזור/],['flop',/תחתית/],['frozen',/לא זזה|קפוא|אותו סדר/],['tight',/צמוד/],['world',/העולם|עולמי/],['gap',/הפער בראש/]];
+  const topic=s=>(TOP.find(([,re])=>re.test(s))||[''])[0],jTop=topic(jTitle+' '+jText);
+  const SP=Fx.spice.filter(z=>!jTop||topic(z.t)!==jTop).slice(0,3),spL=SP.map(z=>fkLines(z.t,F(700,25),CW-34,2));
   const mtL=MT?fkLines(`${MT.tot} נקודות לליגה · ${MT.best.m.he} ${plV(MT.best.n,'קיבל','קיבלו')} ממנו ${MT.best.v}, ${MT.worst.m.he} ${MT.worst.n>1?'כל אחד ':''}רק ${MT.worst.v}`,F(600,22),CW-40,2):[];
   const G=26,hHead=96+hl.length*56,hAv=Fx.wAvg!=null?64:0,hKF=PLR?190:136,hIm=IM.length?46+IM.length*72:0,hMt=MT?92+mtL.length*28:0,hSp=SP.length?46+sum(spL.map(l=>l.length*34+12)):0,
     hJb=jt.length?34+jt.length*38+jl.length*30+22:0,TR=Math.ceil(Md.rows.length/2),hTab=46+TR*58;
@@ -2757,8 +2759,11 @@ function posterFinalCard(g){
       t(r.pl,RX,cy+9,F(900,24),r.top?GRN:dim,'right','ltr');dot(RX-36,cy,r.m,6);t(fit(r.he,F(800,25),cw-230),RX-50,cy+9,F(800,25),ink);
       if(r.mv){const up=r.mv>0,ax=RX-50-fkTw(fit(r.he,F(800,25),cw-230),F(800,25))-16;x.fillStyle=up?GRN:PNK;x.beginPath();if(up){x.moveTo(ax-7,cy+5);x.lineTo(ax+7,cy+5);x.lineTo(ax,cy-6);}else{x.moveTo(ax-7,cy-5);x.lineTo(ax+7,cy-5);x.lineTo(ax,cy+6);}x.fill();}
       rr(X+10,cy-19,72,38,19,isK?GRN:isF?PNK:'rgba(255,255,255,.12)');t(String(r.pts),X+46,cy+10,F(900,26),isK?'#13001a':ink,'center','ltr');t(String(r.tot),X+94,cy+9,F(700,22),soft,'left','ltr');});
+    if(Md.rows.length%2&&Md.rows.length>1){const X=L0,yy=y+(TR-1)*58,cy=yy+26,top=Md.rows[0],sec2=Md.rows.filter(r=>r.tot===Md.rows[1].tot),gp=top.tot-Md.rows[1].tot;
+      rr(X,yy,cw,50,16,'rgba(255,212,0,.09)');t('הפער בראש',X+cw-14,cy+9,F(700,22),soft);t(String(gp),X+14,cy+11,F(900,30),GOLD,'left','ltr');
+      t(fit(gp?`${top.he} מעל ${andJ(sec2.map(r=>r.he))}`:'תיקו',F(600,20),cw-200),X+cw-14-fkTw('הפער בראש',F(700,22))-12,cy+8,F(600,20),dim);}
     y+=TR*58+10;}
-  if(Md.next){t(`מחזור ${Md.next.gw}: הדדליין ${Md.next.dl}`,R0,y+30,F(700,21),soft);y+=46;}
+  if(Md.next&&Md.next.gw===g+1&&D.next&&D.next.gw===g+1&&Date.parse(D.next.deadline)>Date.now()){t(`מחזור ${Md.next.gw}: הדדליין ${Md.next.dl}`,R0,y+30,F(700,21),soft);y+=46;}
   return waOut(cv,Math.min(H,Math.ceil(y+22)));
 }
 
