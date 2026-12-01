@@ -2645,7 +2645,7 @@ function finalFacts(g){const i=g-1,ms=MG(),N=ms.length,G=D.gw[g]||{},E=(G.previe
   const S=[],pts=m=>md(m.id).pts[i],tot=(m,k=i)=>md(m.id).tot[k];
   const o=orderAt(g),op=g>1?orderAt(g-1):null;
   if(op){o.forEach((a,ra)=>o.forEach((b,rb)=>{if(ra<rb&&op.findIndex(m=>m.id==a.id)>op.findIndex(m=>m.id==b.id))S.push({w:95-ra*5,t:`${nm(a)} עקף את ${nm(b)} ועלה למקום ${ra+1}`});}));
-    const g0=tot(op[0],i-1)-tot(op[1],i-1),g1=tot(o[0])-tot(o[1]);if(Math.abs(g1-g0)>=5)S.push({w:82,t:`הפער בראש: ${g0} ← ${g1}${o[0].id!==op[0].id?` (ראשון חדש: ${nm(o[0])})`:''}`.replace(`${g0} ← ${g1}`,`${g0} עכשיו ${g1}`)});}
+    const g0=tot(op[0],i-1)-tot(op[1],i-1),g1=tot(o[0])-tot(o[1]);if(Math.abs(g1-g0)>=5)S.push({w:82,t:o[0].id!==op[0].id?`ראשון חדש: ${nm(o[0])}, עם פער של ${g1}`:`הפער בראש ${g1<g0?'ירד':'עלה'} מ־${g0} ל־${g1}`});}
   const allP=ms.flatMap(m=>md(m.id).pts.slice(0,g)),hi=Math.max(...ms.map(pts)),lo=Math.min(...ms.map(pts));
   const Km=ms.filter(m=>pts(m)===hi),Fm=ms.filter(m=>pts(m)===lo);
   if(hi>=Math.max(...allP))S.push({w:88,t:`${hi} של ${Km.map(nm).join(' ו')}: השיא של הליגה העונה`});
@@ -2681,81 +2681,75 @@ function finalFacts(g){const i=g-1,ms=MG(),N=ms.length,G=D.gw[g]||{},E=(G.previe
   const wAvg=D.glob&&D.glob.avg?D.glob.avg[i]:null,lgAbove=wAvg==null?null:Array.from({length:g},(_,k)=>sum(ms.map(m=>md(m.id).pts[k]))/N>D.glob.avg[k]).filter(Boolean).length;
   return {imp:imp.slice(0,3),match:mt[0]||null,caps,spice,hi,lo,K:Km,F:Fm,kingN,flopN,topOf,lAvg:la,wAvg,lgAbove};}
 
-/* the final WhatsApp image: what the FPL app does not tell you. Who swung it, the match, the spice, then the table */
+/* the final WhatsApp image. Built for how WhatsApp shows it: about 2:3 so it is sent near 1070×1600 without its own resize,
+   and nothing smaller than 21px on the 1080 canvas, so it reads on a phone without zooming */
 function posterFinalCard(g){
-  const Md=posterModel(g),Fx=finalFacts(g),i=g-1,ms=MG(),N=ms.length,{HB}=FK,W=1080,SC=2,R0=W-60,L0=60,CW=W-120;
-  const ink='#ffffff',soft='#c9b6d3',dim='#8f7a9a',GRN='#00ff85',GOLD='#ffd400',PNK='#ff4d8d';
-  const hl=fkLines(Md.headline,`900 44px ${HB}`,CW,2),rowH=46,gap=28,IM=Fx.imp,MT=Fx.match,CP=Fx.caps.slice(0,4);
-  /* the jab picked in the box on the page: its title, who it is about, and its first sentence */
+  const Md=posterModel(g),Fx=finalFacts(g),ms=MG(),{HB}=FK,W=1080,SC=2,R0=W-54,L0=54,CW=W-108;
+  const ink='#ffffff',soft='#d8c8e0',dim='#a893b3',GRN='#00ff85',GOLD='#ffd400',PNK='#ff5c96';
+  const F=(w,s)=>`${w} ${s}px ${HB}`;
+  const hl=fkLines(Md.headline,F(900,46),CW,2),IM=Fx.imp,MT=Fx.match,PLR=Fx.K.length===1&&Fx.F.length===1;
+  /* the jab picked on the page: title, who, first sentence */
   const JC=(D.gw[g]&&D.gw[g].final&&D.gw[g].final.jabs)||autoFinal(g).jabs||[],JB=JC.find(j=>Md.jab&&Md.jab.startsWith(j[0]+'. ')),jTitle=JB?JB[0]:'',jWho=JB?JB[1]:'',jText=JB?Md.jab.slice(JB[0].length+2):(Md.jab||'');
-  const jl=jText?fkLines(jText,`600 22px ${HB}`,CW-60,2):[],jt=jTitle?fkLines(jTitle,`900 27px ${HB}`,CW-60,1):[];
-  const SP=Fx.spice.slice(0,jl.length?3:4);
-  const spL=SP.map(z=>fkLines(z.t,`700 23px ${HB}`,CW-40,2));
-  const PLR=Fx.K.length===1&&Fx.F.length===1,hHead=120+hl.length*54,hKF=PLR?204:140,hAv=Fx.wAvg!=null?74:0,hIm=IM.length?50+IM.length*76:0,hMt=MT?50+134:0,hSp=SP.length?50+sum(spL.map(l=>l.length*32+18)):0,hJb=jl.length?40+jt.length*36+jl.length*30+20:0,hCp=0,hTab=36+Md.rows.length*rowH;
-  const H=hHead+[hKF,hAv,hIm,hMt,hSp,hJb,hCp,hTab].filter(Boolean).reduce((a,b)=>a+b+gap+18,0)+90;
+  const jt=jTitle?fkLines(jTitle,F(900,29),CW-50,2):[],jl=jText?fkLines(jText,F(600,23),CW-50,2):[];
+  const SP=Fx.spice.slice(0,3),spL=SP.map(z=>fkLines(z.t,F(700,25),CW-34,2));
+  const mtL=MT?fkLines(`${MT.tot} נקודות לליגה · ${MT.best.m.he} ${plV(MT.best.n,'קיבל','קיבלו')} ממנו ${MT.best.v}, ${MT.worst.m.he} ${MT.worst.n>1?'כל אחד ':''}רק ${MT.worst.v}`,F(600,22),CW-40,2):[];
+  const G=26,hHead=96+hl.length*56,hAv=Fx.wAvg!=null?64:0,hKF=PLR?190:136,hIm=IM.length?46+IM.length*72:0,hMt=MT?92+mtL.length*28:0,hSp=SP.length?46+sum(spL.map(l=>l.length*34+12)):0,
+    hJb=jt.length?34+jt.length*38+jl.length*30+22:0,TR=Math.ceil(Md.rows.length/2),hTab=46+TR*58;
+  const H=hHead+[hAv,hKF,hIm,hMt,hSp,hJb,hTab].filter(Boolean).reduce((a,b)=>a+b+G,0)+70;
   const cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;const x=cv.getContext('2d');x.scale(SC,SC);
   const t=(s,X,Y,f,c,al='right',dir='rtl')=>{x.direction=dir;x.font=f;x.fillStyle=c;x.textAlign=al;x.fillText(String(s),X,Y);x.direction='rtl';};
   const fit=(s,f,mw)=>{s=String(s);if(fkTw(s,f)<=mw)return s;while(s.length>2&&fkTw(s+'…',f)>mw)s=s.slice(0,-1);return s+'…';};
   const rr=(X,Y,w,h,r,fill)=>{x.beginPath();x.roundRect(X,Y,w,h,r);x.fillStyle=fill;x.fill();};
   const dot=(X,Y,m,r=7)=>{x.beginPath();x.arc(X,Y,r,0,Math.PI*2);x.fillStyle=coachCol(m);x.fill();};
+  const sect=(s,Y,sub)=>{t(s,R0,Y,F(900,31),ink);if(sub)t(sub,R0-fkTw(s,F(900,31))-14,Y,F(600,21),dim);};
   const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2b0033');bg.addColorStop(1,'#13001a');x.fillStyle=bg;x.fillRect(0,0,W,H);
   const gl=x.createRadialGradient(W*.8,60,0,W*.8,60,560);gl.addColorStop(0,'rgba(140,30,180,.45)');gl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gl;x.fillRect(0,0,W,H);
-  const sect=(s,Y,sub)=>{t(s,R0,Y,`900 30px ${HB}`,ink);if(sub)t(sub,R0-fkTw(s,`900 30px ${HB}`)-16,Y,`600 20px ${HB}`,soft);};
-  const line=Y=>{x.fillStyle='rgba(255,255,255,.08)';x.fillRect(L0,Y,CW,1.5);};
   /* header */
-  fkLogo(x,L0+34,66,34);t(`פסיכו פאנטזי · סיכום מחזור ${g}`,R0,64,`800 26px ${HB}`,GRN);
-  hl.forEach((s,k)=>t(s,R0,138+k*54,`900 44px ${HB}`,ink));
-  let y=hHead+gap-14;
-  /* king and flop, with how often this season */
-  const kw=(CW-16)/2;[[Fx.K,Fx.hi,'מלך המחזור',GRN,'rgba(0,255,133,.13)',Fx.K.length===1?(Fx.kingN(Fx.K[0])===1?'פעם ראשונה העונה':`פעם ${Fx.kingN(Fx.K[0])} העונה`):''],[Fx.F,Fx.lo,'תחתית המחזור',PNK,'rgba(255,77,141,.13)',Fx.F.length===1?(Fx.flopN(Fx.F[0])===1?'פעם ראשונה העונה':`פעם ${Fx.flopN(Fx.F[0])} העונה`):'']].forEach(([who,v,lab,c,f,sub],k)=>{const X=R0-(k+1)*kw-k*16;rr(X,y,kw,hKF,22,f);
-    t(lab,X+kw-24,y+38,`700 20px ${HB}`,soft);const nmS=who.map(m=>m.he).join(', ');t(fit(nmS,`900 32px ${HB}`,kw-150),X+kw-24,y+84,`900 32px ${HB}`,ink);if(who.length===1)dot(X+kw-36-fkTw(nmS,`900 32px ${HB}`)-10,y+73,who[0]);
-    if(sub)t(sub,X+kw-24,y+118,`600 20px ${HB}`,soft);t(String(v),X+24,y+104,`900 64px ${HB}`,c,'left','ltr');
-    if(PLR){x.fillStyle='rgba(255,255,255,.1)';x.fillRect(X+20,y+138,kw-40,1.5);const tp=Fx.topOf(who[0]),pw=(kw-40)/3;
-      tp.forEach((z,q)=>{const cx=X+kw-20-pw*q-pw/2;cvShirt(x,cx-pw/2+22,y+170,26,z.p.team,z.p.pos===1);t(fit(z.p.name,`800 17px ${HB}`,pw-56),cx-pw/2+42,y+166,`800 17px ${HB}`,ink,'left','ltr');
-        t(`${z.v}${z.c?' (C)':''}`,cx-pw/2+42,y+190,`900 17px ${HB}`,c,'left','ltr');});}});
-  y+=hKF+gap-6;
-  /* the league against the world: two bars on one scale */
-  if(hAv){const la=Fx.lAvg,wa=Fx.wAvg,mx=Math.max(la,wa)*1.1,bw=CW-330,bx=L0+20;rr(L0,y,CW,hAv-12,20,'rgba(255,255,255,.05)');
-    t('ממוצע המחזור',R0-20,y+28,`800 19px ${HB}`,soft);t(`מעל העולם ב־${Fx.lgAbove} מתוך ${g}`,R0-20,y+52,`600 17px ${HB}`,dim);
-    [[`הליגה ${la.toFixed(1)}`,la,GRN],[`העולם ${wa}`,wa,'rgba(255,255,255,.45)']].forEach(([lab,v,c],q)=>{const yy=y+14+q*24,w=bw*v/mx;rr(bx,yy,w,14,7,c);t(lab,bx+w+10,yy+13,`800 17px ${HB}`,q?soft:GRN,'left');});
-    y+=hAv+gap-4;}
-  y+=36;
+  fkLogo(x,L0+30,58,30);t(`פסיכו פאנטזי · סיכום מחזור ${g}`,R0,56,F(800,25),GRN);
+  hl.forEach((s,k)=>t(s,R0,122+k*56,F(900,46),ink));
+  let y=hHead;
+  /* league against the world */
+  if(hAv){const la=Fx.lAvg,wa=Fx.wAvg,mx=Math.max(la,wa)*1.08,lw=250,bw=CW-lw-150,bx=L0+16;rr(L0,y,CW,hAv,18,'rgba(255,255,255,.06)');
+    t('ממוצע המחזור',R0-18,y+28,F(800,22),soft);t(`מעל העולם ${Fx.lgAbove}/${Md.rows.length?g:g}`,R0-18,y+52,F(600,21),dim);
+    [[la,GRN,`הליגה ${la.toFixed(1)}`],[wa,'rgba(255,255,255,.5)',`העולם ${wa}`]].forEach(([v,c,lab],q)=>{const yy=y+12+q*24,w=bw*v/mx;rr(bx,yy,w,16,8,c);t(lab,bx+w+10,yy+15,F(800,21),q?soft:GRN,'left');});
+    y+=hAv+G;}
+  /* king and flop */
+  {const kw=(CW-14)/2;[[Fx.K,Fx.hi,'מלך המחזור',GRN,'rgba(0,255,133,.14)',Fx.K.length===1?Fx.kingN(Fx.K[0]):0],[Fx.F,Fx.lo,'תחתית המחזור',PNK,'rgba(255,92,150,.15)',Fx.F.length===1?Fx.flopN(Fx.F[0]):0]].forEach(([who,v,lab,c,f,n],k)=>{
+    const X=R0-(k+1)*kw-k*14,RX=X+kw-20;rr(X,y,kw,hKF,22,f);
+    t(lab,RX,y+34,F(700,22),soft);const nm=who.map(m=>m.he).join(', ');t(fit(nm,F(900,34),kw-160),RX,y+78,F(900,34),ink);if(who.length===1)dot(RX-fkTw(nm,F(900,34))-20,y+66,who[0],8);
+    if(n)t(n===1?'פעם ראשונה העונה':`פעם ${n} העונה`,RX,y+110,F(600,21),soft);t(String(v),X+20,y+100,F(900,66),c,'left','ltr');
+    if(PLR){x.fillStyle='rgba(255,255,255,.12)';x.fillRect(X+18,y+126,kw-36,1.5);const tp=Fx.topOf(who[0]),pw=(kw-36)/3;
+      tp.forEach((z,q)=>{const cr=RX-pw*q;t(fit(z.p.name,F(800,21),pw-12),cr,y+156,F(800,21),ink,'right','ltr');t(`${z.v}${z.c?' (C)':''}`,cr,y+180,F(900,21),c,'right','ltr');});}});
+    y+=hKF+G;}
   /* the players who swung it */
-  if(hIm){sect('מי עשה את המחזור',y,'נקודות מול שאר הליגה');y+=14;
-    IM.forEach((z,j)=>{const yy=y+j*76;if(j)line(yy);const cy=yy+40;cvShirt(x,R0-22,cy,40,z.p.team,z.p.pos===1);
-      t(z.p.name,R0-54,cy-2,`900 27px ${HB}`,ink,'right','ltr');t(`${z.p.pts} נק׳${z.why?` · ${z.why}`:''}`,R0-54,cy+27,`600 20px ${HB}`,soft);
-      const sv=(z.v>0?'+':'−')+Math.abs(z.v),who='ל'+andJ(z.who.map(m=>m.he));t(sv,L0+8,cy+6,`900 36px ${HB}`,z.v>0?GRN:PNK,'left','ltr');const sw=fkTw(sv,`900 36px ${HB}`);
-      t(fit(who,`800 21px ${HB}`,CW/2-sw-30),L0+sw+22,cy+4,`800 21px ${HB}`,ink,'left');});
-    y+=IM.length*76+gap+30;}
-  /* the match of the gameweek */
-  if(hMt){sect('המשחק של המחזור',y);y+=16;rr(L0,y,CW,126,22,'rgba(255,255,255,.06)');const cx=W/2,cy=y+44;
-    const sc=MT.hs!=null?`${MT.hs}–${MT.as}`:'–',sf=`900 40px ${HB}`;t(sc,cx,cy+14,sf,GOLD,'center','ltr');const hw=fkTw(sc,sf)/2;
-    t(MT.h,cx-hw-60,cy+12,`900 30px ${HB}`,ink,'right','ltr');cvShirt(x,cx-hw-30,cy,34,MT.h);t(MT.a,cx+hw+60,cy+12,`900 30px ${HB}`,ink,'left','ltr');cvShirt(x,cx+hw+30,cy,34,MT.a);
-    fkLines(`${MT.tot} נקודות לליגה · ${MT.best.m.he} ${plV(MT.best.n,'קיבל','קיבלו')} ממנו ${MT.best.v}, ${MT.worst.m.he} ${MT.worst.n>1?'כל אחד ':''}רק ${MT.worst.v}`,`600 22px ${HB}`,CW-40,2).forEach((s,k,A)=>t(s,cx,y+(A.length>1?84:94)+k*28,`600 22px ${HB}`,soft,'center'));
-    y+=126+gap+30;}
+  if(hIm){sect('מי עשה את המחזור',y+26,'נקודות מול שאר הליגה');y+=46;
+    IM.forEach((z,j)=>{const yy=y+j*72,cy=yy+36;if(j){x.fillStyle='rgba(255,255,255,.1)';x.fillRect(L0,yy,CW,1.5);}cvShirt(x,R0-22,cy,40,z.p.team,z.p.pos===1);
+      t(z.p.name,R0-52,cy-3,F(900,28),ink,'right','ltr');t(`${z.p.pts} נק׳${z.why?` · ${z.why}`:''}`,R0-52,cy+25,F(600,21),soft);
+      const sv=(z.v>0?'+':'−')+Math.abs(z.v);t(sv,L0+4,cy+12,F(900,40),z.v>0?GRN:PNK,'left','ltr');const sw=fkTw(sv,F(900,40));
+      t(fit('ל'+andJ(z.who.map(m=>m.he)),F(800,23),CW/2-sw-20),L0+sw+16,cy+10,F(800,23),ink,'left');});
+    y+=IM.length*72+G;}
+  /* the match */
+  if(hMt){rr(L0,y,CW,hMt,22,'rgba(255,255,255,.06)');t('המשחק של המחזור',R0-18,y+32,F(800,22),soft);const cx=W/2,cy=y+52;
+    const sc=MT.hs!=null?`${MT.hs}–${MT.as}`:'–',sf=F(900,38);t(sc,cx,cy+13,sf,GOLD,'center','ltr');const hw=fkTw(sc,sf)/2;
+    cvShirt(x,cx-hw-28,cy,32,MT.h);t(MT.h,cx-hw-50,cy+11,F(900,28),ink,'right','ltr');cvShirt(x,cx+hw+28,cy,32,MT.a);t(MT.a,cx+hw+50,cy+11,F(900,28),ink,'left','ltr');
+    mtL.forEach((s,k)=>t(s,cx,y+102+k*28,F(600,22),soft,'center'));y+=hMt+G;}
   /* spice */
-  if(hSp){sect('פיקנטריה',y);y+=12;
-    SP.forEach((z,k)=>{const ls=spL[k];x.beginPath();x.arc(R0-6,y+22,6,0,Math.PI*2);x.fillStyle=PNK;x.fill();ls.forEach((s,q)=>t(s,R0-24,y+30+q*32,`700 23px ${HB}`,ink));y+=ls.length*32+18;});
-    y+=gap+(hJb?4:18);}
+  if(hSp){sect('פיקנטריה',y+26);y+=46;
+    SP.forEach((z,k)=>{x.beginPath();x.arc(R0-6,y+18,6,0,Math.PI*2);x.fillStyle=PNK;x.fill();spL[k].forEach((s,q)=>t(s,R0-22,y+26+q*34,F(700,25),ink));y+=spL[k].length*34+12;});
+    y+=G;}
   /* the jab */
-  if(hJb){rr(L0,y-8,CW,hJb,22,'rgba(255,77,141,.10)');x.fillStyle=PNK;x.fillRect(R0-6,y+10,6,hJb-36);let yy=y+26;
-    t(`העקיצה${jWho?` · ${jWho}`:''}`,R0-26,yy,`800 19px ${HB}`,PNK);yy+=36;jt.forEach(s=>{t(s,R0-26,yy,`900 27px ${HB}`,ink);yy+=36;});jl.forEach(s=>{t(s,R0-26,yy,`600 22px ${HB}`,soft);yy+=30;});
-    y+=hJb+gap+22;}
-  /* captains */
-  if(hCp){sect('הקפטנים',y,'כמה מאמנים ומה הביא כולל הסרט');y+=18;const best=Math.max(...CP.map(c=>c.pts)),w0=Math.min(...CP.map(c=>c.pts)),worst=CP.filter(c=>c.pts===w0).length===1?w0:-1;let xx=R0;
-    CP.forEach(c=>{const lab=`${c.name} ${c.who.length===1?c.who[0].he:'×'+c.who.length}`,pv=String(c.pts),f1=`800 21px ${HB}`,f2=`900 22px ${HB}`,w=fkTw(lab,f1)+fkTw(pv,f2)+44;if(xx-w<L0)return;
-      rr(xx-w,y,w,46,23,c.pts===best&&best!==worst?'rgba(0,255,133,.16)':c.pts===worst&&best!==worst?'rgba(255,77,141,.16)':'rgba(255,255,255,.08)');t(lab,xx-16,y+31,f1,ink);t(pv,xx-w+16,y+31,f2,c.pts===best&&best!==worst?GRN:c.pts===worst&&best!==worst?PNK:ink,'left','ltr');xx-=w+10;});
-    y+=46+gap+30;}
-  /* the table, slim */
-  t('במחזור',L0+40,y,`700 18px ${HB}`,soft,'center');t('בטבלה',L0+140,y,`700 18px ${HB}`,soft,'center');y+=10;
-  Md.rows.forEach((r,j)=>{const yy=y+j*rowH,cy=yy+rowH/2;if(j)line(yy);const isK=r.pts===Fx.hi,isF=r.pts===Fx.lo;
-    t(r.pl,R0,cy+8,`900 23px ${HB}`,r.top?GRN:dim,'right','ltr');
-    if(r.mv){const up=r.mv>0;x.fillStyle=up?GRN:PNK;x.beginPath();const ax=R0-40,ay=cy;if(up){x.moveTo(ax-7,ay+5);x.lineTo(ax+7,ay+5);x.lineTo(ax,ay-6);}else{x.moveTo(ax-7,ay-5);x.lineTo(ax+7,ay-5);x.lineTo(ax,ay+6);}x.fill();}
-    dot(R0-62,cy,r.m,6);t(r.he,R0-76,cy+8,`800 24px ${HB}`,ink);t(fit(`קפטן: ${r.cap} · ${r.capP}`,`600 17px ${HB}`,R0-76-fkTw(r.he,`800 24px ${HB}`)-24-(L0+200)),R0-76-fkTw(r.he,`800 24px ${HB}`)-24,cy+7,`600 17px ${HB}`,dim);
-    rr(L0,cy-19,80,38,19,isK?GRN:isF?PNK:'rgba(255,255,255,.1)');t(String(r.pts),L0+40,cy+9,`900 25px ${HB}`,isK?'#13001a':ink,'center','ltr');t(String(r.tot),L0+140,cy+8,`800 22px ${HB}`,soft,'center','ltr');});
-  y+=Md.rows.length*rowH+24;
-  if(Md.next){t(`מחזור ${Md.next.gw}: הדדליין ${Md.next.dl}`,R0,y+22,`700 21px ${HB}`,soft);y+=44;}
-  return waOut(cv,Math.min(H,Math.ceil(y+24)));
+  if(hJb){rr(L0,y,CW,hJb,22,'rgba(255,92,150,.11)');x.fillStyle=PNK;x.fillRect(R0-6,y+16,6,hJb-32);let yy=y+34;
+    t(`העקיצה${jWho?` · ${jWho}`:''}`,R0-24,yy,F(800,21),PNK);yy+=38;jt.forEach(s=>{t(s,R0-24,yy,F(900,29),ink);yy+=38;});jl.forEach(s=>{t(s,R0-24,yy,F(600,23),soft);yy+=30;});
+    y+=hJb+G;}
+  /* the table, in two columns */
+  {sect('הטבלה',y+26,'הגדול: במחזור · הקטן: בטבלה');y+=46;const cw=(CW-14)/2;
+    Md.rows.forEach((r,j)=>{const col=j<TR?0:1,row=j%TR,X=R0-(col+1)*cw-col*14,yy=y+row*58,cy=yy+26,RX=X+cw-14,isK=r.pts===Fx.hi,isF=r.pts===Fx.lo;rr(X,yy,cw,50,16,'rgba(255,255,255,.06)');
+      t(r.pl,RX,cy+9,F(900,24),r.top?GRN:dim,'right','ltr');dot(RX-36,cy,r.m,6);t(fit(r.he,F(800,25),cw-230),RX-50,cy+9,F(800,25),ink);
+      if(r.mv){const up=r.mv>0,ax=RX-50-fkTw(fit(r.he,F(800,25),cw-230),F(800,25))-16;x.fillStyle=up?GRN:PNK;x.beginPath();if(up){x.moveTo(ax-7,cy+5);x.lineTo(ax+7,cy+5);x.lineTo(ax,cy-6);}else{x.moveTo(ax-7,cy-5);x.lineTo(ax+7,cy-5);x.lineTo(ax,cy+6);}x.fill();}
+      rr(X+10,cy-19,72,38,19,isK?GRN:isF?PNK:'rgba(255,255,255,.12)');t(String(r.pts),X+46,cy+10,F(900,26),isK?'#13001a':ink,'center','ltr');t(String(r.tot),X+94,cy+9,F(700,22),soft,'left','ltr');});
+    y+=TR*58+10;}
+  if(Md.next){t(`מחזור ${Md.next.gw}: הדדליין ${Md.next.dl}`,R0,y+30,F(700,21),soft);y+=46;}
+  return waOut(cv,Math.min(H,Math.ceil(y+22)));
 }
 
 function posterFPL(g,Md,ST){
