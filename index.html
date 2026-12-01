@@ -2642,6 +2642,20 @@ function finalFacts(g){const i=g-1,ms=MG(),N=ms.length,G=D.gw[g]||{},E=(G.previe
   const la=sum(ms.map(pts))/N,wa=D.glob&&D.glob.avg?D.glob.avg[i]:null;if(wa!=null&&Math.abs(la-wa)>=8)S.push({w:45,t:la>wa?`הליגה ניצחה את העולם ב־${Math.round(la-wa)} נקודות בממוצע`:`מחזור חלש: הליגה מתחת לממוצע העולמי ב־${Math.round(wa-la)}`});
   const solo=imp.find(z=>z.why==='רק אצלו'&&z.p.pts>=8);if(solo)S.push({w:76,t:`${solo.p.name} עשה ${solo.p.pts}, ורק ${solo.who[0].he} החזיק בו`});
   if(caps.length&&caps[0].who.length>=N-1&&caps[0].pts<=4)S.push({w:80,t:`${caps[0].who.length} מתוך ${N} שמו קפטן על ${caps[0].name}, והוא הביא ${caps[0].pts/2}`});
+  /* streaks and season records */
+  const ids=k=>orderAt(k).map(m=>m.id).join(','),rk=(m,k)=>orderAt(k).findIndex(z=>z.id==m.id)+1,run=fn=>{let n=0;for(let k=g;k>=1&&fn(k);k--)n++;return n;};
+  {let n=0;for(let k=g;k>=2&&ids(k)===ids(k-1);k--)n++;if(n>=2)S.push({w:83,t:`הטבלה לא זזה כבר ${n} מחזורים ברצף: אותו סדר בדיוק`});}
+  {const n=run(k=>rk(o[0],k)===1);if(n>=3)S.push({w:n>=5?85:74,t:`${nm(o[0])} ראשון כבר ${n} מחזורים ברצף`});}
+  {const lm=o[N-1],n=run(k=>rk(lm,k)===N);if(n>=3)S.push({w:n>=5?75:65,t:`${nm(lm)} אחרון כבר ${n} מחזורים ברצף`});}
+  {const sp=k=>{const v=ms.map(m=>md(m.id).pts[k]);return Math.max(...v)-Math.min(...v);},all=Array.from({length:g},(_,k)=>sp(k)),cur=sp(i);
+    if(g>=4&&cur<=Math.min(...all))S.push({w:87,t:`${cur} נקודות בלבד בין הראשון לאחרון במחזור: המחזור הכי צמוד העונה`});
+    else if(g>=4&&cur>=Math.max(...all))S.push({w:80,t:`${cur} נקודות בין הראשון לאחרון במחזור: הפער הכי גדול העונה`});}
+  if(D.glob&&D.glob.avg){const wv=k=>D.glob.avg[k];
+    const ab=ms.map(m=>({m,n:run(k=>md(m.id).pts[k-1]>wv(k-1))})),mx=Math.max(...ab.map(z=>z.n));if(mx>=4){const who=ab.filter(z=>z.n===mx).map(z=>z.m);S.push({w:58,t:`${andJ(who.map(nm))} ${mx} מחזורים ברצף מעל הממוצע העולמי${who.length>1?', כל אחד':''}`});}
+    const lg=Array.from({length:g},(_,k)=>sum(ms.map(m=>md(m.id).pts[k]))/N>wv(k)).filter(Boolean).length;if(lg===g&&g>=5)S.push({w:50,t:`הליגה מעל הממוצע העולמי ב־${g} מתוך ${g} מחזורים`});}
+  {const cb={};ms.forEach(m=>{const v=capPts(m.id,g);(cb[v]=cb[v]||[]).push(m);});const big=Object.entries(cb).sort((a,b)=>b[1].length-a[1].length)[0];if(big&&big[1].length>=N-2&&big[1].length<N)S.push({w:81,t:`${big[1].length} מתוך ${N} קפטנים הביאו בדיוק אותו דבר: ${big[0]} נקודות עם הסרט. רק ${andJ(ms.filter(m=>!big[1].includes(m)).map(nm))} ${plV(N-big[1].length,'יצא','יצאו')} מזה`});}
+  if(i>0){const up=ms.filter(m=>md(m.id).orank[i]<md(m.id).orank[i-1]);if(up.length===1)S.push({w:55,t:`${nm(up[0])} היחיד שעלה בדירוג העולמי השבוע`});else if(up.length===N-1){const dn=ms.find(m=>!up.includes(m));S.push({w:55,t:`כולם עלו בדירוג העולמי חוץ מ${nm(dn)}`});}}
+  ms.forEach(m=>{const v=md(m.id).pts;if(g>=4&&v[i]>=Math.max(...v.slice(0,g))&&v[i]<Math.max(...allP))S.push({w:63,t:`${v[i]}: המחזור הכי טוב של ${nm(m)} העונה`});});
   const spice=S.sort((a,b)=>b.w-a.w).filter((z,k,A)=>A.findIndex(y=>y.t===z.t)===k).slice(0,4);
   return {imp:imp.slice(0,3),match:mt[0]||null,caps,spice,hi,lo,K:Km,F:Fm,kingN,flopN};}
 
