@@ -45,6 +45,13 @@ jobs:
         if: steps.data.outputs.deploy == 'true'
         run: echo "DATA64:$(gzip -9c _site/data.json | base64 -w0)"
 
+      # read-only: the official numbers of the current gameweek, for checking hand-written text
+      - name: Gameweek check
+        if: github.event_name != 'schedule'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node .github/check.mjs
+
       - name: Assemble the site
         if: steps.data.outputs.deploy == 'true'
         env:
