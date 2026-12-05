@@ -3097,14 +3097,16 @@ function posterOpeningCard(g){
   const SP=[];const pr=Pv.pairs||{},s0=(pr.similar||[])[0],d0=(pr.different||[])[0];
   const bench=E.pl.filter(p=>p.st.length>=Math.ceil(N*0.7)&&p.inSq.length>p.st.length).map(p=>({p,who:p.inSq.filter(m=>!(p.mult[m.id]>0))})).filter(z=>z.who.length===1)[0];
   if(bench)SP.push(`${bench.who[0].he} השאיר את ${bench.p.name} על הספסל, כש-${bench.p.st.length} אחרים פותחים איתו`);
-  const noTr=ms.filter(m=>!(Pv.transfers||{})[m.id]);if(noTr.length===1)SP.push(`${noTr[0].he} היחיד שלא עשה אף חילוף`);
+  const noTr=ms.filter(m=>!(Pv.transfers||{})[m.id]);if(noTr.length===1)SP.push(`${noTr[0].he} היחיד שלא עשה אף העברה`);
   Object.entries(Pv.chips||{}).forEach(([id,c])=>SP.push(`${he(+id)} הפעיל ${CHIP[c]||c}`));
   Object.entries(Pv.hits||{}).forEach(([id,h])=>SP.push(`${he(+id)} לקח מינוס ${h}`));
-  if(s0)SP.push(`הכי דומים: ${he(s0[0])} ו${he(s0[1])}, ${s0[2]} מתוך 11 פותחים זהים`);
-  if(d0)SP.push(`הכי שונים: ${he(d0[0])} ו${he(d0[1])}, רק ${d0[2]} משותפים`);
+  {const PR=[];ms.forEach((a,x)=>ms.slice(x+1).forEach(b=>PR.push([a,b,E.pl.filter(p=>p.st.some(m=>m.id===a.id)&&p.st.some(m=>m.id===b.id)).length])));
+   if(PR.length){const hi=Math.max(...PR.map(z=>z[2])),lo=Math.min(...PR.map(z=>z[2])),H=PR.filter(z=>z[2]===hi),Lo=PR.filter(z=>z[2]===lo),nm=L=>L.map(z=>`${z[0].he} ו${z[1].he}`).join(', ');
+     if(H.length<=3)SP.push(`הכי דומים: ${nm(H)}, ${hi} מתוך 11 פותחים זהים`);
+     if(Lo.length<=3)SP.push(`הכי שונים: ${nm(Lo)}, רק ${lo} משותפים`);}}
   const SPX=SP.slice(0,3);
   /* layout heights */
-  const hHead=210,hCap=60+190,hBet=64+BT.length*62,hDead=DEAD.length?132:0,hMt=ML.length?60+ML.length*62:0,hSp=SPX.length?60+SPX.length*42:0,gap=34;
+  const hHead=210,hCap=60+190,hBet=86+BT.length*62,hDead=DEAD.length?132:0,hMt=ML.length?60+ML.length*62:0,hSp=SPX.length?60+SPX.length*42:0,gap=34;
   const H=hHead+hCap+gap+hBet+gap+(hDead?hDead+gap:0)+(hMt?hMt+gap:0)+(hSp?hSp+gap:0)+20;
   const cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;const x=cv.getContext('2d');x.scale(SC,SC);
   const t=(s,X,Y,f,c,al='right',dir='rtl')=>{x.direction=dir;x.font=f;x.fillStyle=c;x.textAlign=al;x.fillText(String(s),X,Y);x.direction='rtl';};
@@ -3130,7 +3132,7 @@ function posterOpeningCard(g){
   BT.forEach((b,k)=>{const yy=y+k*62;if(k)line(yy);t(b.m.he,R0,yy+42,`900 27px ${HB}`,ink);
     if(!b.ps.length){t('הולך עם הליגה',R0-170,yy+41,`600 22px ${HB}`,dim);return;}
     let xx=R0-170;b.ps.forEach(p=>{const f=`800 23px ${HB}`,nw=Math.min(fkTw(p.name,f),190),w=nw+44;if(xx-w<L0)return;cvShirt(x,xx-14,yy+32,28,p.team,p.pos===1);t(fit(p.name,f,190),xx-34,yy+41,f,p.st.length===1?ink:soft,'right','ltr');xx-=w+26;});});
-  y+=BT.length*62+gap-8;
+  y+=BT.length*62+gap+14;
   /* players everyone starts and nobody captains */
   if(hDead){rr(L0,y,CW,hDead-20,22,'rgba(255,255,255,.05)');t('לא משפיעים על הליגה המחזור',R0-24,y+40,`800 23px ${HB}`,soft);t(`אצל כל ${N}, בלי קפטן`,L0+24,y+40,`600 18px ${HB}`,dim,'left');
     let xx=R0-24;DEAD.forEach(p=>{const f=`800 22px ${HB}`,w=fkTw(p.name,f)+44;if(xx-w<L0+16)return;cvShirt(x,xx-14,y+80,28,p.team,p.pos===1);t(p.name,xx-34,y+89,f,dim,'right','ltr');xx-=w+26;});
