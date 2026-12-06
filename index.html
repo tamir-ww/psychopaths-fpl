@@ -755,6 +755,8 @@ body.snapv .cdn{display:none}
 .hmme{background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 18px}.hmme p{margin:2px 0;font-size:15px}.hmme .hmmn{font-size:13.5px;color:var(--soft)}.hmme a{display:inline-block;margin-top:6px;font-weight:800;font-size:14px;color:var(--ink);text-decoration:none}
 .hmwho{margin:0 0 18px;font-size:13.5px;color:var(--soft)}.hmwho .mepick{margin-top:6px}
 body.ishome #apphd .hrow{justify-content:space-between}
+.cphd .status:empty{display:none}#view>section.band.cphd{padding-bottom:12px}.cphd .ssg{margin-bottom:0}.cphd .h1row{display:flex;align-items:center;justify-content:space-between;gap:8px}.cpick{appearance:none;border:0;background:none;padding:0;display:inline-flex;align-items:center;gap:6px;color:var(--ink);cursor:pointer;font:inherit}.cpick h1{margin:0;display:flex;align-items:center;gap:6px}.cpv{font-size:16px;color:var(--soft)}.cpick.sm{background:var(--card);border-radius:99px;padding:6px 12px;font-size:15px}.vspick{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;color:var(--soft)}
+.cplist{display:grid;gap:2px;margin-bottom:12px}.cplist a{display:flex;align-items:center;gap:8px;padding:12px 6px;border-bottom:1px solid var(--hair);text-decoration:none;color:var(--ink);font-size:17px}.cplist a b{flex:1}.cplist a span{color:var(--soft);font-weight:700;font-variant-numeric:tabular-nums}.cplist a[aria-current=page]{background:var(--card);border-radius:10px}
 .cdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-inline-end:6px;vertical-align:1px;flex:none}
 .lvmore{margin-top:8px}.lvmore .lvg{margin-bottom:6px}
 .lvr.me{background:light-dark(#fff6d6,#2a2200);border-radius:10px;padding-inline:6px}
@@ -1002,7 +1004,7 @@ function extraSections(g){
 /* ---------- views ---------- */
 const sec=(id,title,inner,cls='')=>`<section class="band ${cls}" ${cls?'':'style="padding-top:0"'}><div class="in"><h2 class="sec" id="${id}">${title}</h2>${inner}</div></section>`;
 /* ---------- summary first, the rest folded ---------- */
-const FOLDS=[['pv-caps',''],['pv-table',''],['moves',''],['pred',''],['pv-lu',''],['need',''],['pre-chips',''],['pre-fx',''],['pre-rate',''],['pre-uniq',''],['pre-pricef',''],['pre-st',''],['f-table',''],['gwaw','.aw h3'],['check','.lede2, .cb h3'],['h2h','.riv p'],['form','.story h3'],['caps','.lede2'],['hof','.lede2'],['bets','.lede2'],['month','.mrow.top'],['regret','.story h3'],['acc','.lede2'],['hall','.tally div'],['awards-h','.aw h3']];
+const FOLDS=[['pv-caps',''],['pv-table',''],['moves',''],['pred',''],['pv-lu',''],['need',''],['pre-chips',''],['pre-fx',''],['pre-rate',''],['pre-uniq',''],['pre-pricef',''],['pre-st',''],['f-table',''],['fx-rank',''],['fx-teams',''],['c-str',''],['gwaw','.aw h3'],['check','.lede2, .cb h3'],['h2h','.riv p'],['form','.story h3'],['caps','.lede2'],['hof','.lede2'],['bets','.lede2'],['month','.mrow.top'],['regret','.story h3'],['acc','.lede2'],['hall','.tally div'],['awards-h','.aw h3']];
 const firstSentence=t=>{t=(t||'').replace(/\s+/g,' ').trim();const m=t.match(/^.{20,}?[.!?](\s|$)/);t=m?m[0].trim():t;return t.length>110?t.slice(0,108)+'…':t;};
 function foldify(TT='עוד מהמחזור',closed=false){
   const v=$('view'),made=[];
@@ -1015,7 +1017,7 @@ function foldify(TT='עוד מהמחזור',closed=false){
   if(!items.length)return;
   items.sort((x,y)=>x.sect.compareDocumentPosition(y.sect)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
   if(items.every(it=>it.id.startsWith('pre-'))){const fi=id=>FOLDS.findIndex(f=>f[0]===id);items.sort((x,y)=>fi(x.id)-fi(y.id));}
-  const SHORT={'pre-uniq':'רק אצלו','f-table':'הטבלה המלאה','pv-caps':'הקפטנים','pv-table':'הטבלה','moves':'מה כל אחד עשה','pred':'התחזית','pv-lu':'ההרכבים של כולם','watch':'למה לצפות',need:'מה צריך כדי לחזור','pre-pricef':'מחירים','pre-chips':"צ'יפים",'pre-fx':'משחקי המחזור','pre-rate':'דירוג הסגלים','pre-st':'מה על הכף',gwaw:'פרסי המחזור',odds:'סיכויים',check:'הפתיחה מול התוצאה',bets:'ההימורים',h2h:'יריבויות',form:'כושר ורצפים',caps:'קפטנים',hof:'היכל התהילה וההשפלה',month:"החודש והצ'יפים",regret:'מדד ההחלטות',acc:'דיוק הצפי',hall:'כתרים ותחתיות','awards-h':'פרסי העונה'};
+  const SHORT={'fx-rank':'הלוח הכי קל','fx-teams':'כל הקבוצות','c-str':'כוח הקבוצות','pre-uniq':'רק אצלו','f-table':'הטבלה המלאה','pv-caps':'הקפטנים','pv-table':'הטבלה','moves':'מה כל אחד עשה','pred':'התחזית','pv-lu':'ההרכבים של כולם','watch':'למה לצפות',need:'מה צריך כדי לחזור','pre-pricef':'מחירים','pre-chips':"צ'יפים",'pre-fx':'משחקי המחזור','pre-rate':'דירוג הסגלים','pre-st':'מה על הכף',gwaw:'פרסי המחזור',odds:'סיכויים',check:'הפתיחה מול התוצאה',bets:'ההימורים',h2h:'יריבויות',form:'כושר ורצפים',caps:'קפטנים',hof:'היכל התהילה וההשפלה',month:"החודש והצ'יפים",regret:'מדד ההחלטות',acc:'דיוק הצפי',hall:'כתרים ותחתיות','awards-h':'פרסי העונה'};
   const tabsSec=document.createElement('section');tabsSec.className='band tabsec';tabsSec.style.paddingTop='0';
   tabsSec.innerHTML=`<div class="in"><h2 class="sec">${esc(TT)}</h2><div class="tabs" role="tablist" aria-label="${esc(TT)}">${items.map((it,k)=>`<button type="button" role="tab" id="t-${it.id}" aria-controls="p-${it.id}" aria-selected="false" tabindex="-1">${esc(SHORT[it.id]||it.title)}</button>`).join('')}</div><div class="tpanels"></div></div>`;
   const panels=tabsSec.querySelector('.tpanels');
@@ -1390,7 +1392,7 @@ function planPitch(id,mode,orig){const sq=orig?planSquad(id):planSquadX(id),xi=s
   const rows=[1,2,3,4].map(ps=>`<div class="prow">${xi.filter(p=>p.pos===ps).map(p=>planCard(p,mode)).join('')}</div>`).join('');
   const f=[2,3,4].map(ps=>xi.filter(p=>p.pos===ps).length).join('-');
   return `<div class="pitch"><span class="pform">${f}</span>${rows}</div><div class="bench"><span class="bl2">ספסל${id&&txState(id).chip==='bboost'?' · בנץ\' בוסט: כולם נספרים':''}</span><div class="prow">${bn.map(p=>planCard(p,mode)).join('')}</div></div>`;}
-function planDetail(id,e){const p=planSquadX(id).find(x=>x.id===+e);if(!p)return '';const G=fxGws(),fl=flagOf(p),own=leagueOwn(p.id),tot=md(id).tot[D.planner.gw-1];
+function planDetail(id,e){const p=planSquadX(id).find(x=>x.id===+e);if(!p)return '';const G=fxGws(),fl=flagOf(p),own=leagueOwn(p.id),tot=md(id).tot[Math.min(D.planner.gw,D.current)-1];
   const st=[[p.cost.toFixed(1),'מחיר'],[p.tp,'נק\' העונה'],[p.form.toFixed(1),'כושר'],[p.ppg.toFixed(1),'ממוצע למשחק'],[p.sel+'%','בעלות בעולם'],[own.length+'/'+MG().length,'בעלות בליגה']];
   const line=p.pos===1?`${p.cs} שערים נקיים, ${p.bon} בונוס, ${fmt(p.min)} דקות`:`${p.g} שערים, ${p.a} בישולים${p.pos===2?`, ${p.cs} שערים נקיים`:''}, xGI ${p.xgi.toFixed(1)}, ${p.dc} תרומה הגנתית, ${p.bon} בונוס`;
   return `<div class="pd"><div class="pdh">${shirt(p.team,p.pos===1)}<div><b>${esc(p.name)}</b><span>${esc(p.team)} · ${POSN[p.pos]}${p.cv===1?' · קפטן':p.cv===2?' · סגן קפטן':p.mult===0?' · ספסל':''}</span></div></div>
@@ -1400,7 +1402,7 @@ function planDetail(id,e){const p=planSquadX(id).find(x=>x.id===+e);if(!p)return
    <p class="pdl">${esc(line)}.</p>
    <div class="pdf">${G.map(g=>{const fs=fxOf(p.team)[g]||[];return `<div><em>${g}</em>${fs.length?fs.map(f=>`<i class="f${f[3]}" dir="ltr">${esc(f[1])} <small>(${f[2]==='H'?'H':'A'})</small></i>`).join(''):'<i class="f0">—</i>'}</div>`;}).join('')}</div>
    <p class="pdl">${esc(own.length===1?'רק אצלו בליגה.':own.length===MG().length?'כל הליגה מחזיקה אותו.':`גם אצל: ${andJ(own.filter(n=>n!==he(id)))}.`)}</p></div>`;}
-function planInsights(id){const sq=planSquad(id),xi=sq.filter(p=>p.mult>0),bn=sq.filter(p=>p.mult===0),C=D.planner.C[id],tot=md(id).tot[D.planner.gw-1],I=[],B=nmb,E=esc,o1=v=>v.toFixed(1);
+function planInsights(id){const sq=planSquad(id),xi=sq.filter(p=>p.mult>0),bn=sq.filter(p=>p.mult===0),C=D.planner.C[id],tot=md(id).tot[Math.min(D.planner.gw,D.current)-1],I=[],B=nmb,E=esc,o1=v=>v.toFixed(1);
   const AJ=l=>l.length>1?l.slice(0,-1).join(', ')+' ו-'+l[l.length-1]:(l[0]||'');
   const top=[...sq].sort((a,b)=>b.mp-a.mp).slice(0,3);
   I.push(['מי עושה לו את העונה',`${top[0].mp} נקודות מ-${B(top[0].name)}`,`${AJ(top.map(p=>`${B(p.name)} (${p.mp})`))}. ${B(top[0].name)} לבד אחראי ל-${Math.round(top[0].mp/tot*100)}% מהנקודות שלו${top[0].mc?`, ${top[0].mc} פעמים עם הסרט`:''}.`]);
@@ -1477,9 +1479,9 @@ function planRec(id){const g=txXpGw();if(!g)return '';const sq=planSquadX(id),R0
   else if(roll)h+=`<p class="rcroll">${esc(roll)}</p>`;
   const L=mv?(()=>{const q=sq.map(x=>x.id===mv.o.id?{...mv.c,slot:x.slot,mult:x.mult>0?1:0,cv:0}:x);return planBest(q,g);})():R0;
   const inL=new Set(L.xi.map(p=>p.id)),cur=mv?sq.map(x=>x.id===mv.o.id?{...mv.c,mult:x.mult}:x):sq,lB=cur.filter(p=>p.mult>0&&!inL.has(p.id)),lX=L.xi.filter(p=>!(cur.find(q=>q.id===p.id)||{}).mult);
-  const CL=capLeague(id,g,L.cap);if(CL)h+=`<p class="rccap">${esc(CL)}</p>`;
+  const CL=capLeague(id,g,L.cap);
   h+=`<details class="rcd"><summary><span>${esc(`קפטן ${L.cap.name} · סגן ${L.vc.name}${lB.length?` · ${lB.length} ${lB.length>1?'שינויים':'שינוי'} בהרכב`:' · ההרכב נשאר'}`)}</span></summary><div class="rcg"><div><span class="rcl">קפטן</span>${pill(L.cap,'c')}</div><div><span class="rcl">סגן</span>${pill(L.vc)}</div>${lB.length?`<div><span class="rcl">לספסל</span>${lB.map(p=>pill(p,'out')).join('')}</div><div><span class="rcl">להרכב</span>${lX.map(p=>pill(p,'in')).join('')}</div>`:''}</div>
-   <p class="rcn">${esc(`מערך ${L.f}. ${mv?'ההרכב אחרי ההעברה. ':''}לפי הצפי לכל מחזור, כולל הסיכוי לשחק${Hs.length>1?`, וההעברה נבחרה לפי ${Hs.length} המחזורים הקרובים`:''}. ספסל לפי הסדר: ${L.bench.map(p=>p.name).join(', ')}.`)}</p></details></div>`;
+   ${CL?`<p class="rccap">${esc(CL)}</p>`:''}<p class="rcn">${esc(`מערך ${L.f}. ${mv?'ההרכב אחרי ההעברה. ':''}לפי הצפי לכל מחזור, כולל הסיכוי לשחק${Hs.length>1?`, וההעברה נבחרה לפי ${Hs.length} המחזורים הקרובים`:''}. ספסל לפי הסדר: ${L.bench.map(p=>p.name).join(', ')}.`)}</p></details></div>`;
   return h;}
 function planSheet(id,el){const sq=planSquadX(id),p=sq.find(x=>x.id===+el);if(!p)return '';const st=p.mult>0,fl=flagOf(p),G5=fxGws().slice(0,5);
   return `<div class="psh"><div class="pshg" aria-hidden="true"></div><button type="button" class="pshx" data-close="1" aria-label="סגירה">✕</button>
@@ -1489,7 +1491,7 @@ function planSheet(id,el){const sq=planSquadX(id),p=sq.find(x=>x.id===+el);if(!p
    ${D.players?`<div class="txa">${`<button type="button" class="btn" data-txact="tr" data-el="${p.id}">⇄ החלפה</button><button type="button" class="btn ghost" data-txact="sw" data-el="${p.id}">${st?'↓ לספסל':'↑ להרכב'}</button>`}${st&&p.cv!==1?`<button type="button" class="btn ghost" data-txact="cap" data-el="${p.id}">© קפטן</button>`:''}${st&&p.cv!==2&&p.cv!==1?`<button type="button" class="btn ghost" data-txact="vc" data-el="${p.id}">V סגן</button>`:''}</div><div id="txsub"></div>`:''}
    <details class="pmore"><summary>כל הנתונים</summary>${planDetail(id,el)}</details></div>`;}
 function pgSel(id){const G=planGws();if(G.length<2)return '';const v=G.map(g=>{const sq=planSquadX(id,g),T=txStateAt(id,g);return sq.filter(p=>p.mult>0||T.chip==='bboost').reduce((t,p)=>t+xpG(p,g)*Math.max(1,p.mult),0)-hitAt(id,g);});
-  return `<div class="pgt" role="tablist" aria-label="איזה מחזור מתכננים">${G.map((g,k)=>{const T=txStateAt(id,g),n=T.list.length;return `<button type="button" role="tab" data-pgw="${g}" aria-selected="${g===pgw()}"><span>מחזור ${g}</span><b>${v[k].toFixed(1)}</b><small>${n?txN(n):T.chip?esc(CHIP[T.chip]):'בלי שינוי'}${hitAt(id,g)?` · ${-hitAt(id,g)}`:''}</small></button>`;}).join('')}</div><p class="pgtot">${esc(`צפי מצטבר למחזורים ${G[0]} עד ${G[G.length-1]}: `)}<b>${v.reduce((a,b)=>a+b,0).toFixed(1)}</b></p>`;}
+  return `<div class="pgt" role="tablist" aria-label="איזה מחזור מתכננים">${G.map((g,k)=>{const T=txStateAt(id,g),n=T.list.length;return `<button type="button" role="tab" data-pgw="${g}" aria-selected="${g===pgw()}"><span>מחזור ${g}</span><b>${v[k].toFixed(1)}</b>${n||T.chip||hitAt(id,g)?`<small>${n?txN(n):T.chip?esc(CHIP[T.chip]):''}${hitAt(id,g)?` · ${-hitAt(id,g)}`:''}</small>`:''}</button>`;}).join('')}</div><p class="pgtot">${esc(`צפי מצטבר למחזורים ${G[0]} עד ${G[G.length-1]}: `)}<b>${v.reduce((a,b)=>a+b,0).toFixed(1)}</b></p>`;}
 const LN=[[1,1,'שוער'],[2,4,'הגנה'],[3,4,'קישור'],[4,2,'התקפה']];
 function sqRate(sq,H){const v=p=>H.reduce((t,h)=>t+xpG(p,h),0),used=new Set(),o={};LN.forEach(([k,n])=>{const L=sq.filter(p=>p.pos===k).map(p=>({p,x:v(p)})).sort((a,b)=>b.x-a.x).slice(0,n);L.forEach(z=>used.add(z.p.id));o[k]=L.reduce((t,z)=>t+z.x,0);});
   o.b=sq.filter(p=>!used.has(p.id)).reduce((t,p)=>t+v(p),0);o.xi=o[1]+o[2]+o[3]+o[4];return o;}
@@ -1515,12 +1517,12 @@ function planSection(m){
   const ddl=D.next?dlStr(D.next.deadline):'';
   /* the team first: gameweek picker, the pitch, then the transfer bar and the recommendation */
   return `<section class="band cplan" style="padding-top:0"><div class="in"><h2 class="sec sr" id="c-plan">הפלאנר של ${esc(m.he)}</h2><div class="pgsel" id="pgsel">${pgSel(m.id)}</div>
-   <div id="recmini">${recMini(m.id)}</div><div id="dstrip">${dStrip(m.id)}</div><p class="phint">${esc('לחצו על שחקן: החלפה, ספסל או קפטן.')}</p>
+   <div id="recmini">${recMini(m.id)}</div><div id="dstrip">${dStrip(m.id)}</div>
    <div class="pwrap"><div id="pitchbox">${planPitch(m.id,String(pgw()))}</div><div id="pdet" class="pdet"><p class="pdh0">בחרו שחקן במגרש.</p></div></div><div class="pback" id="pback" hidden></div>
    <div class="pmrow"><span class="pml">מתחת לשחקן:</span><div class="pmode" role="group" aria-label="מה להציג מתחת לכל שחקן">${modes.map(([k,l])=>`<button type="button" data-pm="${k}" aria-pressed="${k==='fx'}">${esc(l)}</button>`).join('')}</div></div>
    ${D.players?`<div id="txbox">${txBar(m.id)}</div>`:''}<div id="recbox">${planRec(m.id)}</div>
-   <p class="note">הטיוטה נשמרת רק אצלך. הסגל וההרכב ממחזור ${D.planner.gw}, ועליהם הטיוטה שלך. העברות של מאמנים אחרים לא נראות עד הדדליין. "משחקים": היריבה במחזור שבחרתם, בצבע הקושי (H בית, A חוץ). "5 הבאים": פס צבעים לחמשת המחזורים הבאים, מימין לשמאל כמו בלוח. "צפי": הנקודות שהוא צפוי לעשות במחזור הקרוב.</p></div></section>`
-   +rateSection(m)+chipSection(m);}
+   <p class="note">לחצו על שחקן במגרש: החלפה, ספסל או קפטן. הטיוטה נשמרת רק אצלך. הסגל וההרכב ממחזור ${D.planner.gw}, ועליהם הטיוטה שלך. העברות של מאמנים אחרים לא נראות עד הדדליין. "משחקים": היריבה במחזור שבחרתם, בצבע הקושי (H בית, A חוץ). "5 הבאים": פס צבעים לחמשת המחזורים הבאים, מימין לשמאל כמו בלוח. "צפי": הנקודות שהוא צפוי לעשות במחזור הקרוב.</p></div></section>`
+   +chipSection(m);}
 function insSection(m){if(!hasPlan(m.id))return '';const I=planInsights(m.id);return sec('c-ins','מספרים מהסגל',`<div class="jabs">${I.map(x=>`<div class="jab"><span class="who">${esc(x[0])}</span><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('')}</div>`);}
 function planWire(m){const box=$('pitchbox');if(!box)return;const det=$('pdet'),bk=$('pback'),id=m.id;let kind='fx';PVIEW='draft';
   const mode=()=>kind==='fx'?String(pgw()):kind,mob=()=>innerWidth<=900,ph='<p class="pdh0">בחרו שחקן במגרש.</p>';
@@ -1993,9 +1995,9 @@ function vsSections(m,b){const G=D.current,A=m,ms=MG(),H=h2hAt(G)[A.id][b.id],ne
     ['ניצחונות במחזורים',H[0],H[1],1,v=>v],['ממוצע למחזור',md(A.id).tot[G-1]/G,md(b.id).tot[G-1]/G,1,v=>v.toFixed(1)],
     ...(od?[['סיכוי לאליפות',w(A.id),w(b.id),1,v=>pct(v)]]:[]),['כתרי מחזור',ka[0],kb[0],1,v=>v],['תחתיות מחזור',ka[1],kb[1],-1,v=>v],
     ['נקודות מזל',lk(A.id),lk(b.id),0,v=>(v>0?'+':v<0?'−':'')+Math.abs(v)],
-    ...(C[A.id]&&C[b.id]?[['שווי סגל',C[A.id].val/10,C[b.id].val/10,1,v=>v.toFixed(1)],['בבנק',C[A.id].bank/10,C[b.id].bank/10,0,v=>v.toFixed(1)]]:[]),
     ...(D.pm&&hasPlan(A.id)&&hasPlan(b.id)?(()=>{const LR=leagueRates(),ra=(LR.find(x=>x.m.id===A.id)||{}).r,rb=(LR.find(x=>x.m.id===b.id)||{}).r;if(!ra||!rb)return [];const ar=k=>LR.map(x=>x.r[k]);return [['דירוג הרכב (3 מחזורים)',rateOf10(ra.xi,ar('xi')),rateOf10(rb.xi,ar('xi')),1,v=>v.toFixed(1)],['דירוג ספסל',rateOf10(ra.b,ar('b')),rateOf10(rb.b,ar('b')),1,v=>v.toFixed(1)]];})():[]),
-    ["צ'יפים שנשארו",chipsLeft(A.id,G),chipsLeft(b.id,G),0,v=>v]];
+    ["צ'יפים שנשארו",chipsLeft(A.id,G),chipsLeft(b.id,G),0,v=>v],
+    ...(C[A.id]&&C[b.id]?[['שווי סגל',C[A.id].val/10,C[b.id].val/10,1,v=>v.toFixed(1)],['בבנק',C[A.id].bank/10,C[b.id].bank/10,0,v=>v.toFixed(1)]]:[])];
   const cmp=rows.map(([l,a,c,dir,f])=>{const wa=dir&&typeof a==='number'&&a!==c&&(dir>0?a>c:a<c),wb=dir&&typeof a==='number'&&a!==c&&!wa;return `<div class="vsr"><b class="${wa?'win':''}"><bdi dir="${typeof a==='number'?'ltr':'auto'}">${esc(String(f(a)))}</bdi></b><span>${esc(l)}</span><b class="${wb?'win':''}"><bdi dir="${typeof c==='number'?'ltr':'auto'}">${esc(String(f(c)))}</bdi></b></div>`;}).join('');
   const gap=md(A.id).tot[G-1]-md(b.id).tot[G-1],lede=gap===0?`${A.he} ו${b.he} שווים בנקודות.`:`${gap>0?A.he:b.he} לפני ${gap>0?b.he:A.he} ב-${Math.abs(gap)} נקודות.`;
   const hd=`<div class="vsh"><a href="#coach-${A.slug}/pro">${esc(A.he)}</a><span>מול</span><a href="#coach-${b.slug}/pro">${esc(b.he)}</a></div>`;
@@ -2030,20 +2032,24 @@ function renderCoach(slug,tab='sq',vsSlug=null){PGW=0;
   const past=(x.past||[]).filter(p=>!((D.archive||{}).exclude||[]).includes(p[0])).map(p=>`<div class="dl"><span>${esc(p[0])}</span><span style="color:var(--soft)">${fmt(p[1])} נק'</span><b class="p">${kr(p[2])}</b></div>`).join('');
   const kc=Array.from({length:G},(_,k)=>{const v=ms.map(o=>md(o.id).pts[k]);return [Math.max(...v)===pts[k],Math.min(...v)===pts[k]];});
   const CT=[['sq','הסגל'],['fx','הלוח'],['pro','פרופיל'],['vs','מול']];const VB=tab==='vs'?(MG().find(o=>o.slug===vsSlug&&o.id!==m.id)||vsDefault(m)):null;
-  let h=`<section class="band lead"><div class="in"><div class="coachnav">${VB?'<span class="cnl">מאמן:</span>':''}${ms.map(o=>`<a href="#coach-${o.slug}${tab==='sq'?'':'/'+tab}" ${o.id===m.id?'aria-current="page"':''}>${esc(o.he)}</a>`).join('')}</div>${m.team?`<p class="who" style="font-size:15px">${esc(m.team)}</p>`:''}<div class="h1row"><h1>${esc(m.he)}</h1><button type="button" class="isme" data-slug="${m.slug}" aria-pressed="${meGet()===m.slug}">${meGet()===m.slug?'✓ זה אני':'זה אני?'}</button></div>
-   <nav class="seg ssg" aria-label="חלקי הפלאנר">${CT.map(([k,l])=>`<a href="#coach-${m.slug}${k==='sq'?'':'/'+k}" ${k===tab?'aria-current="page"':''}>${l}</a>`).join('')}</nav>${VB?`<div class="vspick"><span>מול:</span>${ms.filter(o=>o.id!==m.id).map(o=>`<a href="#coach-${m.slug}/vs/${o.slug}" ${o.id===VB.id?'aria-current="page"':''}>${esc(o.he)}</a>`).join('')}</div>`:''}
+  const sufx=tab==='sq'?'':tab==='vs'?'/vs'+(VB?'/'+VB.slug:''):'/'+tab;
+  let h=`<section class="band lead cphd"><div class="in"><div class="h1row"><button type="button" class="cpick" data-cpick="${m.slug}" data-cpsuf="${tab==='sq'?'':'/'+tab}" aria-haspopup="dialog" aria-label="החלפת מאמן"><h1>${cdot(m)}${esc(m.he)}</h1><span class="cpv" aria-hidden="true">▾</span></button><button type="button" class="isme" data-slug="${m.slug}" aria-pressed="${meGet()===m.slug}">${meGet()===m.slug?'✓ זה אני':'זה אני?'}</button></div>
+   <nav class="seg ssg" aria-label="חלקי הפלאנר">${CT.map(([k,l])=>`<a href="#coach-${m.slug}${k==='sq'?'':'/'+k}" ${k===tab?'aria-current="page"':''}>${l}</a>`).join('')}</nav>${VB?`<div class="vspick"><span>מול</span><button type="button" class="cpick sm" data-vpick="${m.slug}" aria-haspopup="dialog" aria-label="בחירת יריב">${cdot(VB)}<b>${esc(VB.he)}</b><span class="cpv" aria-hidden="true">▾</span></button></div>`:''}
 ${tab==='pro'?`   <div class="facts f7"><div><b>${posAt(G,m.id)}</b><span>מקום בליגה</span></div><div><b>${x.tot[G-1]}</b><span>נקודות</span></div><div><b>${kr(x.orank[G-1])}</b><span>דירוג עולמי</span></div>${od?`<div><b class="two">${pctH(od.w)} <small>/</small> ${pctH(od.l)}</b><span>סיכוי לאליפות / לסיים אחרון</span></div>`:''}<div><b>${kc.filter(c=>c[0]).length}/${kc.filter(c=>c[1]).length}</b><span>כתרים / תחתיות</span></div>${(()=>{const L=luckSeason(m.id);return L?`<div><b><bdi dir="ltr">${L.t>0?'+':L.t<0?'−':''}${Math.abs(L.t)}</bdi></b><span>נקודות מזל העונה</span></div>`:'';})()}</div>
    ${pill('card',`הכרטיס האישי של ${esc(m.he)}`)}`:''}<p class="status" id="st" role="status"></p></div></section>`;
   if(tab==='sq')h+=planSection(m);
   if(tab==='fx'){const sq=planSquadX(m.id),G2=fxGws();if(hasFx()&&sq.length)h+=sec('c-fx',`הלוח של ${esc(m.he)}, מחזורים ${G2[0]}–${G2[G2.length-1]}`,`<div class="fxw">${fxGrid(sq.map(p=>({team:p.team,bench:p.mult===0,h:`<b>${esc(p.name)}${p.cv===1?' ©':''}</b><small>${esc(p.team)} · ${f2(fxAvg(p.team))}</small>`})),'שחקן')}</div><p class="note">כולל הטיוטה שלך, אם יש. השורות החיוורות: ספסל. המספר ליד הקבוצה: ממוצע הקושי, נמוך זה טוב.</p>`);h+=renderFixtures(true);}
   if(tab==='fx'&&D.pm){const L=Object.entries(D.pm.R).map(([t,r])=>({t,a:r[0],d:r[1],s:r[0]/r[1]})).sort((x,y)=>y.s-x.s),mxA=Math.max(...L.map(x=>x.a)),mxD=Math.max(...L.map(x=>x.d));
     h+=sec('c-str','כוח הקבוצות',`<p class="lede2">${esc('כמה כל קבוצה מבקיעה וסופגת ביחס לממוצע בליגה (100 = ממוצע), לפי ה-xG והשערים שלה, כשהמשחקים האחרונים שוקלים יותר. זה מה שהצפי משתמש בו במקום דירוג הקושי של FPL.')}</p><div class="strl"><div class="strh"><span></span><span>התקפה</span><span>ספיגה (נמוך = טוב)</span></div>${L.map(x=>`<div class="strr"><span class="strt">${shirt(x.t)}<b>${esc(x.t)}</b></span><span class="strb"><i class="sa" style="width:${(x.a/mxA*100).toFixed(0)}%"></i><em>${Math.round(x.a*100)}</em></span><span class="strb"><i class="sd" style="width:${(x.d/mxD*100).toFixed(0)}%"></i><em>${Math.round(x.d*100)}</em></span></div>`).join('')}</div><p class="note">מסודר לפי היחס בין התקפה לספיגה. ביתיות שווה בערך ${Math.round((D.pm.home-1)*100)}% יותר שערים לקבוצה הביתית.</p>`);}
-  if(tab==='pro')h+=insSection(m);
+  if(tab==='pro')h+=insSection(m)+rateSection(m);
   if(tab==='pro')h+=sec('season','העונה, מחזור אחרי מחזור',`<div class="cbars">${bars}</div><p class="note">הקו הקטן בכל עמודה: ממוצע הליגה באותו מחזור. השבוע הכי טוב: מחזור ${bw} עם ${mxp}. הכי גרוע: מחזור ${ww} עם ${mnp}. לחיצה על עמודה פותחת את סיכום המחזור.</p><details class="how"><summary>היומן המלא, מחזור אחרי מחזור</summary><div style="overflow-x:auto"><table class="logt"><thead><tr><th>מחזור</th><th class="n">נק'</th><th class="n">מקום</th><th>קפטן</th><th>הכי טוב</th><th class="n">ספסל</th><th class="n">בחוץ</th><th>צ'יפ</th><th>חילופים (יצא ← נכנס)</th></tr></thead><tbody>${log}</tbody></table></div><p class="note">"בחוץ": כמה נקודות נשארו לעומת ההרכב המושלם מאותם 15 שחקנים.</p></details>`);
   if(tab==='pro')h+=sec('c-h2h','ראש בראש ועונות קודמות',`<div class="duo"><div><h3 class="kar" style="font-size:20px;margin-bottom:6px">מול כל אחד</h3>${h2h}</div><div><h3 class="kar" style="font-size:20px;margin-bottom:6px">עונות קודמות</h3>${past||'<p class="note">זו העונה הראשונה שלו.</p>'}</div></div>`);
   if(VB)h+=vsSections(m,VB);
-  $('view').innerHTML=h;drawRace=null;if(tab==='sq')planWire(m);
+  $('view').innerHTML=h;drawRace=null;if(tab==='sq')planWire(m);if(tab==='fx')foldify('הלוח של כל הליגה',true);
 }
+/* coach / rival picker: a short list from the bottom */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cpick],[data-vpick]');if(!b)return;e.preventDefault();const ms=MG(),cur=b.dataset.cpick||b.dataset.vpick,vs=!!b.dataset.vpick,suf=b.dataset.cpsuf||'';
+  const L=vs?ms.filter(o=>o.slug!==cur):ms;overlay(`<h2 class="kar" style="font-size:22px;margin:0 0 10px">${vs?'מול מי?':'איזה מאמן?'}</h2><div class="cplist">${L.map(o=>`<a href="${vs?`#coach-${cur}/vs/${o.slug}`:`#coach-${o.slug}${suf}`}" ${!vs&&o.slug===cur?'aria-current="page"':''}>${cdot(o)}<b>${esc(o.he)}</b><span>${md(o.id).tot[D.current-1]}</span></a>`).join('')}</div>`);});
 
 /* ---------- awards of the gameweek (computed) ---------- */
 const andJ=l=>l.length>1?l.slice(0,-1).join(', ')+' ו'+l[l.length-1]:(l[0]||'');
