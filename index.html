@@ -745,7 +745,7 @@ body.snapv .cdn{display:none}
 #view>section.band.hm{border:0!important;box-shadow:none!important;background:none!important;margin:6px auto 12px!important;padding:4px 12px 0!important;max-width:680px!important}.hm .in{padding-top:4px}.hmhero{background:var(--card);border-radius:20px;padding:16px 16px 14px;margin:2px 0 16px}.hmk{margin:0;font:800 13px Heebo,sans-serif;color:var(--soft)}.hmk.lv{color:var(--mag,#e90052)}.hmhero h1{font:900 24px/1.28 Heebo,sans-serif;margin:4px 0 10px;text-wrap:balance}
 .hmpr{display:flex;gap:4px;margin:0 0 8px}.hmpr i{flex:1;height:5px;border-radius:3px;background:var(--hair)}.hmpr i.d{background:var(--ink)}.hmpr i.n{background:#e90052}
 .hmsub{margin:0 0 10px;font-size:14.5px;color:var(--soft);font-weight:600}.hmsub b{color:var(--ink)}.hmkg,.hmfl{display:inline-block;border-radius:99px;padding:2px 10px;font-weight:800;color:var(--ink)}.hmkg{background:light-dark(#d9fbe9,rgba(0,255,133,.16))}.hmfl{background:light-dark(#ffe0ea,rgba(233,0,82,.2))}
-.hmact{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hmact .pill{margin:0}.hmgo{font-size:14px;padding:8px 12px;min-height:40px}
+.hmact{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.hmact .pill{margin:0}.hmgo{font-size:14px;padding:8px 14px;min-height:40px;border-radius:99px;border-width:1.5px}
 .hmt{display:grid;margin:0 0 18px}.hmr{display:grid;grid-template-columns:30px minmax(0,1fr) 52px 54px 46px;align-items:center;gap:4px;padding:9px 4px;border-top:1px solid var(--hair);text-decoration:none;color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}.hmr.hmh{border-top:0;padding:0 4px 4px;font-size:11.5px;color:var(--soft);font-weight:700}.hmr>span:nth-child(n+3){text-align:center}
 .hmr.me{background:light-dark(#f6ecff,rgba(150,60,255,.14));border-radius:10px}.hmp{font-weight:800;color:var(--soft);display:flex;align-items:center;gap:2px}.hmv{font-style:normal;font-size:9px}.hmv.up{color:#00a35a}.hmv.dn{color:#e90052}.hmn{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hma{font-weight:900;font-size:16px;border-radius:8px;padding:1px 0}.hma.hi{background:light-dark(#d9fbe9,rgba(0,255,133,.18))}.hma.lo{background:light-dark(#ffe0ea,rgba(233,0,82,.22))}.hmb{color:var(--soft);font-weight:700}.hmx{color:var(--soft);font-size:13.5px;font-weight:700}.hmc{font-style:normal;font:900 9.5px Heebo,sans-serif;background:#37003c;color:#fff;border-radius:50%;width:15px;height:15px;display:inline-grid;place-items:center;margin-inline-start:3px;vertical-align:1px}
@@ -787,6 +787,20 @@ details.pvold>summary::-webkit-details-marker{display:none}
 details.pvold[open] .pvsum .chev::after{transform:translateY(2px) rotate(-135deg)}
 details.pvold>summary:focus-visible .pvsum{outline:3px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.lvdot{animation:none}}
+/* touch targets: everything you tap is at least ~40px */
+#apphd .ib{width:42px!important;height:42px!important}
+.phase button{min-height:40px!important}
+#apphd .gwbtn{min-height:38px}
+.txft button{min-width:34px;min-height:34px}
+.jump button{min-height:34px;padding:6px 13px}
+.ssg a,.sseg a,.seg a{min-height:38px}
+details.how>summary{min-height:36px}
+.dekmore{display:inline-block;padding:6px 10px 6px 0;margin-top:0}
+.fnext{display:inline-block;padding:10px 0}
+.pmode button{min-height:34px}
+.hmme a{padding:8px 0}
+.walink{min-height:40px}
+.isme{min-height:38px}
 </style>
 </head>
 <body class="shot">
@@ -3418,7 +3432,7 @@ function helloHtml(){const me=meGet();
   <ul><li><b>מחזור</b>: לפני הדדליין, תוך כדי (עם לייב בזמן המשחקים) וסיכום. בכל עמוד יש תמונה מוכנה לווטסאפ.</li><li><b>פלאנר</b>: הסגל של כל מאמן, צפי נקודות, המלצות להעברות ולקפטן. מה שתנסו שם נשמר רק אצלכם.</li><li><b>עונה</b>: המרוץ, סיכויי אליפות, יריבויות והארכיון.</li></ul>
   <div class="hme"><span>מי אתה? (לא חובה, אפשר לשנות בתפריט ⋯)</span><div class="mepick">${MG().map(m=>`<button type="button" data-me="${m.slug}" aria-pressed="${m.slug===me}">${esc(m.he)}</button>`).join('')}</div></div>
   <div class="hact">${standalone()?'':'<button type="button" class="btn ghost inst">הוספה למסך הבית</button>'}<button type="button" class="btn" id="hellook">יאללה</button></div></div>`;}
-function helloShow(force){const old=$('hello');if(old)old.remove();if(!D||(!force&&helloSeen()))return;$('view').insertAdjacentHTML('afterbegin',helloHtml());}
+function helloShow(force){const old=$('hello');if(old)old.remove();if(!D||!force)return;$('view').insertAdjacentHTML('afterbegin',helloHtml());}
 const helloClose=()=>{try{localStorage.setItem('pp-hello','1');}catch(e){}const h=$('hello');if(h)h.remove();};
 let helloForce=false;
 document.addEventListener('click',e=>{if(e.target.closest('#hellox,#hellook')){helloForce=false;helloClose();return;}
