@@ -52,6 +52,25 @@ jobs:
         timeout-minutes: 3
         run: node .github/check.mjs
 
+      # the best 100 managers in the world: squads are kept on the top100 branch, the site gets a summary
+      - name: Top 100
+        if: steps.data.outputs.deploy == 'true'
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          mkdir -p _t
+          if git fetch -q --depth=1 origin top100 2>/dev/null; then git show FETCH_HEAD:elite.json > _t/elite.json; parent=$(git rev-parse FETCH_HEAD); else echo '{}' > _t/elite.json; parent=''; fi
+          node .github/elite.mjs _t/elite.json _site/top100.json
+          if [ -f _t/elite.json.changed ]; then
+            git config user.name "psycho-fantasy-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            blob=$(git hash-object -w _t/elite.json)
+            tree=$(printf '100644 blob %s\telite.json\n' "$blob" | git mktree)
+            commit=$(git commit-tree "$tree" ${parent:+-p $parent} -m "top 100 squads")
+            git push -q origin "$commit:refs/heads/top100"
+          fi
+          gzip -9c _site/top100.json | base64 -w 50000 | sed "s/^/TOP64:/"
+
       - name: Assemble the site
         if: steps.data.outputs.deploy == 'true'
         env:
