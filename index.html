@@ -3552,7 +3552,12 @@ const footTxt=()=>{const v=D.builtAt||(D.planner&&D.planner.asOf)||D.updated,t=n
   $('foot').textContent=`ליגת \u2068Psychopaths\u2069 · ${D.managers.length} מאמנים · הנתונים מ-\u2068FPL\u2069, מתעדכנים לבד · עודכן ${w}`;};
 const gwOpts=()=>{$('gwsel').innerHTML=Array.from({length:maxGw()},(_,k)=>`<option value="${k+1}">מחזור ${k+1}</option>`).join('');};
 let loadedAt=0;setInterval(()=>{if(D)navChrome();},60000);
-loadData().then(d=>{D=d;D0=d;S.gw=D.current;loadedAt=Date.now();gwOpts();footTxt();meMenu();if(standalone())$('inst2').hidden=true;route();}).catch(err=>{$('view').innerHTML='<section class="band"><div class="in"><p>לא הצלחתי לטעון את הנתונים. נסו לרענן.</p></div></section>';});
+/* the data is fetched up to 4 times (a fresh deploy can answer with an error for a few seconds); a failure offers a retry button */
+const loadRetry=(n=0)=>loadData().catch(e=>{if(n>=3)throw e;return new Promise(r=>setTimeout(r,[1200,2500,5000][n])).then(()=>loadRetry(n+1));});
+function boot(){loadRetry().then(d=>{D=d;D0=d;S.gw=D.current;loadedAt=Date.now();gwOpts();footTxt();meMenu();if(standalone())$('inst2').hidden=true;
+  try{route();}catch(e){console.error(e);$('view').innerHTML='<section class="band"><div class="in"><p>משהו השתבש בהצגת הדף הזה.</p><p><a class="btn ghost" href="#">לדף הבית</a></p></div></section>';}})
+  .catch(err=>{$('view').innerHTML='<section class="band"><div class="in"><p>לא הצלחתי לטעון את הנתונים. אולי האתר בדיוק מתעדכן.</p><p><button type="button" class="btn" id="retry">נסה שוב</button></p></div></section>';const r=$('retry');if(r)r.onclick=()=>{$('view').innerHTML='<section class="band"><div class="in"><p>טוען…</p></div></section>';boot();};});}
+boot();
 /* back to the app after a while (a phone tab, the home-screen app): if there is newer data, reload (the hash keeps the page, drafts are in localStorage) */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!D||Date.now()-loadedAt<5*6e4)return;loadedAt=Date.now();
   loadData().then(d=>{if(!d||d.builtAt===D.builtAt)return;const busy=$('ov').classList.contains('on')||document.body.classList.contains('sheet')||document.querySelector('.open,input:focus,textarea:focus');if(busy)return;location.reload();}).catch(()=>{});});
