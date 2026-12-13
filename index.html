@@ -502,7 +502,7 @@ tr.me>td:first-child{box-shadow:inset -4px 0 0 var(--yel)}
 /* ---------- app shell ---------- */
 .ssg{display:flex;width:100%;max-width:520px;margin:0 0 14px;padding:4px;border-radius:999px;background:var(--card)}.ssg a{flex:1;text-align:center;text-decoration:none;color:var(--soft);font:800 14px Heebo,sans-serif;padding:8px 6px;border-radius:999px}.ssg a[aria-current=page]{background:#37003c;color:#fff}
 a.cl{color:inherit;text-decoration:none}a.cl:hover{text-decoration:underline}
-.tabbar{grid-template-columns:repeat(4,1fr)!important}@media(min-width:900px){.tabbar{width:380px}}
+.tabbar{grid-template-columns:repeat(5,1fr)!important}@media(min-width:900px){.tabbar{width:380px}}
 
 .jump{position:sticky;top:var(--hdh,104px);z-index:15;padding:6px 0;background:light-dark(rgba(243,238,246,.92),rgba(16,0,20,.92));backdrop-filter:blur(8px)}.jump .in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-inline:8px}.jump .in::-webkit-scrollbar{display:none}
 .jump button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -759,6 +759,19 @@ body.ishome #apphd .hrow{justify-content:space-between}
 .cplist{display:grid;gap:2px;margin-bottom:12px}.cplist a{display:flex;align-items:center;gap:8px;padding:12px 6px;border-bottom:1px solid var(--hair);text-decoration:none;color:var(--ink);font-size:17px}.cplist a b{flex:1}.cplist a span{color:var(--soft);font-weight:700;font-variant-numeric:tabular-nums}.cplist a[aria-current=page]{background:var(--card);border-radius:10px}
 #pick{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#pick button{flex:none}
 .hofx .aw h3,.hofx .bars h3{color:var(--ink)}.hofx .aw{border-bottom-color:var(--hair)}.hofx .bars{margin-top:18px}
+/* top 100 */
+.tctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 4px}.tsrc button[disabled]{opacity:.4}.tgw{display:flex;align-items:center;gap:6px;margin-inline-start:auto}.tgw b{font:900 16px Heebo,sans-serif;min-width:5.2em;text-align:center}.tmeta{margin:6px 0 0;font-size:14px;color:var(--soft)}.tmeta b{color:var(--ink)}
+.tsort{margin:2px 0 10px}.tlist{display:grid}.trw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 66px;grid-template-areas:"n b s" "n x s";column-gap:10px;row-gap:3px;align-items:center;padding:9px 0;border-top:1px solid var(--hair)}
+.trn{grid-area:n;display:flex;align-items:center;gap:8px;min-width:0}.trn .shirt{width:26px;height:24px;flex:none}.trn span{display:grid;min-width:0}.trn b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trn small{font-size:12px;color:var(--soft)}
+.trb{grid-area:b;position:relative;height:18px;background:var(--hair);border-radius:99px;overflow:hidden;display:block}.trb i{position:absolute;inset-block:0;inset-inline-start:0;background:#37003c;border-radius:99px}html.dark .trb i,.trb i{background:light-dark(#37003c,#963cff)}.trb em{position:absolute;inset-inline-start:7px;top:0;font:800 12.5px/18px Heebo,sans-serif;color:#fff;font-style:normal}
+.trx{grid-area:x;display:flex;gap:6px;font-size:12px;color:var(--soft);font-weight:700}.trx .zero{color:light-dark(#c40045,#ff4f8b)}.tsp{grid-area:s;width:64px;height:20px;color:light-dark(#37003c,#c9a6ff)}
+.ttrs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.ttrs h3{font-size:18px;margin:0 0 4px}.ttrs .ttr small{display:none}.ttrs .ttr{padding:8px 0}.ttr,.tmv{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--hair)}.ttr .shirt,.tmv .shirt{width:22px;height:20px;flex:none}.ttr span,.tmv span{flex:1;min-width:0;display:grid}.ttr b,.tmv b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ttr small,.tmv small{font-size:12px;color:var(--soft)}.ttr em,.tmv em{font:900 15px Heebo,sans-serif;font-style:normal}.ttr.in em,.tmv em.up{color:light-dark(#00804a,#00ff85)}.ttr.out em,.tmv em.dn{color:light-dark(#c40045,#ff4f8b)}.tmv .tsp{width:48px}
+.tnone{font-size:14px;margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.tnone span{background:var(--card);border-radius:99px;padding:2px 10px;font-weight:700}
+.tus{display:grid;gap:8px}.tu{background:var(--card);border-radius:14px;padding:10px 12px}.tu.me{box-shadow:inset 0 0 0 2px #963cff}.tuh{display:flex;align-items:center;gap:6px}.tuh b{font-size:16px;min-width:4.2em}.tub{flex:1;height:10px;background:var(--hair);border-radius:99px;overflow:hidden;position:relative}.tub i{position:absolute;inset-block:0;inset-inline-start:0;background:light-dark(#37003c,#963cff)}.tuh em{font:900 15px Heebo,sans-serif;font-style:normal;min-width:2.6em;text-align:end}
+.tu p{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:13.5px}.tk{color:var(--soft);font-weight:700;margin-inline-end:2px}.tp{background:var(--bg);border-radius:99px;padding:2px 9px;font-weight:700}
+.tcap{display:grid;gap:6px}.tcr{display:grid;grid-template-columns:24px 7.5em minmax(0,1fr);gap:8px;align-items:center}.tcr .shirt{width:22px;height:20px}.tcr b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tcr .trb{grid-area:auto}
+.tch{display:flex;flex-wrap:wrap;gap:6px}.tch span{background:var(--card);border-radius:10px;padding:4px 10px;font-size:13.5px}.tch small{color:var(--soft);font-weight:800;margin-inline-end:5px}
+.tchip{display:grid}.tcx{display:grid;grid-template-columns:minmax(0,1.2fr) .7fr .8fr 1.2fr;gap:6px;padding:9px 0;border-top:1px solid var(--hair);font-size:14px;align-items:center}.tcx span{text-align:center;font-variant-numeric:tabular-nums}.tcxh{border-top:0;font-size:11.5px;color:var(--soft);font-weight:700;padding-top:0}
 .cdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-inline-end:6px;vertical-align:1px;flex:none}
 .lvmore{margin-top:8px}.lvmore .lvg{margin-bottom:6px}
 .lvr.me{background:light-dark(#fff6d6,#2a2200);border-radius:10px;padding-inline:6px}
@@ -831,6 +844,7 @@ details.how>summary{min-height:36px}
   <a href="#" data-nav="gw" class="navgw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span>מחזור</span></a>
   <a href="#" data-nav="coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3a4 4 0 0 1-8 0z"/></svg><span>פלאנר</span></a>
   <a href="#season" data-nav="season"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>עונה</span></a>
+  <a href="#top" data-nav="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>טופ 100</span></a>
 </nav>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="תצוגה"><div class="box" id="ovbox"></div></div>
@@ -1020,7 +1034,7 @@ function extraSections(g){
 /* ---------- views ---------- */
 const sec=(id,title,inner,cls='')=>`<section class="band ${cls}" ${cls?'':'style="padding-top:0"'}><div class="in"><h2 class="sec" id="${id}">${title}</h2>${inner}</div></section>`;
 /* ---------- summary first, the rest folded ---------- */
-const FOLDS=[['pv-caps',''],['pv-table',''],['moves',''],['pred',''],['pv-lu',''],['need',''],['pre-chips',''],['pre-fx',''],['pre-rate',''],['pre-uniq',''],['pre-pricef',''],['pre-st',''],['f-table',''],['notes',''],['records',''],['fx-rank',''],['fx-teams',''],['c-str',''],['gwaw','.aw h3'],['check','.lede2, .cb h3'],['h2h','.riv p'],['form','.story h3'],['caps','.lede2'],['hof','.lede2'],['bets','.lede2'],['month','.mrow.top'],['regret','.story h3'],['acc','.lede2'],['hall','.tally div'],['awards-h','.aw h3']];
+const FOLDS=[['pv-caps',''],['pv-table',''],['moves',''],['pred',''],['pv-lu',''],['need',''],['pre-chips',''],['pre-fx',''],['pre-rate',''],['pre-uniq',''],['pre-pricef',''],['pre-st',''],['f-table',''],['top-cap',''],['top-chip',''],['notes',''],['records',''],['fx-rank',''],['fx-teams',''],['c-str',''],['gwaw','.aw h3'],['check','.lede2, .cb h3'],['h2h','.riv p'],['form','.story h3'],['caps','.lede2'],['hof','.lede2'],['bets','.lede2'],['month','.mrow.top'],['regret','.story h3'],['acc','.lede2'],['hall','.tally div'],['awards-h','.aw h3']];
 const firstSentence=t=>{t=(t||'').replace(/\s+/g,' ').trim();const m=t.match(/^.{20,}?[.!?](\s|$)/);t=m?m[0].trim():t;return t.length>110?t.slice(0,108)+'…':t;};
 function foldify(TT='עוד מהמחזור',closed=false){
   const v=$('view'),made=[];
@@ -1033,7 +1047,7 @@ function foldify(TT='עוד מהמחזור',closed=false){
   if(!items.length)return;
   items.sort((x,y)=>x.sect.compareDocumentPosition(y.sect)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
   if(items.every(it=>it.id.startsWith('pre-'))){const fi=id=>FOLDS.findIndex(f=>f[0]===id);items.sort((x,y)=>fi(x.id)-fi(y.id));}
-  const SHORT={'notes':'מה ההיסטוריה מספרת','records':'שיאים','fx-rank':'הלוח הכי קל','fx-teams':'כל הקבוצות','c-str':'כוח הקבוצות','pre-uniq':'רק אצלו','f-table':'הטבלה המלאה','pv-caps':'הקפטנים','pv-table':'הטבלה','moves':'מה כל אחד עשה','pred':'התחזית','pv-lu':'ההרכבים של כולם','watch':'למה לצפות',need:'מה צריך כדי לחזור','pre-pricef':'מחירים','pre-chips':"צ'יפים",'pre-fx':'משחקי המחזור','pre-rate':'דירוג הסגלים','pre-st':'מה על הכף',gwaw:'פרסי המחזור',odds:'סיכויים',check:'הפתיחה מול התוצאה',bets:'ההימורים',h2h:'יריבויות',form:'כושר ורצפים',caps:'קפטנים',hof:'היכל התהילה וההשפלה',month:"החודש והצ'יפים",regret:'מדד ההחלטות',acc:'דיוק הצפי',hall:'כתרים ותחתיות','awards-h':'פרסי העונה'};
+  const SHORT={'top-cap':'הקפטנים','top-chip':"הצ'יפים",'notes':'מה ההיסטוריה מספרת','records':'שיאים','fx-rank':'הלוח הכי קל','fx-teams':'כל הקבוצות','c-str':'כוח הקבוצות','pre-uniq':'רק אצלו','f-table':'הטבלה המלאה','pv-caps':'הקפטנים','pv-table':'הטבלה','moves':'מה כל אחד עשה','pred':'התחזית','pv-lu':'ההרכבים של כולם','watch':'למה לצפות',need:'מה צריך כדי לחזור','pre-pricef':'מחירים','pre-chips':"צ'יפים",'pre-fx':'משחקי המחזור','pre-rate':'דירוג הסגלים','pre-st':'מה על הכף',gwaw:'פרסי המחזור',odds:'סיכויים',check:'הפתיחה מול התוצאה',bets:'ההימורים',h2h:'יריבויות',form:'כושר ורצפים',caps:'קפטנים',hof:'היכל התהילה וההשפלה',month:"החודש והצ'יפים",regret:'מדד ההחלטות',acc:'דיוק הצפי',hall:'כתרים ותחתיות','awards-h':'פרסי העונה'};
   const tabsSec=document.createElement('section');tabsSec.className='band tabsec';tabsSec.style.paddingTop='0';
   tabsSec.innerHTML=`<div class="in"><h2 class="sec">${esc(TT)}</h2><div class="tabs" role="tablist" aria-label="${esc(TT)}">${items.map((it,k)=>`<button type="button" role="tab" id="t-${it.id}" aria-controls="p-${it.id}" aria-selected="false" tabindex="-1">${esc(SHORT[it.id]||it.title)}</button>`).join('')}</div><div class="tpanels"></div></div>`;
   const panels=tabsSec.querySelector('.tpanels');
@@ -2164,6 +2178,56 @@ function renderHome(){const H=homeMoment(),g=H.g,ms=MG(),me=meGet();let hero='',
 const cdTxt=ms=>{if(ms<=0)return 'הדדליין עבר';const m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;return d?`עוד ${d} ${d===1?'יום':'ימים'} ו־${h} שעות`:h?`עוד ${h} שעות ו־${mi} דקות`:`עוד ${mi} דקות`;};
 /* a card on the home page opens the stage page at the right section */
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-hmjump]');if(!a)return;e.preventDefault();const id=a.dataset.hmjump;location.hash=a.getAttribute('href');setTimeout(()=>{const t=document.getElementById(id);if(t){const sct=t.closest('section')||t;scrollTo({top:sct.getBoundingClientRect().top+scrollY-110,behavior:'smooth'});}},350);});
+/* ===== Top 100: what the best 100 managers in the world own, buy, sell and captain ===== */
+let TOP=null,TOPERR=false;const TS0={src:'back',g:0,sort:'own'};
+function topLoad(){if(TOP||TOPERR)return;fetch('top100.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{TOP=j;if(location.hash==='#top')renderTop();}).catch(()=>{TOPERR=true;if(location.hash==='#top')renderTop();});}
+function renderTop(){const V=$('view');
+  if(!TOP){V.innerHTML=`<section class="band lead"><div class="in"><h1>טופ 100</h1><p class="dek">${TOPERR?'הנתונים של הטופ 100 עוד לא מוכנים. הם נאספים פעם במחזור, אחרי הדדליין.':'טוען את 100 הטובים בעולם…'}</p></div></section>`;topLoad();return;}
+  const T=TOP,Gs=Object.keys(T.back).map(Number).sort((a,b)=>a-b),last=Gs[Gs.length-1];if(!TS0.g||!T.back[TS0.g])TS0.g=last;const g=TS0.g;
+  const hasSnap=!!T.snap[g],src=TS0.src==='snap'&&hasSnap?'snap':'back',A=T[src][g];
+  const nm=el=>(T.E[el]||['?'])[0],tm=el=>(T.E[el]||[,''])[1],ps=el=>(T.E[el]||[,,0])[2],POS={1:'שוער',2:'הגנה',3:'קישור',4:'התקפה'};
+  const M=a=>{const o={};(a||[]).forEach(([el,c])=>o[el]=c);return o;},OWN=M(A.own),XI=M(A.xi),CAP=M(A.cap),pc=c=>Math.round((c||0)/A.n*100);
+  const ser=el=>Gs.filter(h=>h<=g).slice(-8).map(h=>{const B=T.back[h];const c=(B.own.find(z=>z[0]===el)||[,0])[1];return Math.round(c/B.n*100);});
+  const spark=v=>{if(v.length<2)return '';const w=64,h=20,mx=100,pt=v.map((y,i)=>`${(i/(v.length-1)*w).toFixed(1)},${(h-y/mx*h).toFixed(1)}`).join(' ');return `<svg class="tsp" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pt}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;};
+  const ms=MG(),C=(D.planner&&D.planner.C)||{},ourSq=id=>(C[id]?C[id].sq:[]).map(r=>r[0]),ourXI=id=>(C[id]?C[id].sq:[]).filter(r=>r[1]<=11).map(r=>r[0]);
+  const ours=el=>ms.filter(m=>ourSq(m.id).includes(el)).length;
+  const wl=el=>T.W[el]!=null?T.W[el]:null;
+  let h=`<section class="band lead"><div class="in"><h1>טופ 100</h1><p class="dek">מה עושים 100 המאמנים הכי טובים בעולם: במה הם מחזיקים, את מי הם קונים ומוכרים ועל מי הם שמים את הסרט.</p>
+    <div class="tctl"><div class="seg tsrc" role="group" aria-label="איזה טופ 100"><button type="button" data-tsrc="back" aria-pressed="${src==='back'}">ה־100 של היום</button><button type="button" data-tsrc="snap" aria-pressed="${src==='snap'}" ${hasSnap?'':'disabled'}>ה־100 של אותו מחזור</button></div>
+    <div class="tgw"><button type="button" class="ib" data-tg="-1" aria-label="מחזור קודם" ${g<=Gs[0]?'disabled':''}>›</button><b>מחזור ${g}</b><button type="button" class="ib" data-tg="1" aria-label="מחזור הבא" ${g>=last?'disabled':''}>‹</button></div></div>
+    <p class="tmeta">${src==='back'?`100 המאמנים שבראש הדירוג העולמי היום, ומה הם עשו במחזור ${g}.`:`100 המאמנים שהיו בראש הדירוג בזמן מחזור ${g}.`}${A.avg!=null?` הם עשו בממוצע <b>${A.avg}</b> במחזור${g===last&&!T.fin?' עד עכשיו':''}${D.glob&&D.glob.avg[g-1]!=null?`, מול ${D.glob.avg[g-1]} בעולם`:''}.`:''}${!hasSnap&&g===last?'':''}</p>
+  </div></section>`;
+  /* template */
+  const rowsAll=Object.keys(OWN).map(Number).map(el=>({el,o:pc(OWN[el]),x:pc(XI[el]),c:pc(CAP[el]),w:wl(el),us:ours(el)}));
+  const srt=TS0.sort==='gap'?[...rowsAll].filter(r=>r.w!=null).sort((a,b)=>(b.o-b.w)-(a.o-a.w)):[...rowsAll].sort((a,b)=>b.o-a.o||b.x-a.x);
+  const trow=r=>`<div class="trw"><div class="trn">${shirt(tm(r.el),ps(r.el)===1)}<span><b>${esc(nm(r.el))}</b><small>${esc(tm(r.el))} · ${POS[ps(r.el)]||''}${r.c>=5?` · סרט ${r.c}%`:''}</small></span></div><div class="trb"><i style="width:${r.o}%"></i><em>${r.o}%</em></div><div class="trx">${r.w!=null?`<span title="בעולם">עולם ${Math.round(r.w)}%</span>`:''}<span class="${r.us?'':'zero'}">אצלנו ${r.us}/7</span></div>${spark(ser(r.el))}</div>`;
+  const top15=srt.slice(0,15),more=srt.slice(15,40);
+  h+=sec('top-tpl','הטמפלייט',`<p class="lede2">${esc(TS0.sort==='gap'?'השחקנים שהטובים מחזיקים הרבה יותר מכל העולם: כאן נמצאים ההבדלים.':'באיזה אחוז מהטופ 100 כל שחקן נמצא בסגל.')}</p><div class="seg tsort" role="group" aria-label="סדר"><button type="button" data-tsort="own" aria-pressed="${TS0.sort==='own'}">הכי מוחזקים</button><button type="button" data-tsort="gap" aria-pressed="${TS0.sort==='gap'}">הכי מעל העולם</button></div><div class="tlist">${top15.map(trow).join('')}</div>${more.length?`<details class="fold inner"><summary><span class="ft">עוד ${more.length} שחקנים</span><span class="chev" aria-hidden="true"></span></summary><div class="tlist">${more.map(trow).join('')}</div></details>`:''}<p class="note">הפס: אחוז מהטופ 100 שמחזיקים בשחקן. "עולם": אחוז מכל המאמנים בעולם, נכון להיום. "אצלנו": כמה מהשבעה מחזיקים בו. הקו הקטן: האחזקה בטופ 100 ב־8 המחזורים האחרונים (של ה־100 של היום).</p>`);
+  /* transfers */
+  const ch=A.ch||{},skip=(ch.wildcard||0)+(ch.freehit||0);
+  const tcol=(L,cls)=>L.slice(0,6).map(([el,c])=>`<div class="ttr ${cls}">${shirt(tm(el),ps(el)===1)}<span><b>${esc(nm(el))}</b><small>${esc(tm(el))}</small></span><em>${c}</em></div>`).join('')||'<p class="lede2">אין</p>';
+  h+=sec('top-tr',`ההעברות במחזור ${g}`,g===Gs[0]&&!A.nt?`<p class="lede2">במחזור הראשון אין העברות.</p>`:`<p class="lede2">${esc(`מתוך ${A.nt} מאמנים שעשו מחזור רגיל: כמה קנו וכמה מכרו כל שחקן.`)}</p><div class="ttrs"><div><h3 class="kar">נכנסו</h3>${tcol(A.tin,'in')}</div><div><h3 class="kar">יצאו</h3>${tcol(A.tout,'out')}</div></div><p class="note">${esc(`לא נספרו מי שהפעילו במחזור הזה וויילדקארד (${ch.wildcard||0}) או פרי הִיט (${ch.freehit||0}). ${A.nt?`בממוצע ${(A.moves/A.nt).toFixed(1)} העברות למאמן.`:''}`)}</p>`);
+  /* trend: the biggest risers and fallers over the last 3 gameweeks (today's 100) */
+  const g0=Math.max(Gs[0],g-3);if(g0<g){const B0=T.back[g0],B1=T.back[g],o0=M(B0.own),o1=M(B1.own),els=new Set([...Object.keys(o0),...Object.keys(o1)].map(Number));
+    const dl=[...els].map(el=>({el,a:Math.round((o0[el]||0)/B0.n*100),b:Math.round((o1[el]||0)/B1.n*100)})).map(z=>({...z,d:z.b-z.a}));
+    const up=dl.filter(z=>z.d>0).sort((x,y)=>y.d-x.d).slice(0,5),dn=dl.filter(z=>z.d<0).sort((x,y)=>x.d-y.d).slice(0,5);
+    const tl=z=>`<div class="tmv">${shirt(tm(z.el),ps(z.el)===1)}<span><b>${esc(nm(z.el))}</b><small><bdi dir="ltr">${z.a}% → ${z.b}%</bdi></small></span>${spark(ser(z.el))}<em class="${z.d>0?'up':'dn'}"><bdi dir="ltr">${z.d>0?'+':'−'}${Math.abs(z.d)}</bdi></em></div>`;
+    h+=sec('top-trend',`המגמה: מחזור ${g0} ← ${g}`,`<p class="lede2">${esc(`איך השתנתה האחזקה בטופ 100 ב־${g-g0} המחזורים האחרונים, באחוזים.`)}</p><div class="duo"><div><h3 class="kar">עולים</h3>${up.map(tl).join('')||'<p class="lede2">אין</p>'}</div><div><h3 class="kar">יורדים</h3>${dn.map(tl).join('')||'<p class="lede2">אין</p>'}</div></div>`);}
+  /* us vs the top 100 (latest squads) */
+  {const B=T.back[last],O=M(B.own),op=el=>Math.round((O[el]||0)/B.n*100),tpl=Object.keys(O).map(Number).filter(el=>op(el)>=50).sort((a,b)=>op(b)-op(a));
+   const U=ms.map(m=>{const sq=ourSq(m.id);if(!sq.length)return null;const sim=Math.round(sq.reduce((s,el)=>s+op(el),0)/sq.length);const miss=tpl.filter(el=>!sq.includes(el)).slice(0,3);const bet=ourXI(m.id).map(el=>({el,p:op(el)})).filter(z=>z.p<=5).sort((a,b)=>a.p-b.p).slice(0,2);return {m,sim,miss,bet};}).filter(Boolean).sort((a,b)=>b.sim-a.sim);
+   const none=tpl.filter(el=>!ms.some(m=>ourSq(m.id).includes(el)));
+   h+=sec('top-us','מול הליגה שלנו',`<p class="lede2">${esc(`כמה הסגל של כל אחד דומה לטופ 100 (ממוצע האחזקה בטופ של 15 השחקנים שלו), מה חסר לו מהטמפלייט ואיפה הוא הולך נגד הזרם. לפי הסגלים של מחזור ${last}.`)}</p>${none.length?`<p class="tnone"><b>${esc('בטמפלייט, ואף אחד מאיתנו לא מחזיק:')}</b> ${none.slice(0,4).map(el=>`<span><bdi>${esc(nm(el))}</bdi> ${op(el)}%</span>`).join('')}</p>`:''}<div class="tus">${U.map(u=>`<div class="tu${u.m.slug===meGet()?' me':''}"><div class="tuh">${cdot(u.m)}<b>${esc(u.m.he)}</b><span class="tub"><i style="width:${u.sim}%"></i></span><em>${u.sim}%</em></div>${u.miss.length?`<p><span class="tk">חסרים לו</span>${u.miss.map(el=>`<span class="tp"><bdi>${esc(nm(el))}</bdi> ${op(el)}%</span>`).join('')}</p>`:`<p><span class="tk">יש לו את כל הטמפלייט</span></p>`}${u.bet.length?`<p><span class="tk">נגד הזרם</span>${u.bet.map(z=>`<span class="tp"><bdi>${esc(nm(z.el))}</bdi> ${z.p}%</span>`).join('')}</p>`:''}</div>`).join('')}</div><p class="note">"חסרים לו": שחקנים שנמצאים אצל לפחות חצי מהטופ 100 ולא בסגל שלו. "נגד הזרם": שחקנים בהרכב שלו שנמצאים אצל 5% או פחות מהטופ 100.</p>`);}
+  /* captains */
+  const capR=(A.cap||[]).slice(0,6);
+  h+=sec('top-cap','הקפטנים',`<div class="tcap">${capR.map(([el,c])=>`<div class="tcr">${shirt(tm(el),ps(el)===1)}<b>${esc(nm(el))}</b><span class="trb"><i style="width:${pc(c)}%"></i><em>${pc(c)}%</em></span></div>`).join('')}</div><h3 class="kar lvh3">מחזור אחרי מחזור</h3><div class="tch">${Gs.filter(h=>h<=g).slice(-8).reverse().map(h=>{const B=T[src==='snap'&&T.snap[h]?'snap':'back'][h],k=B.cap[0];return k?`<span><small>${h}</small><b>${esc(nm(k[0]))}</b> ${Math.round(k[1]/B.n*100)}%</span>`:'';}).join('')}</div>`);
+  /* chips */
+  const CK=['wildcard','freehit','bboost','3xc'],tot=k=>Gs.filter(h=>h<=g).reduce((s,h)=>s+((T.back[h].ch||{})[k]||0),0),peak=k=>{let b=null;Gs.filter(h=>h<=g).forEach(h=>{const v=(T.back[h].ch||{})[k]||0;if(v&&(!b||v>b[1]))b=[h,v];});return b;};
+  h+=sec('top-chip',"הצ'יפים",`<div class="tchip"><div class="tcx tcxh"><span></span><span>במחזור ${g}</span><span>עד עכשיו</span><span>הכי הרבה</span></div>${CK.map(k=>{const p=peak(k);return `<div class="tcx"><b>${esc(CHIP[k])}</b><span>${(ch[k]||0)}</span><span>${tot(k)}</span><span>${p?`מחזור ${p[0]} (${p[1]})`:'–'}</span></div>`;}).join('')}</div><p class="note">כמה מתוך ה־100 של היום הפעילו כל צ'יפ. כל צ'יפ אפשר להפעיל פעם בכל חצי עונה, אז "עד עכשיו" יכול לעבור את 100 בסוף העונה.</p>`);
+  V.innerHTML=h;foldify('עוד מהטופ',innerWidth<=700);}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tsrc],[data-tg],[data-tsort]');if(!b||location.hash!=='#top')return;
+  if(b.dataset.tsrc)TS0.src=b.dataset.tsrc;if(b.dataset.tsort)TS0.sort=b.dataset.tsort;if(b.dataset.tg){const Gs=Object.keys(TOP.back).map(Number).sort((a,c)=>a-c),i=Gs.indexOf(TS0.g)+(+b.dataset.tg);if(Gs[i])TS0.g=Gs[i];}
+  const y=scrollY;renderTop();jumpify();scrollTo(0,y);});
 function route(){
   $('ov').classList.remove('on');
   if(location.hash==='#me'){let lc=meGet();if(!lc){try{lc=localStorage.getItem('pp-coach');}catch(e){}}if(!MG().some(m=>m.slug===lc))lc=MG()[0].slug;location.replace('#coach-'+lc);return;}
@@ -2171,17 +2235,18 @@ function route(){
   if(!location.hash||location.hash==='#'||location.hash==='#home'){$('gwnav').hidden=true;$('phbar').hidden=true;$('ptitle').hidden=true;document.body.classList.add('ishome');
     const Hm=homeMoment();S.gw=Hm.g;S.ph=Hm.k==='pre'?'pre':Hm.k==='final'?'final':'preview';S.gwHash=`#gw${S.gw}-${S.ph}`;$('issue').textContent='פסיכו פאנטזי';renderHome();navSet('home');jumpify();return;}
   document.body.classList.remove('ishome');
-  const hs=location.hash,navk=(hs.startsWith('#coach-')||hs==='#fixtures')?'coach':(hs==='#market'||hs==='#archive'||hs==='#season')?'season':'gw';navSet(navk);
-  const other=hs==='#archive'||hs==='#season'||hs==='#market'||hs==='#fixtures'||hs.startsWith('#coach-');
+  const hs=location.hash,navk=(hs.startsWith('#coach-')||hs==='#fixtures')?'coach':(hs==='#market'||hs==='#archive'||hs==='#season')?'season':hs==='#top'?'top':'gw';navSet(navk);
+  const other=hs==='#archive'||hs==='#season'||hs==='#market'||hs==='#fixtures'||hs==='#top'||hs.startsWith('#coach-');
   $('gwnav').hidden=other;$('phbar').hidden=other;$('ptitle').hidden=!other;
   if(other){$('gwsel').value=S.gw;$('prev').disabled=S.gw<=1;$('next').disabled=S.gw>=maxGw();['pre','preview','final'].forEach(p=>$('ph-'+p).setAttribute('aria-pressed','false'));
     if(hs.startsWith('#coach-')){try{localStorage.setItem('pp-coach',hs.slice(7).split('/')[0]);}catch(e){}}
-    if(hs==='#archive'){$('issue').textContent='ארכיון העונות';renderArchive();}
+    if(hs==='#top'){$('issue').textContent='טופ 100';renderTop();}
+    else if(hs==='#archive'){$('issue').textContent='ארכיון העונות';renderArchive();}
     else if(hs==='#season'){$('issue').textContent='העונה';renderSeason();}
     else if(hs==='#market'){$('issue').textContent='שוק ההעברות';renderMarket();}
     else if(hs==='#fixtures'){let lc=meGet();if(!lc){try{lc=localStorage.getItem('pp-coach');}catch(e){}}if(!MG().some(m=>m.slug===lc))lc=MG()[0].slug;location.replace('#coach-'+lc+'/fx');return;}
     else{const [cs,ct,cv]=hs.slice(7).split('/');const cm=MG().find(x=>x.slug===cs);$('issue').textContent=(cm?cm.he:'מאמן')+(ct==='fx'?' · הלוח':ct==='pro'?' · פרופיל':ct==='vs'?' · מול':' · הסגל');renderCoach(cs,['fx','pro','vs'].includes(ct)?ct:'sq',cv||null);}
-    $('ptitle').textContent=hs.startsWith('#coach-')?'הפלאנר':(hs==='#market'||hs==='#archive'||hs==='#season')?'העונה':$('issue').textContent;shotify();jumpify();return;}
+    $('ptitle').textContent=hs.startsWith('#coach-')?'הפלאנר':(hs==='#market'||hs==='#archive'||hs==='#season')?'העונה':hs==='#top'?'טופ 100':$('issue').textContent;shotify();jumpify();return;}
   const m=/^#gw(\d+)-(final|preview|live|pre)$/.exec(location.hash);
   if(m){S.gw=Math.min(Math.max(+m[1],1),maxGw());S.ph=m[2]==='live'?'preview':m[2];}
   else if(D.live&&hasPrev(D.live)){S.gw=D.live;S.ph='preview';}
