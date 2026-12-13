@@ -2736,7 +2736,7 @@ function liveImpact(g,M,F){const ms=MG(),N=ms.length;
 const tieEnd=(ex,last)=>{const e=last?ex[ex.length-1]:ex[0];if(!e)return e;const all=ex.filter(z=>Math.abs(z.v-e.v)<0.01);return {...e,n:all.length,all:all.map(z=>z.m),m:{...e.m,he:andJ(all.map(z=>z.m.he))}};};
 const plV=(n,one,many)=>n>1?many:one;
 const andH=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' ו'+a[a.length-1];
-const COACHC=['#e90052','#1d8cff','#00b862','#ff8a00','#8b5cf6','#0fb5a6','#d4a400'],coachCol=m=>COACHC[Math.max(0,MG().findIndex(x=>x.id===m.id))%COACHC.length],cdot=m=>`<span class="cdot" style="--c:${coachCol(m)}" aria-hidden="true"></span>`;
+const COACHC=['#e90052','#1d8cff','#00b862','#ff8a00','#8b5cf6','#0fb5a6','#d4a400'],COACHID=[48991,4223744,5041766,8269062,6101450,646013,1482618],coachCol=m=>{const k=COACHID.indexOf(+m.id);return COACHC[(k>=0?k:Math.max(0,MG().findIndex(x=>x.id===m.id)))%COACHC.length];},cdot=m=>`<span class="cdot" style="--c:${coachCol(m)}" aria-hidden="true"></span>`;
 const lvWhen=d=>d.toLocaleString('he-IL',{weekday:'long',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'});
 const lvScore=f=>f.hs!=null&&f.as!=null?`${f.hs}–${f.as}`:'–';
 /* what one coach needs from one fixture: his players the others lack, and the others' players he lacks */
