@@ -584,6 +584,25 @@ html{-webkit-tap-highlight-color:transparent}button,.walink,.tabbar a,.seg butto
 .dstrip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 0;padding:8px 10px;border-radius:12px;background:light-dark(#fff6d6,#2a2200);border:1px solid light-dark(#f1dc8a,#5a4a00)}
 .dseg{display:flex;background:var(--bg);border-radius:99px;padding:2px;border:1px solid var(--hair)}.dseg button{font:800 13px Heebo,sans-serif;border:0;background:transparent;color:var(--soft);border-radius:99px;padding:4px 10px;cursor:pointer}.dseg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .dsum{font-size:13px;color:var(--ink);flex:1;min-width:12em}#pitchbox.real .pitch{filter:saturate(.75)}#pitchbox.real .pc{opacity:.92}
+.pdh .pcu{display:inline;font-size:13px;margin-inline-start:4px}.psh .txa .btn{padding:0 4px;white-space:nowrap}.rcmv{flex-wrap:nowrap!important}.rcmv .rcp{min-width:0;font-size:13.5px;margin-inline-start:0}.rcmv .rcp b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rcmv .rca{margin:0 2px 4px}.cplan .pgt.sc8 button{flex-basis:calc((100% - 20px)/5.45)}
+.rec .rch{justify-content:space-between;flex-wrap:nowrap;gap:10px}.cplan .txch{flex-wrap:wrap;overflow:visible}@media(min-width:760px){.txlist.wl{grid-template-columns:1fr 1fr;gap:8px}}
+/* planner: horizon, swap mode, picker, who is worth buying */
+.cplan .pgt.sc{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.cplan .pgt.sc::-webkit-scrollbar{display:none}.cplan .pgt.sc button{flex:0 0 calc((100% - 20px)/5);flex-direction:column;flex-wrap:nowrap;align-items:center;gap:1px;padding:7px 2px;scroll-snap-align:start;min-width:0}.cplan .pgt.sc button span{font-size:11px;white-space:nowrap}.cplan .pgt.sc button b{font-size:16px}.cplan .pgt.sc button small{flex-basis:auto;font-size:10px;white-space:nowrap}
+.pgft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 0}.cplan .pgft .pgtot{margin:0}.hzs{display:flex;align-items:center;gap:4px}.hzs span{font-size:12px;font-weight:700;color:var(--soft);margin-inline-end:2px}.hzs button{min-width:36px;height:32px;border:1px solid var(--hair);background:var(--bg);color:var(--ink);border-radius:9px;font:800 14px Heebo,sans-serif;cursor:pointer}.hzs button[aria-pressed=true]{background:#37003c;border-color:#37003c;color:#fff}
+.pbest{position:absolute;top:8px;inset-inline-start:8px;z-index:3;border:0;border-radius:99px;background:#00ff85;color:#37003c;font:800 12px Heebo,sans-serif;padding:7px 11px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.pc.swno{opacity:.32}.pc.swon .pn{background:#04f5ff}.pc.swok .pn{box-shadow:inset 0 0 0 2px #04f5ff}.pc.swok{animation:swp .9s ease-in-out 4 alternate}@keyframes swp{to{transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){.pc.swok{animation:none}}
+.pc .pi i.swd{background:#e7e7e7;color:#37003c}.pc .pi i.swd.up{background:#00ff85}.pc .pi i.swd.dn{background:#ff1751;color:#fff}
+.swbar{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#37003c;color:#fff;border-radius:16px;padding:11px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}.swbar[hidden]{display:none}.swbar b{display:block;font-size:15px;font-weight:900}.swbar small{display:block;font-size:12px;opacity:.8;line-height:1.35}.swbar button{flex:none;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:99px;font:800 14px Heebo,sans-serif;padding:9px 16px;cursor:pointer}@media(min-width:900px){.swbar{left:50%;right:auto;transform:translateX(-50%);width:460px;bottom:96px}}
+.ptoast{display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);width:max-content;box-sizing:border-box}.ptoast button{border:0;background:none;color:#00ff85;font:900 14px Heebo,sans-serif;padding:4px 2px;cursor:pointer;flex:none}
+.pks{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0 8px}.pks::-webkit-scrollbar{display:none}.pks button{flex:none;font:700 13px Heebo,sans-serif;border:1px solid var(--hair);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 13px;cursor:pointer}.pks button[aria-pressed=true]{background:#37003c;border-color:#37003c;color:#fff}
+.pkhd{position:sticky;top:-10px;z-index:3;background:var(--bg);margin:0 -16px;padding:6px 16px 1px;border-bottom:1px solid var(--hair)}.pkh{display:grid;grid-template-columns:40px minmax(0,1fr) auto 40px;gap:8px;align-items:center;margin-bottom:10px}.pkh small{display:block;font-size:12px;color:var(--soft);font-weight:700}.pkh b{font-weight:900;font-size:20px;line-height:1.1}.pkm{text-align:center}.pkb{width:40px;height:40px;border:0;border-radius:50%;background:var(--card);color:var(--ink);font-size:17px;font-weight:900;cursor:pointer}
+.pick input{width:100%;box-sizing:border-box;font:600 16px Heebo,sans-serif;padding:10px 14px;border:1px solid var(--hair);border-radius:12px;background:var(--bg);color:var(--ink)}.pdet .txlist{max-height:none;overflow:visible}@media(min-width:901px){.pdet.full,.pdet:has(.txlist){max-height:80vh;overflow:auto}.pkhd{top:-14px}}
+@media(max-width:900px){.pdet.full{height:92vh;height:92dvh;max-height:92vh;max-height:92dvh}}
+.txi:disabled{opacity:.5;cursor:default}.txi:disabled:hover{border-color:var(--hair)}.txi .tsx{min-width:56px}.tsx.no small{font-size:12px;max-width:74px}.txi .tsf{grid-column:2/-1;margin-top:-4px}.txi{row-gap:6px}.txi .tsf i{flex:0 1 auto;font-size:11px;padding:2px 6px}.txi .tsf .fbar{flex:0 0 10px;padding:0;height:18px;align-self:center}.tsf .f0{background:#c9c2cc;color:#37003c}
+.wrt{margin:0 0 14px;border:1px solid var(--hair);border-radius:16px;padding:12px 12px 14px}.wrt h3{font:900 20px Heebo,sans-serif;margin:0}.wrs{margin:2px 0 0;font-size:13px;color:var(--soft);line-height:1.45}.wl{max-height:none}.pkt{font:900 18px Heebo,sans-serif;margin:14px 0 0}.pdet .txlist{margin-top:8px}
+.pwhy{margin:4px 0 8px;font-weight:700;font-size:14px;color:light-dark(#00874a,#00ff85)}.pdf div.on em{color:var(--ink);font-weight:900}.pdf div.on{outline:2px solid #04f5ff;outline-offset:2px;border-radius:6px}.pdf u{display:block;text-decoration:none;font-size:12px;font-weight:800;margin-top:3px}
+.rcy{margin:5px 0 0;font-size:13.5px;line-height:1.45}.rcy b{font-weight:800;color:#04f5ff;font-size:12.5px}.rcall{width:100%;justify-content:center;margin-top:12px}
+.txs.s3{grid-template-columns:repeat(3,minmax(0,1fr))}.txs.s3 em{color:var(--soft);font-weight:700;font-size:15px}.txl2{display:grid;gap:5px;margin-top:10px}.txl2>div{display:flex;align-items:center;gap:7px;background:var(--bg);border-radius:10px;padding:3px 12px 3px 4px;font-size:14px}.txl2 .tin{font-weight:900}.txl2 .tto{font-size:12px;color:var(--soft)}.txl2 .tou{color:var(--soft);font-weight:700}.txl2 button{margin-inline-start:auto;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--ink);font-size:15px;cursor:pointer}
 .txf2{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.txf2 select{font:600 13px Heebo,sans-serif;border:1px solid var(--hair);border-radius:99px;padding:5px 10px;background:var(--bg);color:var(--ink)}
 .txe{font:700 13px Heebo,sans-serif;border:1px solid var(--hair);border-radius:99px;padding:5px 12px;background:var(--bg);color:var(--ink);cursor:pointer}.txe[aria-pressed=true]{background:#1faa59;border-color:#1faa59;color:#fff}
 .tabsec.closed .tabs{margin-bottom:0}
@@ -1368,16 +1387,18 @@ function renderMarket(){
 
 /* ---------- fixture planner ---------- */
 const hasFx=()=>!!(D.fixtures&&Object.keys(D.fixtures).length);
-const fxGws=()=>{const s=new Set();Object.values(D.fixtures||{}).forEach(a=>a.forEach(f=>s.add(f[0])));return [...s].sort((a,b)=>a-b);};
-const fxOf=t=>{const o={};fxGws().forEach(g=>o[g]=[]);(D.fixtures[t]||[]).forEach(f=>(o[f[0]]=o[f[0]]||[]).push(f));return o;};
-const fxAvg=t=>{const a=(D.fixtures[t]||[]).map(f=>f[3]);const blanks=fxGws().filter(g=>!(D.fixtures[t]||[]).some(f=>f[0]===g)).length;const v=[...a,...Array(blanks).fill(5)];return v.length?sum(v)/v.length:3;};
+/* every gameweek we have fixtures for (8), and the first 5: what the texts and tables use */
+let FXA=[null,[]];const fxAll=()=>{if(FXA[0]!==D.fixtures){const s=new Set();Object.values(D.fixtures||{}).forEach(a=>a.forEach(f=>s.add(f[0])));FXA=[D.fixtures,[...s].sort((a,b)=>a-b)];}return FXA[1];};
+const fxGws=()=>fxAll().slice(0,5);
+const fxOf=t=>{const o={};fxAll().forEach(g=>o[g]=[]);(D.fixtures[t]||[]).forEach(f=>(o[f[0]]=o[f[0]]||[]).push(f));return o;};
+const fxAvg=(t,G=fxGws())=>{const v=[];G.forEach(g=>{const f=(D.fixtures[t]||[]).filter(x=>x[0]===g);if(!f.length)v.push(5);else f.forEach(x=>v.push(x[3]));});return v.length?sum(v)/v.length:3;};
 const f2=v=>(Math.round(v*10)/10).toFixed(1),f3=v=>(Math.round(v*100)/100).toFixed(2);
 function fxSquadGw(){let g=0;for(let k=1;k<=maxGw();k++)if(D.gw[k]&&D.gw[k].preview&&D.gw[k].preview.eo)g=k;return g;}
 function fxSquad(id){const g=fxSquadGw();if(!g)return [];
   return D.gw[g].preview.eo.filter(r=>r[6][id]!=null).map(r=>({name:r[0],team:r[1],pos:r[3],mult:r[6][id],nst:Object.values(r[6]).filter(v=>v>0).length,ncap:Object.values(r[6]).filter(v=>v>=2).length})).sort((a,b)=>(b.mult>0)-(a.mult>0)||a.pos-b.pos);}
 function fxCell(fs){if(!fs||!fs.length)return '<td class="fd f0"><b>—</b><small>אין</small></td>';
   return `<td class="fd f${Math.max(...fs.map(f=>f[3]))}">${fs.map(f=>`<b>${esc(f[1])}</b><small>(${f[2]==='H'?'H':'A'})</small>`).join('')}</td>`;}
-function fxGrid(rows,lab){const G=fxGws();
+function fxGrid(rows,lab,G=fxGws()){
   return `<table class="fxg"><thead><tr><th>${esc(lab)}</th>${G.map(g=>`<th>${g}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr${r.bench?' class="bn"':''}><th>${r.h}</th>${G.map(g=>fxCell(fxOf(r.team)[g])).join('')}</tr>`).join('')}</tbody></table>`;}
 function fxModel(){const G=fxGws(),ms=MG();
   const coach=ms.map(m=>{const sq=fxSquad(m.id),xi=sq.filter(p=>p.mult>0);
@@ -1420,7 +1441,7 @@ let SHIRT_N=0;
 function shirt(team,gk){const k=gk?['#c8f560','#c8f560']:(KIT[team]||['#cccccc','#cccccc']),id='sh'+(++SHIRT_N),body='M18 4 L24 2 Q30 8 36 2 L42 4 L44 6 L44 54 L16 54 L16 6 Z';
   return `<svg class="shirt" viewBox="0 0 60 56" aria-hidden="true"><defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs><path d="M18 4 L24 2 Q30 8 36 2 L42 4 L56 12 L50 25 L44 22 L44 54 L16 54 L16 22 L10 25 L4 12 Z" fill="${k[0]}" stroke="rgba(0,0,0,.28)" stroke-width="1.2" stroke-linejoin="round"/>${k[2]?`<g clip-path="url(#${id})" fill="${k[2]}">${[18,26,34,42].map(x=>`<rect x="${x}" y="0" width="4" height="56"/>`).join('')}</g>`:''}<path d="M17 5 L4 12 L10 25 L16 22 Z M43 5 L56 12 L50 25 L44 22 Z" fill="${k[1]}" stroke="rgba(0,0,0,.28)" stroke-width="1.2" stroke-linejoin="round"/><path d="M24 2 Q30 8 36 2" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.6"/></svg>`;}
 const hasPlan=id=>!!(D.planner&&D.planner.C[id]);
-const PE=e=>{const r=D.planner.E[e];return {id:+e,name:r[0],team:r[1],pos:r[2],cost:r[3]/10,tp:r[4],form:r[5],sel:r[6],ep:r[7],st:r[8],ch:r[9],news:r[10],g:r[11],a:r[12],cs:r[13],xgi:r[14],min:r[15],cc:r[16]/10,bon:r[17],dc:r[18],ppg:r[19]};};
+const PE=e=>{const r=D.planner.E[e];return {id:+e,name:r[0],team:r[1],pos:r[2],cost:r[3]/10,tp:r[4],form:r[5],sel:r[6],ep:r[7],st:r[8],ch:r[9],news:r[10],g:r[11],a:r[12],cs:r[13],xgi:r[14],min:r[15],cc:r[16]/10,bon:r[17],dc:r[18],ppg:r[19],back:r[20]||null};};
 function planSquad(id){const C=D.planner.C[id];return C.sq.map(r=>({...PE(r[0]),slot:r[1],mult:r[2],cv:r[3],mp:r[4],mw:r[5],ms:r[6],mc:r[7]}));}
 const POSN={1:'שוער',2:'מגן',3:'קשר',4:'חלוץ'};
 const flagOf=p=>p.st==='a'&&(p.ch==null||p.ch===100)?null:{lvl:(p.st==='i'||p.st==='s'||p.st==='u'||p.st==='n'||(p.ch!=null&&p.ch<=25))?'r':'y',pct:p.ch==null?(p.st==='a'?100:0):p.ch};
@@ -1439,26 +1460,28 @@ function newsHe(n){if(!n)return '';const t=n.replace(/\s*-\s*\d+% chance of play
   if(/unspecified|injury/.test(l)){const k=Object.keys(NEWS_HE).find(k=>l.includes(k));const r=/expected back (.+)$/i.exec(t);return (k?`פציעה ב${NEWS_HE[k]}`:'פציעה')+(r?`, צפוי לחזור ${r[1]}`:'');}
   return t;}
 const leagueOwn=e=>MG().filter(m=>hasPlan(m.id)&&D.planner.C[m.id].sq.some(r=>r[0]===e)).map(m=>m.he);
-function planCard(p,mode){
-  const fl=flagOf(p),fs=fxGws().includes(+mode)?fxOf(p.team)[+mode]||[]:null;
-  let info;
-  if(fs)info=fs.length?fs.map(f=>`<i class="f${f[3]}" dir="ltr">${esc(f[1])} <small>(${f[2]==='H'?'H':'A'})</small></i>`).join(''):'<i class="f0">אין משחק</i>';
-  else if(mode==='n5'){const G5=fxGws().slice(0,5);info=`<span class="p5">${G5.map(g=>{const fs=fxOf(p.team)[g]||[];return `<span class="p5g">${fs.length?fs.map(f=>`<b class="f${f[3]}" title="${g}: ${esc(f[1])} (${f[2]==='H'?'H':'A'})"></b>`).join(''):`<b class="f0" title="${g}: —"></b>`}</span>`;}).join('')}</span>`;}
-  else if(mode==='xp')info=`<i class="pv">צפי ${txXp(p).toFixed(1)}</i>`;else if(mode==='mp')info=`<i class="pv">${p.mp} נק'</i>`;else if(mode==='form')info=`<i class="pv">כושר ${p.form.toFixed(1)}</i>`;else info=`<i class="pv">${p.cost.toFixed(1)}${pcTag(p.id)}</i>`;
-  return `<button type="button" class="pc${p.mult===0?' bnc':''}${p.fresh?' fresh':''}" data-el="${p.id}" aria-label="${esc(p.name)}">${p.cv===1?`<span class="pcap">${p.mult===3?'TC':'C'}</span>`:p.cv===2?'<span class="pcap v">V</span>':''}${fl?`<span class="flg ${fl.lvl}" title="${fl.pct}%">${fl.lvl==='r'?'✕':'!'}</span>`:''}${p.fresh?'<span class="pnew">חדש</span>':''}${!fl&&D.pm&&minRisk(p.id).lvl>='c'?'<span class="mrk" title="סיכון לדקות">⏱</span>':''}${shirt(p.team,p.pos===1)}<span class="pn">${esc(p.name)}</span><span class="pi">${info}</span></button>`;}
+function planCard(p,mode,sw){
+  const fl=flagOf(p),fs=fxAll().includes(+mode)?fxOf(p.team)[+mode]||[]:null,me=sw&&SWP.el===p.id,sx=sw&&sw[p.id];
+  let info;if(sw)mode='sw';
+  if(sw)info=me?`<i class="pv">${p.mult>0?'יוצא':'נכנס'}</i>`:sx?`<i class="swd${sx.ord?'':sx.d>=0.05?' up':sx.d<=-0.05?' dn':''}">${sx.ord?'סדר':xf(r1(sx.d))}</i>`:'<i class="pv">—</i>';
+  else if(fs)info=fs.length?fs.map(f=>`<i class="f${f[3]}" dir="ltr">${esc(f[1])} <small>(${f[2]==='H'?'H':'A'})</small></i>`).join(''):'<i class="f0">אין משחק</i>';
+  else if(mode==='n5'){const G5=fxAll().filter(g=>g>=pgw()).slice(0,5);info=`<span class="p5">${G5.map(g=>{const fs=fxOf(p.team)[g]||[];return `<span class="p5g">${fs.length?fs.map(f=>`<b class="f${f[3]}" title="${g}: ${esc(f[1])} (${f[2]==='H'?'H':'A'})"></b>`).join(''):`<b class="f0" title="${g}: —"></b>`}</span>`;}).join('')}</span>`;}
+  else if(mode==='xp')info=`<i class="pv">צפי ${txXp(p).toFixed(1)}</i>`;else if(mode==='top'){const t=t100(p.id);info=`<i class="pv">${t?t.own+'%':'—'}</i>`;}else if(mode==='mp')info=`<i class="pv">${p.mp} נק'</i>`;else if(mode==='form')info=`<i class="pv">כושר ${p.form.toFixed(1)}</i>`;else info=`<i class="pv">${p.cost.toFixed(1)}${pcTag(p.id)}</i>`;
+  return `<button type="button" class="pc${p.mult===0?' bnc':''}${p.fresh?' fresh':''}${sw?(me?' swon':sx?' swok':' swno'):''}" data-el="${p.id}" aria-label="${esc(p.name)}">${p.cv===1?`<span class="pcap">${p.mult===3?'TC':'C'}</span>`:p.cv===2?'<span class="pcap v">V</span>':''}${fl?`<span class="flg ${fl.lvl}" title="${fl.pct}%">${fl.lvl==='r'?'✕':'!'}</span>`:''}${p.fresh?'<span class="pnew">חדש</span>':''}${!fl&&D.pm&&minRisk(p.id).lvl>='c'?'<span class="mrk" title="סיכון לדקות">⏱</span>':''}${shirt(p.team,p.pos===1)}<span class="pn">${esc(p.name)}</span><span class="pi">${info}</span></button>`;}
 function planPitch(id,mode,orig){const sq=orig?planSquad(id):planSquadX(id),xi=sq.filter(p=>p.mult>0),bn=sq.filter(p=>p.mult===0).sort((a,b)=>a.slot-b.slot);
-  const rows=[1,2,3,4].map(ps=>`<div class="prow">${xi.filter(p=>p.pos===ps).map(p=>planCard(p,mode)).join('')}</div>`).join('');
+  const sw=!orig&&SWP?swMap(id,SWP.el):null,g=txXpGw(),ch=orig?'':txState(id).chip,lg=!orig&&!sw&&g&&D.players?planLift(id,g,sq,ch):0;
+  const rows=[1,2,3,4].map(ps=>`<div class="prow">${xi.filter(p=>p.pos===ps).map(p=>planCard(p,mode,sw)).join('')}</div>`).join('');
   const f=[2,3,4].map(ps=>xi.filter(p=>p.pos===ps).length).join('-');
-  return `<div class="pitch"><span class="pform">${f}</span>${rows}</div><div class="bench"><span class="bl2">ספסל${id&&txState(id).chip==='bboost'?' · בנץ\' בוסט: כולם נספרים':''}</span><div class="prow">${bn.map(p=>planCard(p,mode)).join('')}</div></div>`;}
-function planDetail(id,e){const p=planSquadX(id).find(x=>x.id===+e);if(!p)return '';const G=fxGws(),fl=flagOf(p),own=leagueOwn(p.id),tot=md(id).tot[Math.min(D.planner.gw,D.current)-1];
+  return `<div class="pitch"><span class="pform">${f}</span>${lg>=0.3?`<button type="button" class="pbest" data-recapply="xi">סדר הרכב ${xf(r1(lg))}</button>`:''}${rows}</div><div class="bench"><span class="bl2">ספסל${id&&txState(id).chip==='bboost'?' · בנץ\' בוסט: כולם נספרים':''}</span><div class="prow">${bn.map(p=>planCard(p,mode,sw)).join('')}</div></div>`;}
+/* points left on the bench: the best lineup and captain against the current one */
+function planLift(id,g,sq,ch){return bestVec(sq.map(p=>({pos:p.pos,xv:[xpG(p,g)]})),0,ch)-txSum(sq,ch);}
+function planDetail(id,e){const p=planSquadX(id).find(x=>x.id===+e);if(!p)return '';const own=leagueOwn(p.id),tot=md(id).tot[Math.min(D.planner.gw,D.current)-1];
   const st=[[p.cost.toFixed(1),'מחיר'],[p.tp,'נק\' העונה'],[p.form.toFixed(1),'כושר'],[p.ppg.toFixed(1),'ממוצע למשחק'],[p.sel+'%','בעלות בעולם'],[own.length+'/'+MG().length,'בעלות בליגה']];
   const line=p.pos===1?`${p.cs} שערים נקיים, ${p.bon} בונוס, ${fmt(p.min)} דקות`:`${p.g} שערים, ${p.a} בישולים${p.pos===2?`, ${p.cs} שערים נקיים`:''}, xGI ${p.xgi.toFixed(1)}, ${p.dc} תרומה הגנתית, ${p.bon} בונוס`;
   return `<div class="pd"><div class="pdh">${shirt(p.team,p.pos===1)}<div><b>${esc(p.name)}</b><span>${esc(p.team)} · ${POSN[p.pos]}${p.cv===1?' · קפטן':p.cv===2?' · סגן קפטן':p.mult===0?' · ספסל':''}</span></div></div>
-   ${fl?`<p class="pdn ${fl.lvl}">${esc(`${fl.pct}% לשחק במחזור הבא. ${newsHe(p.news)}`)}</p>`:''}
    <div class="pds">${st.map(s=>`<div><b>${esc(String(s[0]))}</b><span>${esc(s[1])}</span></div>`).join('')}</div>
    <p class="pdl">${esc(`אצל ${he(id)}: ${p.mp} נקודות ב-${p.mw} מחזורים בסגל (${p.ms} בהרכב${p.mc?`, ${p.mc} כקפטן`:''})${tot&&p.mp?`, ${Math.round(p.mp/tot*100)}% מכל הנקודות שלו`:''}.`)}</p>
    <p class="pdl">${esc(line)}.</p>
-   <div class="pdf">${G.map(g=>{const fs=fxOf(p.team)[g]||[];return `<div><em>${g}</em>${fs.length?fs.map(f=>`<i class="f${f[3]}" dir="ltr">${esc(f[1])} <small>(${f[2]==='H'?'H':'A'})</small></i>`).join(''):'<i class="f0">—</i>'}</div>`;}).join('')}</div>
    <p class="pdl">${esc(own.length===1?'רק אצלו בליגה.':own.length===MG().length?'כל הליגה מחזיקה אותו.':`גם אצל: ${andJ(own.filter(n=>n!==he(id)))}.`)}</p></div>`;}
 function planInsights(id){const sq=planSquad(id),xi=sq.filter(p=>p.mult>0),bn=sq.filter(p=>p.mult===0),C=D.planner.C[id],tot=md(id).tot[Math.min(D.planner.gw,D.current)-1],I=[],B=nmb,E=esc,o1=v=>v.toFixed(1);
   const AJ=l=>l.length>1?l.slice(0,-1).join(', ')+' ו-'+l[l.length-1]:(l[0]||'');
@@ -1503,14 +1526,82 @@ function mvWhen(id,mv,g){if(g!==NXT()||!pcFresh())return '';const po=pcOf(mv.o.i
   if(po&&po.d<0){const sp=txSellPrice(id,mv.o.id,g),cost=mv.o.cost;L.push(`${mv.o.name} ${po.sure&&po.when===0?'כמעט בטוח יורד':'צפוי לרדת'} ${PCW[po.when]}. ${sp>=cost-1e-9?'מחיר המכירה שלו ירד ב-0.1.':'ייתכן שגם מחיר המכירה שלו ירד.'}`);}
   if(!L.length)return '';const urgent=(pi&&pi.d>0&&pi.when===0)||(po&&po.d<0&&po.when===0);
   return `<p class="rcwhen${urgent?' hot':''}"><b>${urgent?'⏰ כדאי לבצע היום':'⏳ שים לב למחירים'}</b> ${esc(L.join(' '))}${urgent?` ${esc('המחירים משתנים ב-02:00.')}`:''}</p>`;}
-const MVC={};function planMove(id,g=pgw(),base=false){if(!D.players)return null;const mk=id+':'+g+':'+(base?'B':JSON.stringify(planGws().filter(x=>x<=g).map(x=>txStateAt(id,x))));if(MVC[mk])return MVC[mk];const out=planMove0(id,g,base);return MVC[mk]=out;}
-function planMove0(id,g,base){const H=planGws().filter(x=>x>=g).slice(0,3),Cc=D.planner.C[id],sq=base?planSquad(id).map(p=>({...p})):planSquadX(id,g),T=base?{list:[],chip:''}:txStateAt(id,g),ftv=base?1:ftAt(id,g),free=T.chip==='wildcard'||T.chip==='freehit',hit=free||T.list.length<ftv?0:4,sellP=e=>base?((Cc.sell||{})[e]!=null?Cc.sell[e]/10:(sq.find(p=>p.id===e)||{cost:0}).cost):txSellPrice(id,e,g);
-  const score=q=>H.reduce((t,h)=>{const b=planBest(q,h);return t+(b?b.v:0);},0),base0=score(sq),bank=base?Cc.bank/10:txBank(id,g).bank,own=new Set(sq.map(p=>p.id)),P=PLR(),res=[];
+/* ----- planner helpers: horizon, Top 100, best XI value ----- */
+const HZK='pp-hz';let HZV=0;const hzGet=()=>{if(!HZV){try{HZV=+localStorage.getItem(HZK)||5;}catch(e){HZV=5;}}return HZV;};const hzSet=n=>{HZV=n;try{localStorage.setItem(HZK,n);}catch(e){}};
+const hzOpts=()=>{const n=fxAll().filter(g=>g>=NXT()).length;return [3,5,8].filter((o,i,a)=>!i||n>a[i-1]);};
+let T1M=[null,null];function t100(el){if(!TOP||!TOP.back)return null;if(T1M[0]!==TOP){const g=Math.max(...Object.keys(TOP.back),...Object.keys(TOP.snap||{})),A=(TOP.snap||{})[g]||TOP.back[g],m=k=>{const o={};(A[k]||[]).forEach(([e,c])=>o[e]=Math.round(c/A.n*100));return o;};T1M=[TOP,{g,own:m('own'),inn:m('tin'),out:m('tout')}];}
+  const M=T1M[1];return {g:M.g,own:M.own[el]||0,inn:M.inn[el]||0,out:M.out[el]||0};}
+const clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* small nudge (about one point at most): what the Top 100 hold and buy, and the current form. Used to order moves, never shown as points */
+const nudge=p=>{const t=t100(p.id);return (t?0.8*t.own/100+clampN((t.inn-t.out)*0.05,-0.5,0.5):0)+clampN((p.form-4)*0.08,-0.3,0.3);};
+function bestVec(q,k,chip){const B=[[],[],[],[],[]];let all=0,mx=0;for(const p of q){const x=p.xv[k];B[p.pos].push(x);all+=x;if(x>mx)mx=x;}if(chip==='bboost')return all+mx;
+  for(let i=1;i<5;i++)B[i].sort((a,b)=>b-a);const S=(i,n)=>{let t=0;for(let j=0;j<n;j++)t+=B[i][j]||0;return t;};let v=(B[1][0]||0)+S(2,3)+S(3,2)+S(4,1),d=3,m=2,f=1;
+  for(let n=0;n<4;n++){const a=d<5&&d<B[2].length?B[2][d]:-1,b=m<5&&m<B[3].length?B[3][m]:-1,c=f<3&&f<B[4].length?B[4][f]:-1;if(a>=b&&a>=c){v+=Math.max(0,a);d++;}else if(b>=c){v+=b;m++;}else{v+=c;f++;}}
+  return v+mx*(chip==='3xc'?2:1);}
+const MVC={};function planMove(id,g=pgw(),base=false){if(!D.players)return null;if(base){const mk=id+':'+g+':B';return MVC[mk]||(MVC[mk]=planMove0(id,g));}const c=planCtx(id,g);return c?c.rec||(c.rec=planAdv(c)):null;}
+/* the public pages: one move, next 3 gameweeks, from the last known squads (no drafts) */
+function planMove0(id,g){const H=pubGws().filter(x=>x>=g),Cc=D.planner.C[id],sq=planSquad(id).map(p=>({...p})),sellP=e=>(Cc.sell||{})[e]!=null?Cc.sell[e]/10:(sq.find(p=>p.id===e)||{cost:0}).cost;
+  const score=q=>H.reduce((t,h)=>{const b=planBest(q,h);return t+(b?b.v:0);},0),base0=score(sq),bank=Cc.bank/10,own=new Set(sq.map(p=>p.id)),res=[];
   sq.forEach(o=>{const bud=bank+sellP(o.id),tc={};sq.forEach(x=>{if(x.id!==o.id)tc[x.team]=(tc[x.team]||0)+1;});
     const C=D.players.r.filter(r=>r[3]===o.pos&&!own.has(r[0])&&r[4]/10<=bud+1e-9&&(tc[D.players.t[r[2]]]||0)<3).map(plFromRow).map(c=>({c,h:H.reduce((t,x)=>t+xpG(c,x),0)})).sort((a,b)=>b.h-a.h).slice(0,4);
-    C.forEach(({c})=>{const q=sq.map(x=>x.id===o.id?{...c,slot:x.slot,mult:x.mult>0?1:0,cv:0}:x),v=score(q)-hit,b0=planBest(q,g);res.push({o,c,v,gain:v-base0,now:(b0?b0.v:0)-(planBest(sq,g)||{v:0}).v-hit});});});
+    C.forEach(({c})=>{const q=sq.map(x=>x.id===o.id?{...c,slot:x.slot,mult:x.mult>0?1:0,cv:0}:x),v=score(q);res.push({o,c,v,gain:v-base0});});});
   res.sort((a,b)=>b.gain-a.gain);const seen=new Set(),top=res.filter(r=>{const k=r.c.id;if(seen.has(k))return false;seen.add(k);return true;}).slice(0,3);
-  return {H,hit,top,base:base0,ft:ftv,used:T.list.length};}
+  return {H,hit:0,top,base:base0,ft:1,used:0};}
+/* everything a recommendation needs for one coach and one gameweek: the horizon, points per player and gameweek, budget */
+function planCtx(id,g){if(!D.players)return null;const mk=id+':'+g+':'+hzGet()+(TOP?'t':'')+JSON.stringify(fxAll().map(x=>txStateAt(id,x)));if(MVC[mk])return MVC[mk];
+  const T=txStateAt(id,g),free=T.chip==='wildcard'||T.chip==='freehit',fut=fxAll().filter(x=>x>=g),H=T.chip==='freehit'?[g]:(fut.length?fut:[g]).slice(0,hzGet()).filter(x=>x===g||txStateAt(id,x).chip!=='freehit');
+  const CH=H.map(h=>txStateAt(id,h).chip),W=H.map(h=>Math.pow(0.93,h-g)),vec=p=>{p.xv=H.map(h=>xpG(p,h));p.h=sum(p.xv);p.w=p.xv.reduce((t,x,k)=>t+x*W[k],0);p.nd=nudge(p);return p;};
+  const sq=planSquadX(id,g).map(vec),val=q=>H.map((h,k)=>bestVec(q,k,CH[k])),ft=ftAt(id,g),used=T.list.length,left=free?99:Math.max(0,ft-used),gone=new Set(T.list.map(x=>x[0])),fresh=new Set(T.list.map(x=>x[1]));
+  const P={1:[],2:[],3:[],4:[]};D.players.r.forEach(r=>P[r[3]].push(vec(plFromRow(r))));for(const k in P)P[k].sort((a,b)=>b.w+b.nd-a.w-a.nd);
+  const c={id,g,T,H,CH,W,sq,P,val,free,ft,used,left,hit:left>0?0:4,bank:txBank(id,g).bank,gone,fresh,sell:p=>p.hyp?p.cost:txSellPrice(id,p.id,g)};c.v0=val(sq);return MVC[mk]=c;}
+/* what the squad gains if o leaves and p comes in: over the horizon, weighted (near gameweeks count more) and in this gameweek only */
+function gainOf(c,q,v0,o,p){const v=c.val(q.map(x=>x.id===o.id?p:x));let gain=0,w=0;v.forEach((x,k)=>{gain+=x-v0[k];w+=(x-v0[k])*c.W[k];});return {o,c:p,gain,now:v[0]-v0[0],rank:w+p.nd-o.nd,v};}
+function whyNot(c,q,bank,o,p){if(q.some(x=>x.id===p.id))return 'כבר בסגל';const lack=p.cost-bank-c.sell(o);if(lack>1e-9)return `חסר ${lack.toFixed(1)}`;if(q.filter(x=>x.id!==o.id&&x.team===p.team).length>=3)return `כבר 3 מ-${p.team}`;return '';}
+function planAdv(c){const step=(q,bank)=>{const v0=c.val(q),A=[],S=[];q.forEach(o=>{if(c.fresh.has(o.id)||o.hyp)return;let n=0,s=0;for(const p of c.P[o.pos]){if(n>=5&&s>=2)break;if(c.gone.has(p.id)||whyNot(c,q,bank,o,p))continue;const cheap=p.cost<=c.sell(o)-1+1e-9;if(n<5){A.push(gainOf(c,q,v0,o,p));n++;}else if(cheap&&s<2){S.push(gainOf(c,q,v0,o,p));s++;}}});A.sort((a,b)=>b.rank-a.rank);S.sort((a,b)=>b.rank-a.rank);return {A,S};};
+  const put=(q,m)=>q.map(x=>x.id===m.o.id?{...m.c,slot:x.slot,mult:x.mult>0?1:0,cv:0,hyp:1}:x),bk=(b,m)=>b+c.sell(m.o)-m.c.cost,n=c.H.length,need=c.free?0.5:c.hit?Math.max(2,0.6*n):0.4*n,need1=!c.free&&c.ft>=5&&!c.used?0.3:need;
+  const R=step(c.sq,c.bank),one=R.A.find(m=>m.gain-c.hit>=need1&&m.rank>0);let seq=one?[one]:[],q=c.sq,b=c.bank;
+  if(c.left>=2){let best=null;[...R.A.slice(0,6),...R.S.slice(0,5)].forEach(m=>{const q1=put(c.sq,m),s=step(q1,bk(c.bank,m)).A[0];if(s&&(!best||m.rank+s.rank>best.rank))best={rank:m.rank+s.rank,gain:m.gain+s.gain,s:[m,s]};});
+    if(best&&best.gain>=(one?one.gain+need:need1+need)){seq=best.s;}}
+  seq.forEach(m=>{b=bk(b,m);q=put(q,m);});
+  const mxN=Math.min(c.left,c.free?8:4);while(seq.length>=2&&seq.length<mxN){const m=step(q,b).A.find(z=>z.gain>=need&&z.rank>0);if(!m)break;seq=[...seq,m];b=bk(b,m);q=put(q,m);}
+  return {H:c.H,hit:c.hit,ft:c.ft,used:c.used,left:c.left,free:c.free,seq,q,bank:b,gain:seq.reduce((t,m)=>t+m.gain,0)-(seq.length?c.hit:0),now:seq.reduce((t,m)=>t+m.now,0)-(seq.length?c.hit:0)};}
+/* the reasons, in words */
+const fxIn=(t,H)=>H.map(g=>(fxOf(t)[g]||[]));
+function whyIn(p,H){const L=[],F=fxIn(p.team,H),A=F.flat(),e=A.filter(f=>f[3]<=2).length,db=H.filter((g,k)=>F[k].length>1),t=t100(p.id),own=leagueOwn(p.id);
+  if(p.form>=5)L.push(`בפורם (${p.form.toFixed(1)})`);if(db.length)L.push(`משחק כפול במחזור ${db[0]}`);if(e>=2&&e>=A.length*0.5)L.push(e===A.length?'רק משחקים קלים':`${e} משחקים קלים מתוך ${A.length}`);
+  if(t&&t.inn>=4)L.push(`${t.inn} מהטופ 100 קנו אותו במחזור ${t.g}`);else if(t&&t.own>=25)L.push(`${t.own}% מהטופ 100 איתו`);if(!own.length)L.push('אין לאף אחד בליגה');const fl=flagOf(p);return L.slice(0,3).concat(fl?[`אבל רק ${fl.pct}% לשחק במחזור הבא`]:[]);}
+function whyOut(p,H){const L=[],F=fxIn(p.team,H),A=F.flat(),h=A.filter(f=>f[3]>=4).length,bl=H.filter((g,k)=>!F[k].length),t=t100(p.id),fl=flagOf(p);
+  if(fl)L.push(p.news?newsHe(p.news):`${fl.pct}% לשחק`);else if(D.pm&&minRisk(p.id).lvl>='c')L.push('לא בטוח שפותח');if(bl.length)L.push(`בלי משחק במחזור ${bl[0]}`);if(h>=2&&h>=A.length*0.5)L.push(`${h} משחקים קשים מתוך ${A.length}`);if(p.form<=2)L.push(`כבוי לאחרונה (${p.form.toFixed(1)})`);if(t&&t.out>=4)L.push(`${t.out} מהטופ 100 מכרו אותו`);return L.slice(0,2);}
+const inHz=H=>H.length>1?`במחזורים ${H[0]} עד ${H[H.length-1]}`:`במחזור ${H[0]}`,r1=v=>Math.round(v*10)/10;
+/* fixtures as small coloured tags: the first five with names, the rest as bars */
+const fxTags=(t,H)=>fxIn(t,H).map((fs,k)=>k<5?(fs.length?fs.map(f=>`<i class="f${f[3]}">${esc(f[1])}</i>`).join(''):'<i class="f0">—</i>'):(fs.length?fs.map(f=>`<i class="fbar f${f[3]}" title="${H[k]}: ${esc(f[1])}"></i>`).join(''):'<i class="fbar f0"></i>')).join('');
+/* ----- who is worth buying ----- */
+let WF='best';const WFS=[['best','הכי משתלמים'],['form','בפורם'],['fix','לוח קל'],['top','הטופ 100 קונים'],['diff','אין לאף אחד']];
+function bestSwap(c,p){let b=null,lack=9e9;c.sq.forEach(o=>{if(o.pos!==p.pos||c.fresh.has(o.id))return;const n=whyNot(c,c.sq,c.bank,o,p);if(n){lack=Math.min(lack,p.cost-c.bank-c.sell(o));return;}const m=gainOf(c,c.sq,c.v0,o,p);if(!b||m.rank>b.rank)b=m;});return b||{lack};}
+/* biggest gain first; when it is close (half a point), the ranking with the Top 100 and form decides */
+const byGain=(a,b)=>Math.round(b.gain*2)-Math.round(a.gain*2)||b.rank-a.rank;
+function worthList(c,k){c.wl=c.wl||{};if(c.wl[k])return c.wl[k];const own=new Set(c.sq.map(p=>p.id)),ok=p=>!own.has(p.id)&&!c.gone.has(p.id)&&!(flagOf(p)&&flagOf(p).lvl==='r'),st=p=>!D.pm||(pmQ(p.id)||{pS:0}).pS>=0.5,all=[1,2,3,4].flatMap(i=>c.P[i]).filter(ok);let L;
+  const cap=(l,n)=>{const t={};return l.filter(p=>(t[p.team]=(t[p.team]||0)+1)<=n);};
+  if(k==='form')L=all.filter(p=>p.form>=4&&st(p)).sort((a,b)=>b.form-a.form||b.w-a.w).slice(0,8);
+  else if(k==='fix'){const a={};all.forEach(p=>{if(a[p.team]==null)a[p.team]=fxAvg(p.team,c.H);});const cut=Object.values(a).sort((x,y)=>x-y)[5];L=cap(all.filter(p=>a[p.team]<=cut&&st(p)).sort((x,y)=>y.w-x.w),2).slice(0,8);}
+  else if(k==='top')L=all.map(p=>({p,t:t100(p.id)})).filter(z=>z.t&&(z.t.inn>0||z.t.own>=20)).sort((a,b)=>b.t.inn-a.t.inn||b.t.own-a.t.own).map(z=>z.p).slice(0,8);
+  else if(k==='diff')L=cap(all.filter(p=>st(p)&&!leagueOwn(p.id).length).sort((a,b)=>b.w-a.w),2).slice(0,8);
+  else L=[1,2,3,4].flatMap(i=>c.P[i].filter(ok).slice(0,14));
+  let R=L.map(p=>({p,...bestSwap(c,p)}));if(k==='best'){const t={};R=R.filter(z=>z.o&&z.gain>0.05).sort(byGain).filter(z=>(t[z.p.pos]=(t[z.p.pos]||0)+1)<=(z.p.pos===1?2:3)).slice(0,8);}return c.wl[k]=R;}
+function worthBox(id){const g=txXpGw();if(!g||!D.players)return '';const c=planCtx(id,g),L=worthList(c,WF),n=c.H.length,F=WFS.filter(f=>f[0]!=='top'||TOP);
+  const sub=(z)=>{const p=z.p,t=t100(p.id);return WF==='form'?`כושר ${p.form.toFixed(1)}`:WF==='top'?(t.inn?`${t.inn} קנו · ${t.own} איתו`:`${t.own} איתו`):WF==='fix'?`קושי ממוצע ${fxAvg(p.team,c.H).toFixed(1)}`:`צפי ${p.h.toFixed(1)}`;};
+  return `<div class="wrt"><h3>מי שווה להביא</h3><p class="wrs">${esc(`${c.left?'':'אין לך חופשיות, אז כל העברה עולה 4. '}המספר: כמה נקודות צפי הוא מוסיף לקבוצה שלך ${inHz(c.H)}.`)}</p><div class="pks" role="group" aria-label="סינון">${F.map(([k,l])=>`<button type="button" data-wf="${k}" aria-pressed="${k===WF}">${esc(l)}</button>`).join('')}</div>
+   <div class="txlist wl">${L.map(z=>{const p=z.p;return `<button type="button" class="txi" data-cand="${p.id}">${shirt(p.team,p.pos===1)}<div><b>${nmb(p.name)}</b><small>${esc(`${p.team} · ${POSN[p.pos]} · ${p.cost.toFixed(1)}`)}${pcTag(p.id)} · ${esc(sub(z))}</small></div>${z.o?(z.gain>=0.05?`<span class="tsx up">${xf(r1(z.gain))}<small>במקום<br>${nmb(z.o.name)}</small></span>`:'<span class="tsx no"><small>לא משדרג אותך</small></span>'):`<span class="tsx no"><small>${z.lack>0&&z.lack<99?esc(`חסר ${z.lack.toFixed(1)}`):'לא נכנס'}</small></span>`}<span class="tsf">${fxTags(p.team,c.H)}</span></button>`;}).join('')||'<p class="txh">אין כרגע מישהו כזה שמשפר לך את הקבוצה.</p>'}</div></div>`;}
+/* a player who is not in the squad: his next gameweeks, and who could make room for him */
+function candSheet(id,el){const g=txXpGw()||pgw(),c=planCtx(id,g),p=[1,2,3,4].flatMap(i=>c.P[i]).find(x=>x.id===+el);if(!p)return '';const t=t100(p.id),own=leagueOwn(p.id),W=whyIn(p,c.H),fl=flagOf(p);
+  const O=c.sq.filter(o=>o.pos===p.pos&&!c.fresh.has(o.id)).map(o=>{const no=whyNot(c,c.sq,c.bank,o,p);return {o,no,m:no?null:gainOf(c,c.sq,c.v0,o,p)};}).sort((a,b)=>(a.no?1:0)-(b.no?1:0)||(a.m?b.m.gain-a.m.gain:0));
+  const st=[[p.cost.toFixed(1),'מחיר'],[p.form.toFixed(1),'כושר'],[p.tp,"נק' העונה"],[p.sel+'%','בעולם'],[t?t.own+'%':'—','בטופ 100'],[own.length+'/'+MG().length,'בליגה']];
+  return `<div class="psh"><div class="pshg" aria-hidden="true"></div><button type="button" class="pshx" data-close="1" aria-label="סגירה">✕</button>
+   <div class="pdh">${shirt(p.team,p.pos===1)}<div><b>${esc(p.name)}</b><span>${esc(p.team)} · ${POSN[p.pos]}${pcTag(p.id)}</span></div><div class="pshx2"><b>${p.h.toFixed(1)}</b><small>צפי ל-${c.H.length>1?c.H.length+' מחזורים':'מחזור'}</small></div></div>
+   ${fl?`<p class="pdn ${fl.lvl}">${esc(`${fl.pct}% לשחק במחזור הבא`)}</p>`:''}${W.length?`<p class="pwhy">${esc(W.join(' · '))}</p>`:''}${minLine(p)}${fxStrip(p)}
+   <div class="pds six">${st.map(s=>`<div><b>${esc(String(s[0]))}</b><span>${esc(s[1])}</span></div>`).join('')}</div>
+   <h3 class="pkt">במקום מי?</h3><p class="txh">${esc(`${c.left?'':'אין לך חופשיות: העברה עכשיו עולה 4 נקודות. '}המספר: התוספת לקבוצה ${inHz(c.H)}.`)}</p>
+   <div class="txlist">${O.map(({o,no,m})=>`<button type="button" class="txi" data-trgo="${o.id}:${p.id}" ${no?'disabled':''}>${shirt(o.team,o.pos===1)}<div><b>${nmb(o.name)}</b><small>${esc(`${o.team} · נמכר ב-${c.sell(o).toFixed(1)}${no?'':` · יישאר בבנק ${(c.bank+c.sell(o)-p.cost).toFixed(1)}`}`)}</small></div>${no?`<span class="tsx no"><small>${esc(no)}</small></span>`:`<span class="tsx${m.gain>=0.05?' up':''}">${xf(r1(m.gain))}</span>`}</button>`).join('')}</div></div>`;}
 /* when there is a draft: what changed against the real team, and a switch to see the real one */
 let PVIEW='draft';
 function dStrip(id){const T=txState(id),n=T.list.length,ch=n||(T.swaps||[]).length||T.cap||T.vc||T.chip||T.xi;if(!ch){PVIEW='draft';return '';}
@@ -1522,41 +1613,45 @@ function dStrip(id){const T=txState(id),n=T.list.length,ch=n||(T.swaps||[]).leng
    <span class="dsum">${esc(bits)}${hit?` · <b class="eo-bad">−${hit}</b>`:''} · <b class="${d>=0?'up2':'eo-bad'}">${xf(d)}</b> צפי למחזור ${g}</span><button type="button" class="lnk" data-dreset>איפוס</button></div>`;}
 /* one line above the pitch: the best move right now; tap = the full recommendation */
 function recMini(id){const g=txXpGw();if(!g)return '';const sq=planSquadX(id),R0=planBest(sq);if(!R0)return '';const M=planMove(id,g);
-  const mv=M&&M.top[0]&&M.top[0].gain>=(M.hit?2:1)?M.top[0]:null,capNow=sq.find(p=>p.cv===1),capOk=capNow&&capNow.id===R0.cap.id;
-  const txt=mv?`<b>${nmb(mv.c.name)}</b> במקום <b>${nmb(mv.o.name)}</b> <em><bdi dir="ltr">+${(Math.round(mv.gain*10)/10).toFixed(1)}</bdi></em>`:!capOk?`קפטן מומלץ: <b>${nmb(R0.cap.name)}</b>`:'הסגל במצב טוב. אין שינוי ששווה את זה.';
-  return `<button type="button" class="rmini${mv||!capOk?'':' ok'}" data-rmini><span class="rml">${mv?'המהלך המומלץ':!capOk?'שינוי מומלץ':'המלצה'}</span><span class="rmt">${txt}</span>${mv||!capOk?'<span class="rmg" aria-hidden="true">↓</span>':''}</button>`;}
+  const mv=M&&M.seq[0],n=mv?M.seq.length:0,capNow=sq.find(p=>p.cv===1),capOk=capNow&&capNow.id===R0.cap.id;
+  const txt=mv?`<b>${nmb(M.seq[n-1].c.name)}</b> ${n>1?`ועוד ${n-1}`:`במקום <b>${nmb(mv.o.name)}</b>`}`:!capOk?`קפטן מומלץ: <b>${nmb(R0.cap.name)}</b>`:'הסגל במצב טוב. שב על הידיים.';
+  return `<button type="button" class="rmini${mv||!capOk?'':' ok'}" data-rmini><span class="rml">${mv?(n>1?`${n} מהלכים מומלצים`:'המהלך המומלץ'):!capOk?'שינוי מומלץ':'המלצה'}</span><span class="rmt">${txt}</span>${mv?`<em>${xf(r1(M.gain))}</em>`:''}${mv||!capOk?'<span class="rmg" aria-hidden="true">↓</span>':''}</button>`;}
 document.addEventListener('click',e=>{if(e.target.closest('[data-rmini]')){const r=$('recbox');if(r){const y=r.getBoundingClientRect().top+scrollY-($('apphd')?$('apphd').offsetHeight:100)-10;scrollTo({top:y,behavior:'smooth'});}}});
-function planRec(id){const g=txXpGw();if(!g)return '';const sq=planSquadX(id),R0=planBest(sq);if(!R0)return '';const M=planMove(id,g),T=txState(id);
+function planRec(id){const g=txXpGw();if(!g)return '';const sq=planSquadX(id),R0=planBest(sq);if(!R0)return '';const M=planMove(id,g),S=M?M.seq:[],n=S.length,Hs=M?M.H:[g],hl=inHz(Hs);
   const capNow=sq.find(p=>p.cv===1),vcNow=sq.find(p=>p.cv===2),inI=new Set(R0.xi.map(p=>p.id)),toB=sq.filter(p=>p.mult>0&&!inI.has(p.id)),toX=R0.xi.filter(p=>p.mult===0);
   const lgain=R0.v-sq.filter(p=>p.mult>0).reduce((t,p)=>t+xpG(p,g)*(p.cv===1?2:1),0),lsame=!toB.length&&!toX.length&&capNow&&capNow.id===R0.cap.id&&vcNow&&vcNow.id===R0.vc.id;
-  const pill=(p,cls='')=>`<span class="rcp ${cls}">${shirt(p.team,p.pos===1)}<b>${nmb(p.name)}</b><small>${xpG(p,g).toFixed(1)}</small></span>`;
-  const mv=M&&M.top[0]&&M.top[0].gain>=(M.hit?2:1)?M.top[0]:null,Hs=M?M.H:[g],hl=Hs.length>1?`במחזורים ${Hs[0]} עד ${Hs[Hs.length-1]}`:`במחזור ${g}`;
-  const roll=M&&!mv?(M.used>=M.ft&&M.ft>0?'':M.ft>=5?'אין העברה ששווה את זה, אבל יש לך כבר 5 חופשיות, אז עדיף לנצל אחת.':`שמור את ההעברה. אין העברה שמוסיפה לפחות נקודה ${hl}, ושבוע הבא יהיו לך ${Math.min(5,M.ft-M.used+1)} חופשיות.`):'';
-  let h=`<div class="rec"><div class="rch"><div><span class="rct">המהלך המומלץ למחזור ${g}</span><b>${mv?`${xf(Math.round(mv.gain*10)/10)} נק' צפי ${hl}`:lsame?'ההרכב שלך כבר הכי טוב שאפשר':`${xf(Math.round(lgain*10)/10)} נק' צפי מהרכב נכון`}</b></div>${mv?`<button type="button" class="btn rcgo" data-recapply="all">בצע בטיוטה</button>`:lsame?'<span class="rcok">✓</span>':`<button type="button" class="btn rcgo" data-recapply="xi">החל הרכב</button>`}</div>`;
-  if(mv)h+=`<div class="rcm"><span class="rcl">העברה${mv.c&&M.hit?' (עולה 4−)':''}</span><div class="rcmv">${pill(mv.o,'out')}<span class="rca">←</span>${pill(mv.c,'in')}</div><p class="rcn">${esc(`${mv.now>=0?'+':''}${mv.now.toFixed(1)} במחזור ${g} עצמו${M.hit?', אחרי הקנס':''}. ${M.used<M.ft?(M.ft-M.used===1?'זו ההעברה החופשית שלך למחזור הזה.':`יש לך ${M.ft-M.used} העברות חופשיות למחזור הזה.`):''}`)}</p>${mvWhen(id,mv,g)}${M.top.length>1?`<div class="rcalt"><span>עוד אפשרויות:</span>${M.top.slice(1).map(r=>`<button type="button" class="rcb" data-trtry="${r.o.id}:${r.c.id}"><bdi dir="ltr">${esc(r.o.name)} → ${esc(r.c.name)}</bdi> <b>${xf(Math.round(r.gain*10)/10)}</b></button>`).join('')}</div>`:''}</div>`;
+  const pill=(p,cls='',v)=>`<span class="rcp ${cls}">${shirt(p.team,p.pos===1)}<b>${nmb(p.name)}</b><small>${(v==null?xpG(p,g):v).toFixed(1)}</small></span>`,hx=p=>sum(Hs.map(h=>xpG(p,h)));
+  const roll=!M||n?'':M.used>=M.ft&&!M.free?'החופשיות נגמרו, ועוד העברה בקנס לא שווה את זה.':M.ft>=5&&!M.used?`אין העברה שמזיזה משהו ${hl}. יש לך כבר 5 חופשיות, אז אחת הולכת לפח בכל מקרה.`:M.free?'':`שב על הידיים. אין העברה שמצדיקה את עצמה ${hl}, ובמחזור הבא יהיו לך ${Math.min(5,M.ft-M.used+1)} חופשיות.`;
+  let h=`<div class="rec"><div class="rch"><div><span class="rct">${n>1?`${n} מהלכים מומלצים`:'המהלך המומלץ'} למחזור ${g}</span><b>${n?`${xf(r1(M.gain))} נק' צפי ${hl}`:lsame?'ההרכב שלך כבר הכי טוב שיש':`${xf(r1(lgain))} נק' צפי רק מלסדר את ההרכב`}</b></div>${n?'':lsame?'<span class="rcok">✓</span>':`<button type="button" class="btn rcgo" data-recapply="xi">סדר הרכב</button>`}</div>`;
+  if(n){h+=S.map((m,k)=>{const wi=whyIn(m.c,Hs),wo=whyOut(m.o,Hs),sv=planCtx(id,g).sell(m.o)-m.c.cost;if(m.gain<0.5&&sv>=0.5)wo.unshift(`מפנה ${sv.toFixed(1)} לתקציב`);
+      return `<div class="rcm"><div class="rcmv">${pill(m.o,'out',hx(m.o))}<span class="rca">←</span>${pill(m.c,'in',hx(m.c))}</div>${wi.length?`<p class="rcy"><b>למה להביא:</b> ${esc(wi.join(' · '))}</p>`:''}${wo.length?`<p class="rcy"><b>למה למכור:</b> ${esc(wo.join(' · '))}</p>`:''}${k<2?mvWhen(id,m,g):''}</div>`;}).join('');
+    const lf=M.ft-M.used-n;h+=`<p class="rcn">${esc(`${M.hit?'כולל הקנס של 4. ':''}במחזור ${g} עצמו: \u2066${M.now>=0?'+':'−'}${Math.abs(M.now).toFixed(1)}\u2069. ${M.free?'':M.hit?'':lf>0?`אחרי זה יישאר${lf>1?`ו לך ${lf} חופשיות`:'ה לך עוד חופשית אחת'}. `:''}בבנק יישאר ${M.bank.toFixed(1)}. ליד כל שחקן: הצפי שלו ${hl}.`)}</p><button type="button" class="btn rcgo rcall" data-recapply="all">${n>1?'שים הכל בטיוטה':'שים בטיוטה'}</button>`;}
   else if(roll)h+=`<p class="rcroll">${esc(roll)}</p>`;
-  const L=mv?(()=>{const q=sq.map(x=>x.id===mv.o.id?{...mv.c,slot:x.slot,mult:x.mult>0?1:0,cv:0}:x);return planBest(q,g);})():R0;
-  const inL=new Set(L.xi.map(p=>p.id)),cur=mv?sq.map(x=>x.id===mv.o.id?{...mv.c,mult:x.mult}:x):sq,lB=cur.filter(p=>p.mult>0&&!inL.has(p.id)),lX=L.xi.filter(p=>!(cur.find(q=>q.id===p.id)||{}).mult);
-  const CL=capLeague(id,g,L.cap);
-  h+=`<details class="rcd"><summary><span>${esc(`קפטן ${L.cap.name} · סגן ${L.vc.name}${lB.length?` · ${lB.length} ${lB.length>1?'שינויים':'שינוי'} בהרכב`:' · ההרכב נשאר'}`)}</span></summary><div class="rcg"><div><span class="rcl">קפטן</span>${pill(L.cap,'c')}</div><div><span class="rcl">סגן</span>${pill(L.vc)}</div>${lB.length?`<div><span class="rcl">לספסל</span>${lB.map(p=>pill(p,'out')).join('')}</div><div><span class="rcl">להרכב</span>${lX.map(p=>pill(p,'in')).join('')}</div>`:''}</div>
-   ${CL?`<p class="rccap">${esc(CL)}</p>`:''}<p class="rcn">${esc(`מערך ${L.f}. ${mv?'ההרכב אחרי ההעברה. ':''}לפי הצפי לכל מחזור, כולל הסיכוי לשחק${Hs.length>1?`, וההעברה נבחרה לפי ${Hs.length} המחזורים הקרובים`:''}. ספסל לפי הסדר: ${L.bench.map(p=>p.name).join(', ')}.`)}</p></details></div>`;
+  const cur=n?M.q:sq,L=n?planBest(cur,g):R0,inL=new Set(L.xi.map(p=>p.id)),lB=cur.filter(p=>p.mult>0&&!inL.has(p.id)),lX=L.xi.filter(p=>!(cur.find(q=>q.id===p.id)||{}).mult),CL=capLeague(id,g,L.cap);
+  h+=`<details class="rcd"><summary><span>${esc(`קפטן ${L.cap.name} · סגן ${L.vc.name}${lB.length?` · ${lB.length>1?`${lB.length} שינויים`:'שינוי אחד'} בהרכב`:' · ההרכב נשאר'}`)}</span></summary><div class="rcg"><div><span class="rcl">קפטן</span>${pill(L.cap,'c')}</div><div><span class="rcl">סגן</span>${pill(L.vc)}</div>${lB.length?`<div><span class="rcl">לספסל</span>${lB.map(p=>pill(p,'out')).join('')}</div><div><span class="rcl">להרכב</span>${lX.map(p=>pill(p,'in')).join('')}</div>`:''}</div>
+   ${CL?`<p class="rccap">${esc(CL)}</p>`:''}<p class="rcn">${esc(`מערך ${L.f}${n?', אחרי ההעברות':''}. ספסל לפי הסדר: ${L.bench.map(p=>p.name).join(', ')}. ההמלצה הולכת לפי הצפי ${hl} (מה שקרוב שווה יותר), וכשזה צמוד מכריעים הטופ 100 והכושר.`)}</p></details></div>`;
   return h;}
-function planSheet(id,el){const sq=planSquadX(id),p=sq.find(x=>x.id===+el);if(!p)return '';const st=p.mult>0,fl=flagOf(p),G5=fxGws().slice(0,5);
+const minLine=p=>D.pm?(()=>{const r=minRisk(p.id);return `<p class="pmin m${r.lvl}">⏱ <b>${esc(r.t)}</b> ${esc(`· פתח ב-${Math.round(r.pS*100)}% מהמשחקים האחרונים${r.pSub>=0.05?`, נכנס מהספסל ב-${Math.round(r.pSub*100)}%`:''}`)}</p>`;})():'';
+/* the next gameweeks of one player: opponent, difficulty colour and his expected points */
+function fxStrip(p){const G=fxAll().filter(g=>g>=NXT()).slice(0,Math.max(5,hzGet()));return `<div class="pdf" style="grid-template-columns:repeat(${G.length},minmax(0,1fr))">${G.map(g=>{const fs=fxOf(p.team)[g]||[];return `<div${g===pgw()?' class="on"':''}><em>${g}</em>${fs.length?fs.map(f=>`<i class="f${f[3]}" dir="ltr">${esc(f[1])} <small>(${f[2]==='H'?'H':'A'})</small></i>`).join(''):'<i class="f0">—</i>'}<u>${xpG(p,g).toFixed(1)}</u></div>`;}).join('')}</div>`;}
+function planSheet(id,el){const sq=planSquadX(id),p=sq.find(x=>x.id===+el);if(!p)return '';const st=p.mult>0,fl=flagOf(p),t=t100(p.id);
   return `<div class="psh"><div class="pshg" aria-hidden="true"></div><button type="button" class="pshx" data-close="1" aria-label="סגירה">✕</button>
-   <div class="pdh">${shirt(p.team,p.pos===1)}<div><b>${esc(p.name)}${p.fresh?' <span class="tag dfg">חדש</span>':''}</b><span>${esc(p.team)} · ${POSN[p.pos]} · ${p.cost.toFixed(1)}${pcTag(p.id)} · ${st?(p.cv===1?'קפטן':p.cv===2?'סגן':'בהרכב'):'ספסל'}</span></div><div class="pshx2"><b>${txXp(p).toFixed(1)}</b><small>צפי</small></div></div>
-   ${fl?`<p class="pdn ${fl.lvl}">${esc(`${fl.pct}% לשחק. ${newsHe(p.news)}`)}</p>`:''}${D.pm?(()=>{const r=minRisk(p.id);return `<p class="pmin m${r.lvl}">⏱ <b>${esc(r.t)}</b> ${esc(`· פתח ב-${Math.round(r.pS*100)}% מהמשחקים האחרונים${r.pSub>=0.05?`, נכנס מהספסל ב-${Math.round(r.pSub*100)}%`:''}`)}</p>`;})():''}
-   <div class="pdf">${G5.map(g=>{const fs=fxOf(p.team)[g]||[];return `<div><em>${g}</em>${fs.length?fs.map(f=>`<i class="f${f[3]}" dir="ltr">${esc(f[1])} <small>(${f[2]==='H'?'H':'A'})</small></i>`).join(''):'<i class="f0">—</i>'}</div>`;}).join('')}</div>
-   ${D.players?`<div class="txa">${`<button type="button" class="btn" data-txact="tr" data-el="${p.id}">⇄ החלפה</button><button type="button" class="btn ghost" data-txact="sw" data-el="${p.id}">${st?'↓ לספסל':'↑ להרכב'}</button>`}${st&&p.cv!==1?`<button type="button" class="btn ghost" data-txact="cap" data-el="${p.id}">© קפטן</button>`:''}${st&&p.cv!==2&&p.cv!==1?`<button type="button" class="btn ghost" data-txact="vc" data-el="${p.id}">V סגן</button>`:''}</div><div id="txsub"></div>`:''}
+   <div class="pdh">${shirt(p.team,p.pos===1)}<div><b>${esc(p.name)}${p.fresh?' <span class="tag dfg">חדש</span>':''}</b><span>${esc(p.team)} · ${POSN[p.pos]} · ${p.cost.toFixed(1)}${pcTag(p.id)} · ${st?(p.cv===1?'קפטן':p.cv===2?'סגן':'בהרכב'):'ספסל'}</span></div><div class="pshx2"><b>${txXp(p).toFixed(1)}</b><small>צפי ל-${pgw()}</small></div></div>
+   ${fl?`<p class="pdn ${fl.lvl}">${esc(`${fl.pct}% לשחק. ${newsHe(p.news)}`)}</p>`:''}${D.players?`<div class="txa"><button type="button" class="btn" data-txact="sw" data-el="${p.id}">${st?'↓ לספסל':'↑ להרכב'}</button><button type="button" class="btn" data-txact="tr" data-el="${p.id}">⇄ העברה</button>${st&&p.cv!==1?`<button type="button" class="btn ghost" data-txact="cap" data-el="${p.id}">© קפטן</button>`:''}${st&&p.cv!==2&&p.cv!==1?`<button type="button" class="btn ghost" data-txact="vc" data-el="${p.id}">V סגן</button>`:''}</div>`:''}
+   ${fxStrip(p)}${minLine(p)}${t?`<p class="pmin">🌍 ${esc(`${t.own}% מהטופ 100 איתו${t.inn||t.out?`. במחזור ${t.g}: ${[t.inn?`${t.inn} קנו`:'',t.out?`${t.out} מכרו`:''].filter(Boolean).join(', ')}`:''}`)}</p>`:''}
    <details class="pmore"><summary>כל הנתונים</summary>${planDetail(id,el)}</details></div>`;}
-function pgSel(id){const G=planGws();if(G.length<2)return '';const v=G.map(g=>{const sq=planSquadX(id,g),T=txStateAt(id,g);return sq.filter(p=>p.mult>0||T.chip==='bboost').reduce((t,p)=>t+xpG(p,g)*Math.max(1,p.mult),0)-hitAt(id,g);});
-  return `<div class="pgt" role="tablist" aria-label="איזה מחזור מתכננים">${G.map((g,k)=>{const T=txStateAt(id,g),n=T.list.length;return `<button type="button" role="tab" data-pgw="${g}" aria-selected="${g===pgw()}"><span>מחזור ${g}</span><b>${v[k].toFixed(1)}</b>${n||T.chip||hitAt(id,g)?`<small>${n?txN(n):T.chip?esc(CHIP[T.chip]):''}${hitAt(id,g)?` · ${-hitAt(id,g)}`:''}</small>`:''}</button>`;}).join('')}</div><p class="pgtot">${esc(`צפי מצטבר למחזורים ${G[0]} עד ${G[G.length-1]}: `)}<b>${v.reduce((a,b)=>a+b,0).toFixed(1)}</b></p>`;}
+function pgSel(id){const G=planGws();if(G.length<2)return '';const R=G.map(g=>{const sq=planSquadX(id,g),T=txStateAt(id,g),S=sq.filter(p=>p.mult>0||T.chip==='bboost'),f=S.map(p=>(fxOf(p.team)[g]||[]).length);return {g,T,v:S.reduce((t,p)=>t+xpG(p,g)*Math.max(1,p.mult),0)-hitAt(id,g),b:f.filter(x=>!x).length,d:f.filter(x=>x>1).length};}),lo=Math.min(...R.map(r=>r.v)),O=hzOpts(),hz=Math.min(hzGet(),O[O.length-1]);
+  const sub=r=>{const n=r.T.list.length,h=hitAt(id,r.g);if(n||r.T.chip||h)return `${r.T.chip?esc(CHIP[r.T.chip]):txN(n)}${h?` <bdi dir="ltr">−${h}</bdi>`:''}`;return r.b?`${r.b} בלי משחק`:r.d?`${r.d} כפולים`:G.length>3&&r.v===lo?'הכי חלש':'';};
+  const any=R.some(r=>sub(r));
+  return `<div class="pgt${G.length>5?' sc sc8':G.length>3?' sc':''}" role="tablist" aria-label="איזה מחזור מתכננים">${R.map(r=>`<button type="button" role="tab" data-pgw="${r.g}" aria-selected="${r.g===pgw()}"><span>מחזור ${r.g}</span><b>${r.v.toFixed(1)}</b>${any?`<small>${sub(r)||'&nbsp;'}</small>`:''}</button>`).join('')}</div>
+   <div class="pgft"><p class="pgtot">סה"כ צפי: <b>${sum(R.map(r=>r.v)).toFixed(1)}</b></p>${O.length>1?`<div class="hzs" role="group" aria-label="כמה מחזורים קדימה"><span>מחזורים קדימה</span>${O.map(n=>`<button type="button" data-hz="${n}" aria-pressed="${n===hz}">${n}</button>`).join('')}</div>`:''}</div>`;}
 const LN=[[1,1,'שוער'],[2,4,'הגנה'],[3,4,'קישור'],[4,2,'התקפה']];
 function sqRate(sq,H){const v=p=>H.reduce((t,h)=>t+xpG(p,h),0),used=new Set(),o={};LN.forEach(([k,n])=>{const L=sq.filter(p=>p.pos===k).map(p=>({p,x:v(p)})).sort((a,b)=>b.x-a.x).slice(0,n);L.forEach(z=>used.add(z.p.id));o[k]=L.reduce((t,z)=>t+z.x,0);});
   o.b=sq.filter(p=>!used.has(p.id)).reduce((t,p)=>t+v(p),0);o.xi=o[1]+o[2]+o[3]+o[4];return o;}
-const RTC={};function leagueRates(){const k=JSON.stringify(planGws());if(RTC[k])return RTC[k];const H=planGws();return RTC[k]=MG().filter(m=>hasPlan(m.id)).map(m=>({m,r:sqRate(planSquad(m.id),H)}));}
+const RTC={};function leagueRates(){const H=pubGws(),k=JSON.stringify(H);if(RTC[k])return RTC[k];return RTC[k]=MG().filter(m=>hasPlan(m.id)).map(m=>({m,r:sqRate(planSquad(m.id),H)}));}
 function rateOf10(v,arr){const m=arr.reduce((a,b)=>a+b,0)/arr.length,sd=Math.sqrt(arr.reduce((a,b)=>a+(b-m)**2,0)/arr.length);return sd<1e-6?6.5:Math.max(1,Math.min(10,6.5+1.5*(v-m)/sd));}
 function rankOf(v,arr){return arr.filter(x=>x>v+1e-9).length+1;}
-function rateSection(m){if(!hasPlan(m.id)||!D.pm)return '';const H=planGws(),L=leagueRates(),mine=sqRate(planSquadX(m.id),H),others=L.filter(x=>x.m.id!==m.id).map(x=>x.r),draft=txState(m.id).list.length;
+function rateSection(m){if(!hasPlan(m.id)||!D.pm)return '';const H=pubGws(),L=leagueRates(),mine=sqRate(planSquadX(m.id),H),others=L.filter(x=>x.m.id!==m.id).map(x=>x.r),draft=txState(m.id).list.length;
   const keys=[[1,'שוער'],[2,'הגנה'],[3,'קישור'],[4,'התקפה'],['b','ספסל']],all=k=>[...others.map(r=>r[k]),mine[k]],n=others.length+1;
   const rows=keys.map(([k,l])=>{const rk=rankOf(mine[k],all(k)),sc=rateOf10(mine[k],all(k));return {k,l,rk,sc,v:mine[k]};});
   const tot=rateOf10(mine.xi,all('xi')),trk=rankOf(mine.xi,all('xi')),weak=[...rows].sort((a,b)=>a.sc-b.sc||b.rk-a.rk)[0],strong=[...rows].sort((a,b)=>b.sc-a.sc||a.rk-b.rk)[0];
@@ -1571,42 +1666,59 @@ function capLeague(id,g,C){const ms=MG().filter(m=>m.id!==id&&hasPlan(m.id));if(
   return `🎯 ${top.who.length} מתוך ${n} האחרים צפויים לשים קפטן על ${L.name}${same?`, ו-${same.who.length} על ${C.name}`:''}. לפי הצפי ${C.name} עדיף ב-${d.toFixed(1)} נק', אבל זה הימור: אם ${L.name} יעשה יותר מ-${C.name}, ההפרש ילך ${top.who.length===1?`ל${top.who[0]}`:`ל-${top.who.length} המאמנים האלה`} ולא לך. הבחירה הבטוחה: ${L.name}.`;}
 function planSection(m){
   if(!hasPlan(m.id))return '';const G=fxGws(),C=D.planner.C[m.id],ng=D.next?D.next.gw:null,dm=G.includes(ng)?String(ng):(G[0]?String(G[0]):'mp');
-  const modes=[['fx','משחקים'],['n5','5 הבאים'],['xp','צפי'],['mp',"נק' אצלו"],['form','כושר'],['cost','מחיר']],nT=txState(m.id).list.length;
+  const modes=[['fx','משחקים'],['n5','5 הבאים'],['xp','צפי'],['top','טופ 100'],['mp',"נק' אצלו"],['form','כושר'],['cost','מחיר']],nT=txState(m.id).list.length;
   const ddl=D.next?dlStr(D.next.deadline):'';
   /* the team first: gameweek picker, the pitch, then the transfer bar and the recommendation */
   return `<section class="band cplan" style="padding-top:0"><div class="in"><h2 class="sec sr" id="c-plan">הפלאנר של ${esc(m.he)}</h2><div class="pgsel" id="pgsel">${pgSel(m.id)}</div>
    <div id="recmini">${recMini(m.id)}</div><div id="dstrip">${dStrip(m.id)}</div>
-   <div class="pwrap"><div id="pitchbox">${planPitch(m.id,String(pgw()))}</div><div id="pdet" class="pdet"><p class="pdh0">בחרו שחקן במגרש.</p></div></div><div class="pback" id="pback" hidden></div>
+   <div class="pwrap"><div id="pitchbox">${planPitch(m.id,String(pgw()))}</div><div id="pdet" class="pdet"><p class="pdh0">בחרו שחקן במגרש.</p></div></div><div class="pback" id="pback" hidden></div><div class="swbar" id="swbar" role="status" hidden></div>
    <div class="pmrow"><span class="pml">מתחת לשחקן:</span><div class="pmode" role="group" aria-label="מה להציג מתחת לכל שחקן">${modes.map(([k,l])=>`<button type="button" data-pm="${k}" aria-pressed="${k==='fx'}">${esc(l)}</button>`).join('')}</div></div>
-   ${D.players?`<div id="txbox">${txBar(m.id)}</div>`:''}<div id="recbox">${planRec(m.id)}</div>
-   <p class="note">לחצו על שחקן במגרש: החלפה, ספסל או קפטן. הטיוטה נשמרת רק אצלך. הסגל וההרכב ממחזור ${D.planner.gw}, ועליהם הטיוטה שלך. העברות של מאמנים אחרים לא נראות עד הדדליין. "משחקים": היריבה במחזור שבחרתם, בצבע הקושי (H בית, A חוץ). "5 הבאים": פס צבעים לחמשת המחזורים הבאים, מימין לשמאל כמו בלוח. "צפי": הנקודות שהוא צפוי לעשות במחזור הקרוב.</p></div></section>`
+   ${D.players?`<div id="txbox">${txBar(m.id)}</div>`:''}<div id="recbox">${planRec(m.id)}</div><div id="worth">${worthBox(m.id)}</div>
+   <p class="note">הטיוטה נשמרת רק אצלך. הסגל ממחזור ${D.planner.gw}, ומה שאחרים עשו בינתיים רואים רק אחרי הדדליין. מחזור רחוק יותר = ניחוש פחות בטוח.</p></div></section>`
    +chipSection(m);}
 function insSection(m){if(!hasPlan(m.id))return '';const I=planInsights(m.id);return sec('c-ins','מספרים מהסגל',`<div class="jabs">${I.map(x=>`<div class="jab"><span class="who">${esc(x[0])}</span><h3>${HEn(x[1])}</h3><p>${HEn(x[2])}</p></div>`).join('')}</div>`);}
-function planWire(m){const box=$('pitchbox');if(!box)return;const det=$('pdet'),bk=$('pback'),id=m.id;let kind='fx';PVIEW='draft';
+function planWire(m){const box=$('pitchbox');if(!box)return;const det=$('pdet'),bk=$('pback'),id=m.id,swb=$('swbar'),root=box.closest('.cplan');let kind='fx',PK=null;PVIEW='draft';SWP=null;
+  try{topLoad();}catch(e){}draftClean(id);
   const mode=()=>kind==='fx'?String(pgw()):kind,mob=()=>innerWidth<=900,ph='<p class="pdh0">בחרו שחקן במגרש.</p>';
-  const close=()=>{det.classList.remove('open');bk.hidden=true;document.body.classList.remove('sheet');box.querySelectorAll('.pc.on').forEach(x=>x.classList.remove('on'));if(!mob())det.innerHTML=ph;};
-  const open=html=>{det.innerHTML=html;if(mob()){det.classList.add('open');bk.hidden=false;document.body.classList.add('sheet');det.scrollTop=0;}};
-  const toast=t=>{const e=document.createElement('div');e.className='ptoast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.classList.add('in'),10);setTimeout(()=>{e.classList.remove('in');setTimeout(()=>e.remove(),300);},1800);};
-  const redraw=()=>{const ps=$('pgsel');if(ps)ps.innerHTML=pgSel(id);const ds=$('dstrip');if(ds)ds.innerHTML=dStrip(id);const sel=box.querySelector('.pc.on');box.innerHTML=planPitch(id,mode(),PVIEW==='real');box.classList.toggle('real',PVIEW==='real');if(sel){const n=box.querySelector(`.pc[data-el="${sel.dataset.el}"]`);if(n)n.classList.add('on');}const tb=$('txbox');if(tb)tb.innerHTML=txBar(id);const rb=$('recbox');if(rb)rb.innerHTML=planRec(id);const rm=$('recmini');if(rm)rm.innerHTML=recMini(id);};
-  const done=t=>{close();redraw();toast(t);};
-  document.querySelector('.pmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.pmode button').forEach(x=>x.setAttribute('aria-pressed',x===b));kind=b.dataset.pm;redraw();});
-  const pgs=$('pgsel');if(pgs)pgs.addEventListener('click',e=>{const b=e.target.closest('[data-pgw]');if(!b)return;PGW=+b.dataset.pgw;close();redraw();});
-  bk.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&det.classList.contains('open'))close();});
-  const tbox=$('txbox');if(tbox)tbox.addEventListener('click',e=>{const T=txState(id);const u=e.target.closest('[data-txu]'),f=e.target.closest('[data-txft]'),r=e.target.closest('[data-txreset]'),ch=e.target.closest('[data-txchip]');
-    if(u){T.list.splice(+u.dataset.txu,1);}else if(f){T.ft=Math.max(0,Math.min(5,T.ft+ +f.dataset.txft));}else if(r){T.list=[];T.swaps=[];T.cap=null;T.vc=null;T.chip='';T.xi=null;T.bench=null;}else if(ch&&!ch.disabled){T.chip=ch.dataset.txchip;}else return;txSet(id,T);close();redraw();});
-  const rbox=$('recbox');if(rbox)rbox.addEventListener('click',e=>{const ap=e.target.closest('[data-recapply]');if(!ap)return;const T=txState(id);if(ap.dataset.recapply==='all'){const M=planMove(id);const mv=M&&M.top[0];if(mv)T.list.push([mv.o.id,mv.c.id]);}T.xi=null;T.bench=null;T.swaps=[];const R0=planBest(planSquadX(id));if(!R0)return;T.xi=R0.xi.map(p=>p.id);T.bench=R0.bench.map(p=>p.id);T.cap=R0.cap.id;T.vc=R0.vc.id;txSet(id,T);done(ap.dataset.recapply==='all'?'ההעברה וההרכב נכנסו לטיוטה':'ההרכב נכנס לטיוטה');});
-  const dsx=$('dstrip');if(dsx)dsx.addEventListener('click',e=>{const v=e.target.closest('[data-pv]'),r=e.target.closest('[data-dreset]');
-    if(v){PVIEW=v.dataset.pv;close();redraw();return;}if(r){const T=txState(id);T.list=[];T.swaps=[];T.cap=null;T.vc=null;T.chip='';T.xi=null;T.bench=null;txSet(id,T);PVIEW='draft';close();redraw();toast('הטיוטה אופסה');}});
-  box.addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;if(PVIEW==='real'){toast('זה ההרכב האמיתי. עברו ל"הטיוטה שלי" כדי לשנות.');return;}box.querySelectorAll('.pc').forEach(x=>x.classList.toggle('on',x===b));open(planSheet(id,b.dataset.el));});
-  if(window.__trtry)document.removeEventListener('click',window.__trtry);window.__trtry=e=>{const t=e.target.closest('[data-trtry]');if(!t||!$('pitchbox'))return;const [o,n]=t.dataset.trtry.split(':').map(Number);const T=txState(id);if(!T.list.some(x=>x[0]===o)){T.list.push([o,n]);txSet(id,T);}redraw();box.scrollIntoView({behavior:'smooth',block:'start'});toast('ההעברה נכנסה לטיוטה');};document.addEventListener('click',window.__trtry);
-  det.addEventListener('click',e=>{if(e.target.closest('[data-close]')){close();return;}
-    const a=e.target.closest('[data-txact]'),sw=e.target.closest('[data-txsw]'),pin=e.target.closest('[data-txin]');const T=txState(id);
-    if(pin){const L=$('txlist');if(!L)return;T.list.push([+L.dataset.out,+pin.dataset.txin]);txSet(id,T);done(`${(PLR()[+pin.dataset.txin]||[0,''])[1]} נכנס לסגל`);return;}
-    if(sw){const el=+sw.dataset.el,q=+sw.dataset.txsw;if(T.xi){const sq=planSquadX(id);T.xi=sq.filter(p=>p.mult>0).map(p=>p.id===el?q:p.id===q?el:p.id);T.bench=sq.filter(p=>p.mult===0).map(p=>p.id===el?q:p.id===q?el:p.id);}else T.swaps=(T.swaps||[]).concat([[el,q]]);txSet(id,T);done('ההרכב עודכן');return;}
-    if(!a)return;const el=+a.dataset.el,k=a.dataset.txact,sub=$('txsub');
-    if(k==='tr'){sub.innerHTML=txPick(id,el);const C=JSON.parse(($('txdata')||{}).textContent||'[]').map(z=>({id:z[0],name:z[1],team:z[2],cost:z[3],form:z[4],sel:z[5],x:z[6],x3:z[7],pos:z[8],ch:z[9]}));const L=$('txlist'),q=$('txq'),so=$('txs'),pc=$('txp'),ez=$('txe'),tm=$('txt');const upd=()=>{L.innerHTML=txRows(C,so.value,q.value,pc?+pc.value:99,ez&&ez.getAttribute('aria-pressed')==='true',tm?tm.value:'');};if(q)q.addEventListener('input',upd);[so,pc,tm].forEach(x=>{if(x)x.addEventListener('change',upd);});if(ez)ez.addEventListener('click',()=>{ez.setAttribute('aria-pressed',ez.getAttribute('aria-pressed')!=='true');upd();});sub.scrollIntoView({behavior:'smooth',block:'nearest'});}
-    else if(k==='sw'){sub.innerHTML=txSwapList(id,el);sub.scrollIntoView({behavior:'smooth',block:'nearest'});}
-    else if(k==='cap'||k==='vc'){if(k==='cap'){T.cap=el;if(T.vc===el)T.vc=null;}else T.vc=el;txSet(id,T);done(k==='cap'?(T.chip==='3xc'?'קפטן חדש, נספר פי 3':'קפטן חדש'):'סגן חדש');}});
+  const close=()=>{det.classList.remove('open','full');bk.hidden=true;document.body.classList.remove('sheet');PK=null;box.querySelectorAll('.pc.on').forEach(x=>x.classList.remove('on'));if(!mob())det.innerHTML=ph;};
+  const open=(html,full)=>{document.querySelectorAll('.ptoast').forEach(x=>x.remove());det.innerHTML=html;det.classList.toggle('full',!!full);if(mob()){det.classList.add('open');bk.hidden=false;document.body.classList.add('sheet');}det.scrollTop=0;};
+  const snap=()=>fxAll().map(g=>[g,JSON.stringify(txStateAt(id,g))]);
+  const toast=(t,U)=>{document.querySelectorAll('.ptoast').forEach(x=>x.remove());const e=document.createElement('div');e.className='ptoast';e.setAttribute('role','status');e.innerHTML=`<span>${esc(t)}</span>${U?'<button type="button">ביטול</button>':''}`;document.body.appendChild(e);const off=()=>{e.classList.remove('in');setTimeout(()=>e.remove(),300);};setTimeout(()=>e.classList.add('in'),10);const tm=setTimeout(off,U?5000:1900);
+    if(U)e.querySelector('button').addEventListener('click',()=>{clearTimeout(tm);U.forEach(([g,s])=>{const T=JSON.parse(s);TXMEM[id+':'+g]=T;txSet(id,T,g);});off();if(box.isConnected){close();redraw();}});};
+  const swShow=()=>{if(!swb)return;const p=SWP&&planSquadX(id).find(x=>x.id===SWP.el);swb.hidden=!p;if(p)swb.innerHTML=`<div><b>${p.mult>0?`מי נכנס במקום ${nmb(p.name)}?`:`${nmb(p.name)} נכנס. במקום מי?`}</b><small>${p.mult>0?'לחצו על אחד מהמודגשים.':'אפשר גם להחליף סדר בספסל.'} המספר: מה זה עושה לצפי.</small></div><button type="button" data-swx>ביטול</button>`;};
+  const redraw=()=>{const put=(k,h)=>{const e=$(k);if(e)e.innerHTML=h;};{const o=$('pgsel'),s=o&&o.querySelector('.pgt'),x=s?s.scrollLeft:0;put('pgsel',pgSel(id));const s2=o&&o.querySelector('.pgt');if(s2)s2.scrollLeft=x;}put('dstrip',dStrip(id));const sel=box.querySelector('.pc.on');box.innerHTML=planPitch(id,mode(),PVIEW==='real');box.classList.toggle('real',PVIEW==='real');if(sel){const n=box.querySelector(`.pc[data-el="${sel.dataset.el}"]`);if(n)n.classList.add('on');}put('txbox',txBar(id));put('recbox',planRec(id));put('worth',worthBox(id));put('recmini',recMini(id));swShow();};
+  const swEnd=()=>{if(SWP){SWP=null;redraw();}};
+  const save=()=>{txSet(id,txState(id));draftClean(id);};
+  const done=(t,U)=>{SWP=null;close();redraw();toast(t,U);};
+  const nm=e=>(PLR()[e]||[0,(D.planner.E[e]||['?'])[0]])[1],toPitch=()=>{const r=box.getBoundingClientRect(),hd=$('apphd')?$('apphd').offsetHeight:100;if(r.top<hd||r.top>innerHeight*0.6)scrollTo({top:r.top+scrollY-hd-10,behavior:'smooth'});};
+  const transfer=(o,n)=>{const U=snap();trAdd(id,o,n);save();const h=hitAt(id,pgw());done(`${nm(n)} במקום ${nm(o)}${h?`, קנס ${h}`:''}`,U);toPitch();};
+  const recApply=k=>{const U=snap(),T=txState(id);let n=0;if(k==='all'){const M=planMove(id);(M?M.seq:[]).forEach(z=>{trAdd(id,z.o.id,z.c.id);n++;});}T.xi=null;T.bench=null;T.swaps=[];const R0=planBest(planSquadX(id));if(!R0)return;T.xi=R0.xi.map(p=>p.id);T.bench=R0.bench.map(p=>p.id);T.cap=R0.cap.id;T.vc=R0.vc.id;save();done(n>1?'ההעברות וההרכב בטיוטה':n?'ההעברה וההרכב בטיוטה':'ההרכב סודר',U);toPitch();};
+  window.__plTop=()=>{if(box.isConnected&&!PK)redraw();};
+  const pkUpd=()=>{const l=$('txlist');if(l&&PK)l.innerHTML=pkRows(id,PK);};
+  bk.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!box.isConnected)return;if(det.classList.contains('open'))close();else swEnd();});
+  root.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+    if(q('[data-swx]')){swEnd();return;}
+    if(b=q('[data-hz]')){hzSet(+b.dataset.hz);if(!planGws().includes(pgw()))PGW=0;SWP=null;close();redraw();return;}
+    if(b=q('[data-pgw]')){PGW=+b.dataset.pgw;SWP=null;close();redraw();return;}
+    if(b=q('.pmode button')){root.querySelectorAll('.pmode button').forEach(x=>x.setAttribute('aria-pressed',x===b));kind=b.dataset.pm;redraw();return;}
+    if(b=q('[data-recapply]')){recApply(b.dataset.recapply);return;}
+    if(b=q('[data-wf]')){WF=b.dataset.wf;const w=$('worth'),x=w.querySelector('.pks').scrollLeft;w.innerHTML=worthBox(id);w.querySelector('.pks').scrollLeft=x;return;}
+    if(b=q('[data-cand]')){SWP=null;swShow();open(candSheet(id,b.dataset.cand));return;}
+    if(b=q('[data-pv]')){PVIEW=b.dataset.pv;SWP=null;close();redraw();return;}
+    if(q('[data-dreset]')){const U=snap(),T=txState(id);Object.assign(T,{list:[],swaps:[],cap:null,vc:null,chip:'',xi:null,bench:null});save();PVIEW='draft';done('הטיוטה אופסה',U);return;}
+    if(b=q('[data-txu]')){const U=snap(),[o,n]=txState(id).list[+b.dataset.txu]||[];if(!n)return;trDel(id,+b.dataset.txu);save();done(`${nm(o)} חזר, ${nm(n)} בחוץ`,U);return;}
+    if((b=q('[data-txchip]'))&&!b.disabled){const U=snap();txState(id).chip=b.dataset.txchip;save();done(b.dataset.txchip?`${CHIP[b.dataset.txchip]} בטיוטה`:"בלי צ'יפ",U);return;}
+    if(b=q('#pitchbox .pc')){const el=+b.dataset.el;if(PVIEW==='real'){toast('זה ההרכב האמיתי. עברו ל"הטיוטה שלי" כדי לשחק איתו.');return;}
+      if(SWP){if(el===SWP.el){swEnd();return;}const N=swT(id,SWP.el,el);if(!N){toast('זה לא יוצא מערך חוקי');return;}const U=snap(),sq=planSquadX(id),A=sq.find(p=>p.id===SWP.el),B=sq.find(p=>p.id===el),both=!(A.mult>0)&&!(B.mult>0),i=A.mult>0?B:A,o=A.mult>0?A:B;TXMEM[id+':'+pgw()]=N;save();done(both?'סדר הספסל עודכן':`${i.name} בהרכב, ${o.name} על הספסל`,U);return;}
+      box.querySelectorAll('.pc').forEach(x=>x.classList.toggle('on',x===b));open(planSheet(id,el));return;}
+    if(q('[data-close]')){close();return;}
+    if(b=q('[data-pkback]')){PK=null;open(planSheet(id,b.dataset.pkback));return;}
+    if(b=q('[data-pks]')){PK.sort=b.dataset.pks;det.querySelectorAll('[data-pks]').forEach(x=>x.setAttribute('aria-pressed',x===b));pkUpd();return;}
+    if((b=q('[data-trgo]'))&&!b.disabled){const [o,n]=b.dataset.trgo.split(':').map(Number);transfer(o,n);return;}
+    if(b=q('[data-txact]')){const el=+b.dataset.el,k=b.dataset.txact,T=txState(id);
+      if(k==='tr'){PK={out:el,sort:'best',q:''};open(pkSheet(id,PK),true);$('txq').addEventListener('input',e=>{PK.q=e.target.value;pkUpd();});}
+      else if(k==='sw'){close();SWP={el};redraw();const r=box.getBoundingClientRect(),hd=$('apphd')?$('apphd').offsetHeight:100;if(mob())scrollTo({top:r.top+scrollY-hd-8,behavior:'smooth'});}
+      else{const U=snap();if(k==='cap'){const oc=planSquadX(id).find(p=>p.cv===1);T.cap=el;if(T.vc===el||(planSquadX(id).every(p=>p.cv!==2)))T.vc=oc&&oc.id!==el?oc.id:null;}else T.vc=el;save();done(k==='cap'?`${nm(el)} עם הסרט${T.chip==='3xc'?', פי 3':''}`:`${nm(el)} סגן`,U);}}});
 }
 function pvTeam(name){for(const g of Object.keys(D.gw)){const P=D.gw[g].preview;if(P&&P.eo){const r=P.eo.find(r=>r[0]===name);if(r)return r[1];}}
   if(D.planner){const e=Object.values(D.planner.E).find(r=>r[0]===name);if(e)return e[1];}return null;}
@@ -1683,7 +1795,6 @@ function pvPredCheck(g){const X=pvXp(g);if(!X||X[0].act==null)return '';const D2
 /* ---------- transfer suggestions (planner) ---------- */
 function trXp(team,ppg,form,ch,n=3,tp=null){const G=fxGws().slice(0,n);if(!G.length)return 0;let f=0;G.forEach(g=>{const fs=fxOf(team)[g]||[];fs.forEach(x=>f+=XFF[x[3]]||1);});
   return KX()*rateOf(ppg,form,tp)*(f/G.length)*(ch==null?1:ch/100);}
-const fxMini=t=>fxGws().slice(0,3).map(g=>{const fs=fxOf(t)[g]||[];return fs.length?fs.map(f=>`<i class="f${f[3]}">${esc(f[1])}</i>`).join(''):'<i class="f0">—</i>';}).join('');
 function decisionModel(g){return MG().map(m=>{const d=md(m.id),r=k=>k.slice(0,g),lr=sum(r(d.lr)),cap=sum(r(d.cr)),hits=sum(r(d.hits)),lineup=lr-cap;
   const tr=sum((d.ledger||[]).filter(x=>!x[6]&&x[0]<=g).map(x=>x[3]-x[4]));
   return {m,lineup,cap,hits,tr,lost:lr+hits,net:tr-lr-hits,act:d.tot[g-1],alt:d.tot[g-1]+lr+hits};}).sort((a,b)=>b.net-a.net);}
@@ -1714,7 +1825,9 @@ function preFdr(g,t){const F=(D.gw[g]&&D.gw[g].fdr)||{};if(F[t])return [F[t]];co
 function preOpp(g,t){return (D.gw[g].kick||[]).filter(k=>k[0]===t||k[1]===t).map(k=>({t:k[0]===t?k[1]:k[0],h:k[0]===t?'H':'A',f:(D.gw[g].fdr||{})[t]}));}
 const KM=1.08,POSG={1:10,2:6,3:5,4:4},CSP={1:4,2:4,3:1,4:0};
 function pmQ(id){const q=D.pm&&D.pm.P[id];return q?{pS:q[0]/100,pSub:q[1]/100,mS:q[2],p60:q[3]/100,xg:q[4]/1000,xa:q[5]/1000,bon:q[6]/1000,sv:q[7]/100,yc:q[8]/1000,dc:q[9]/100}:null;}
-function pmAvail(p,g){let a=p.ch==null?(p.st==='a'?1:0):p.ch/100;const nx=D.next?D.next.gw:g;if(g>nx&&p.st!=='u')a=Math.min(1,a+0.3*(g-nx));return a;}
+/* the chance to play in gameweek g: the official % for the next one; later, by the return date in the news when there is one */
+function pmAvail(p,g){const a=p.ch==null?(p.st==='a'?1:0):p.ch/100,nx=D.next?D.next.gw:g;if(g<=nx||p.st==='u'||a>=1)return a;const dl=(D.dls||{})[g];
+  if(p.back==='?')return Math.min(1,a+0.1*(g-nx));if(p.back&&dl)return dl.slice(0,10)>=p.back?Math.max(a,0.9):a;return Math.min(1,a+0.3*(g-nx));}
 function pmFx(team,g){const F=(D.fixtures&&D.fixtures[team])||[];const fs=F.filter(f=>f[0]===g).map(f=>[f[1],f[2]==='H']);const gs=F.map(f=>f[0]);if(fs.length||(gs.length&&g>=Math.min(...gs)&&g<=Math.max(...gs)))return fs;const K=D.gw[g]&&D.gw[g].kick;if(K)return K.filter(k=>k[0]===team||k[1]===team).map(k=>k[0]===team?[k[1],true]:[k[0],false]);return null;}
 function pmXp(g,p){const M=D.pm,q=pmQ(p.id),T=M.R[p.team];if(!q||!T)return 0;const fs=pmFx(p.team,g);if(!fs)return null;let x=0;
   fs.forEach(([o,isH])=>{const O=M.R[o];if(!O)return;const h=isH?M.home:1/M.home,k=p.pos,lamA=M.avg*O[0]*T[1]/h,mult=O[1]*h,m90=(q.pS*q.mS+q.pSub*20)/90,on60=q.pS*q.p60;
@@ -1845,7 +1958,7 @@ function renderPre(g){const M=preModel(g),ms=MG(),dl=D.next.deadline,c0=M.caps[0
     if(CP.length||fhL)cpH=`<h3 class="kar cph">מתי הכי שווה להפעיל</h3><div class="cpl">${fhL}${CP.map(({m,c})=>`<div class="cpr"><b>${cdot(m)}${esc(m.he)}</b>${c.bb?`<p><span class="chpn">${esc(CHIP.bboost)}</span> ${esc(`השבוע הספסל צפוי ל־${c.bb.now.v.toFixed(1)}`)}${c.bb.best.g===g?' · <strong>זה המחזור הכי טוב</strong>':` · הכי שווה: <strong>${esc(gl(c.bb.best.g))} (${c.bb.best.v.toFixed(1)})</strong>`}</p>`:''}${c.tc?`<p><span class="chpn">${esc(CHIP['3xc'])}</span> ${c.tc.now.p?`השבוע <bdi>${esc(c.tc.now.p.name)}</bdi> ${c.tc.now.v.toFixed(1)}`:''}${c.tc.best.g===g?' · <strong>זה המחזור הכי טוב</strong>':` · הכי שווה: <strong>${esc(gl(c.tc.best.g))} (<bdi>${esc(c.tc.best.p.name)}</bdi> ${c.tc.best.v.toFixed(1)})</strong>`}</p>`:''}</div>`).join('')}</div><p class="note">${esc(`לפי הסגל וההרכב הנוכחיים, על מחזורים ${W2[0]}–${W2[W2.length-1]} שכבר יש להם לוח משחקים.${CP.some(x=>x.c.bb)?" בנץ' בוסט: כמה הספסל צפוי לעשות.":''}${CP.some(x=>x.c.tc)?' טריפל קפטן: הנקודות הנוספות מהשחקן הכי חזק בהרכב.':''} העברות ישנו את התמונה.`)}</p>`;}}catch(e){console.warn(e);}
   h+=sec('pre-chips',left19>0?`צ'יפים שפגים: עוד ${left19} מחזורים`:`הצ'יפים, החצי השני`,`${rkH}${cpH}<div class="chg"><div class="chh"><span></span>${CH.map(c=>`<span>${esc(CHIP[c])}</span>`).join('')}</div>${ms.map(m=>`<div class="chr"><a class="cl" href="#coach-${m.slug}"><b>${esc(m.he)}</b></a>${CH.map(c=>{const u=usedChip(m.id,c,D.current);return u?`<span class="cu">${u}</span>`:'<span class="ca">✓</span>';}).join('')}</div>`).join('')}</div><p class="note">✓ = עוד זמין. מספר = המחזור שבו הופעל. צ'יפים של החצי הראשון נשרפים אחרי מחזור 19.</p>`);
   if(D.pm){const LR=leagueRates(),ks=['xi',1,2,3,4,'b'],ar=k=>LR.map(x=>x.r[k]),rows=[...LR].sort((a,b)=>b.r.xi-a.r.xi);
-    h+=sec('pre-rate','של מי הסגל הכי חזק',`<p class="lede2">${esc(`ציון לכל סגל לפי הצפי ל-${planGws().length} המחזורים הקרובים, ביחס לשאר הליגה: 6.5 = ממוצע הליגה. אדום: הנקודה החלשה של כל מאמן.`)}</p><div class="acw"><table class="rtt2"><thead><tr><th>מאמן</th><th>הרכב</th><th>שוער</th><th>הגנה</th><th>קישור</th><th>התקפה</th><th>ספסל</th></tr></thead><tbody>${rows.map(x=>{const sc=ks.map(k=>rateOf10(x.r[k],ar(k))),wi=1+sc.slice(1).indexOf(Math.min(...sc.slice(1)));return `<tr><th><a class="cl" href="#coach-${x.m.slug}">${esc(x.m.he)}</a></th>${sc.map((v,i)=>`<td class="${i===0?'tot':''}">${i===wi?`<span class="wk">${v.toFixed(1)}</span>`:v.toFixed(1)}</td>`).join('')}</tr>`;}).join('')}</tbody></table></div>`);}
+    h+=sec('pre-rate','של מי הסגל הכי חזק',`<p class="lede2">${esc(`ציון לכל סגל לפי הצפי ל-${pubGws().length} המחזורים הקרובים, ביחס לשאר הליגה: 6.5 = ממוצע הליגה. אדום: הנקודה החלשה של כל מאמן.`)}</p><div class="acw"><table class="rtt2"><thead><tr><th>מאמן</th><th>הרכב</th><th>שוער</th><th>הגנה</th><th>קישור</th><th>התקפה</th><th>ספסל</th></tr></thead><tbody>${rows.map(x=>{const sc=ks.map(k=>rateOf10(x.r[k],ar(k))),wi=1+sc.slice(1).indexOf(Math.min(...sc.slice(1)));return `<tr><th><a class="cl" href="#coach-${x.m.slug}">${esc(x.m.he)}</a></th>${sc.map((v,i)=>`<td class="${i===0?'tot':''}">${i===wi?`<span class="wk">${v.toFixed(1)}</span>`:v.toFixed(1)}</td>`).join('')}</tr>`;}).join('')}</tbody></table></div>`);}
   /* stakes */
   const od=oddsAt(D.current),o=orderAt(D.current),lead=md(o[0].id).tot[D.current-1];
   h+=sec('pre-st','מה על הכף',`<table class="pst"><thead><tr><th>#</th><th>מאמן</th><th class="n">סה״כ</th><th class="n">פער</th><th class="n">אליפות</th><th class="n">אחרון</th></tr></thead><tbody>${o.map((m,r)=>{const z=od.find(q=>q.m.id===m.id),t=md(m.id).tot[D.current-1];return `<tr><td class="pos">${tieLab(o,q=>md(q.id).tot[D.current-1],r)}</td><td><a class="cl" href="#coach-${m.slug}"><b>${esc(m.he)}</b></a></td><td class="n tot">${t}</td><td class="n">${t<lead?sg(t-lead):'–'}</td><td class="n">${pctH(z.w)}</td><td class="n">${pctH(z.l)}</td></tr>`;}).join('')}</tbody></table>`);
@@ -1951,18 +2064,22 @@ function captionText(){const g=S.gw,url=siteUrl();
 
 /* ---------- transfer simulator (planner) ---------- */
 const NXT=()=>D.next?D.next.gw:0;let PGW=0;const pgw=()=>PGW||NXT();
-const planGws=()=>{const n=NXT(),f=hasFx()?fxGws().filter(g=>g>=n):[];return (f.length?f:[n]).slice(0,3);};
+const pubGws=()=>{const n=NXT(),f=hasFx()?fxAll().filter(g=>g>=n):[];return (f.length?f:[n]).slice(0,3);};
+const planGws=()=>{const n=NXT(),f=hasFx()?fxAll().filter(g=>g>=n):[];return (f.length?f:[n]).slice(0,hzGet());};
 const TXK=(id,g)=>'pp-tx-'+id+'-'+(g||pgw());
 function txGet(id,g){const d={ft:1,list:[],swaps:[],cap:null,vc:null,chip:''};try{const v=JSON.parse(localStorage.getItem(TXK(id,g))||'null');if(v&&Array.isArray(v.list))return {...d,...v};}catch(e){}return d;}
 function txSet(id,v,g){try{localStorage.setItem(TXK(id,g),JSON.stringify(v));}catch(e){}}
 let TXMEM={};const txStateAt=(id,g)=>{const k=id+':'+g;return TXMEM[k]||(TXMEM[k]=txGet(id,g));};const txState=id=>txStateAt(id,pgw());
-const XPC={};function xpG(p,g){const k=p.id+':'+g+':'+(p.fresh?1:0);if(XPC[k]!=null)return XPC[k];const ok=(D.gw[g]&&D.gw[g].fdr)||(hasFx()&&fxGws().includes(g));return XPC[k]=ok?preXp(g,p):trXp(p.team,p.ppg,p.form,p.ch,1,p.tp);}
-function ftAt(id,g){if(g<=NXT())return txStateAt(id,g).ft;const pT=txStateAt(id,g-1),used=(pT.chip==='wildcard'||pT.chip==='freehit')?0:pT.list.length;return Math.min(5,Math.max(0,ftAt(id,g-1)-used)+1);}
+const XPC={};function xpG(p,g){const k=p.id+':'+g+':'+(p.fresh?1:0);if(XPC[k]!=null)return XPC[k];const ok=(D.gw[g]&&D.gw[g].fdr)||(hasFx()&&fxAll().includes(g));return XPC[k]=ok?preXp(g,p):trXp(p.team,p.ppg,p.form,p.ch,1,p.tp);}
+/* free transfers from the real history: one more every gameweek, up to 5; a wildcard or a free hit keeps them as they are */
+function ftReal(id){const x=md(id),ch={};(x.chips||[]).forEach(c=>ch[c[1]]=c[0]);let f=1;const st=(n,c)=>{if(c!=='wildcard'&&c!=='freehit')f=Math.min(5,Math.max(0,f-n)+1);};
+  for(let g=2;g<=D.current;g++)st(x.tc[g-1]||0,ch[g]);for(let g=Math.max(2,D.current+1);g<NXT();g++){const P=(D.gw[g]||{}).preview;if(P)st(((P.transfers||{})[id]||[]).length,(P.chips||{})[id]);}return f;}
+function ftAt(id,g){if(g<=NXT())return ftReal(id);const T=txStateAt(id,g-1),f=ftAt(id,g-1);return T.chip==='wildcard'||T.chip==='freehit'?f:Math.min(5,Math.max(0,f-T.list.length)+1);}
 function hitAt(id,g){const T=txStateAt(id,g);return (T.chip==='wildcard'||T.chip==='freehit')?0:Math.max(0,T.list.length-ftAt(id,g))*4;}
-function chipTaken(id,c,g){if(usedChip(id,c,D.current))return true;const h=x=>x<=19?1:2;for(let x=NXT();x<g;x++){if(txStateAt(id,x).chip===c&&h(x)===h(g))return true;}return false;}
+function chipTaken(id,c,g){if(usedChip(id,c,g))return true;const h=x=>x<=19?1:2;return fxAll().some(x=>x>=NXT()&&x!==g&&h(x)===h(g)&&txStateAt(id,x).chip===c);}
 function planBase(id,g){if(g<=NXT())return planSquad(id).map(p=>({...p}));if(txStateAt(id,g-1).chip==='freehit')return planBase(id,g-1);return planSquadX(id,g-1).map(p=>({...p,fresh:false}));}
 const PLR=()=>{if(!D.players)return {};if(!D.__plr){const m={};D.players.r.forEach(r=>m[r[0]]=r);D.__plr=m;}return D.__plr;};
-function plFromRow(r){return {id:r[0],name:r[1],team:D.players.t[r[2]],pos:r[3],cost:r[4]/10,tp:r[7],form:r[5],sel:r[8],ep:r[5],st:r[9]==null?'a':(r[9]===0?'i':'d'),ch:r[9],news:'',g:0,a:0,cs:0,xgi:0,min:0,cc:0,bon:0,dc:0,ppg:r[6],mp:0,mw:0,ms:0,mc:0,fresh:true};}
+function plFromRow(r){return {id:r[0],name:r[1],team:D.players.t[r[2]],pos:r[3],cost:r[4]/10,tp:r[7],form:r[5],sel:r[8],ep:r[5],st:r[9]==null||r[9]===100?'a':(r[9]===0?'i':'d'),ch:r[9],news:'',g:0,a:0,cs:0,xgi:0,min:0,cc:0,bon:0,dc:0,ppg:r[6],back:r[10]||null,mp:0,mw:0,ms:0,mc:0,fresh:true};}
 const txFormOK=sq=>{const xi=sq.filter(p=>p.mult>0),c=k=>xi.filter(p=>p.pos===k).length;return xi.length===11&&c(1)===1&&c(2)>=3&&c(2)<=5&&c(3)>=2&&c(3)<=5&&c(4)>=1&&c(4)<=3;};
 function planSquadX(id,g=pgw()){const base=planBase(id,g),T=txStateAt(id,g),P=PLR();let sq=base;
   T.list.forEach(([o,n])=>{const i=sq.findIndex(p=>p.id===o),r=P[n];if(i<0||!r)return;const old=sq[i],np={...plFromRow(r),slot:old.slot,mult:old.mult>0?1:0,cv:0};
@@ -1980,28 +2097,41 @@ function planSquadX(id,g=pgw()){const base=planBase(id,g),T=txStateAt(id,g),P=PL
 function txBank(id,g=pgw()){const C=D.planner.C[id],T=txStateAt(id,g),P=PLR();let b,bought;if(g<=NXT()){b=C.bank/10;bought={};}else{const pb=txStateAt(id,g-1).chip==='freehit'?txBank(id,g-1).start:txBank(id,g-1);b=pb.bank;bought={...pb.bought};}const start={bank:b,bought:{...bought}};
   T.list.forEach(([o,n])=>{const sp=bought[o]!=null?bought[o]:((C.sell||{})[o]!=null?C.sell[o]/10:(PLR()[o]?PLR()[o][4]/10:0));b+=sp-(P[n]?P[n][4]/10:0);bought[n]=P[n]?P[n][4]/10:0;});return {bank:b,bought,start};}
 function txSellPrice(id,el,g=pgw()){const {bought}=txBank(id,g),C=D.planner.C[id];if(bought[el]!=null)return bought[el];if((C.sell||{})[el]!=null)return C.sell[el]/10;const r=PLR()[el];return r?r[4]/10:0;}
-const txXpGw=()=>{const g=pgw();return (D.gw[g]&&D.gw[g].fdr)||(hasFx()&&fxGws().includes(g))?g:null;};
+const txXpGw=()=>{const g=pgw();return (D.gw[g]&&D.gw[g].fdr)||(hasFx()&&fxAll().includes(g))?g:null;};
 function txXp(p){return xpG(p,pgw());}
 const txSum=(sq,chip)=>sum(sq.filter(p=>p.mult>0||chip==='bboost').map(p=>Math.max(p.mult,1)*txXp(p)));
-function txBar(id){const g=pgw(),T=txState(id),n=T.list.length,free=T.chip==='wildcard'||T.chip==='freehit',ft=ftAt(id,g),hit=hitAt(id,g),{bank}=txBank(id),a=txSum(planBase(id,g),''),b=txSum(planSquadX(id),T.chip),fut=g>NXT();
-  const P=PLR(),chips=T.list.map(([o,nn],i)=>`<span class="txc">${nmb((P[o]||[0,(planSquad(id).find(p=>p.id===o)||{}).name||'?'])[1])} ← ${nmb((P[nn]||[0,'?'])[1])}<button type="button" data-txu="${i}" aria-label="בטל העברה">✕</button></span>`).join('');
+function txBar(id){const g=pgw(),T=txState(id),n=T.list.length,free=T.chip==='wildcard'||T.chip==='freehit',ft=ftAt(id,g),hit=hitAt(id,g),{bank}=txBank(id),P=PLR(),nm=e=>(P[e]||[0,(D.planner.E[e]||['?'])[0]])[1];
   const CH=[['','בלי צ\'יפ'],['bboost',"בנץ' בוסט"],['3xc','טריפל קפטן'],['wildcard','וויילדקארד'],['freehit','פרי היט']];
-  const changed=n||(T.swaps||[]).length||T.cap||T.vc||T.chip;
-  return `<div class="txbar"><div class="txs"><div><b class="${bank<0?'eo-bad':''}">${bank.toFixed(1)}</b><span>בבנק</span></div><div><b>${n}</b><span>העברות</span></div><div class="txft"><span>חופשיות</span><div>${fut?`<b>${free?'∞':ft}</b>`:`<button type="button" data-txft="-1" aria-label="פחות">−</button><b>${free?'∞':ft}</b><button type="button" data-txft="1" aria-label="יותר">+</button>`}</div></div><div><b class="${hit?'eo-bad':''}">${hit?'−'+hit:'0'}</b><span>קנס</span></div></div>
-   <div class="txch" role="group" aria-label="צ'יפ">${CH.map(([k,l])=>{const used=k&&chipTaken(id,k,g);return `<button type="button" data-txchip="${k}" aria-pressed="${(T.chip||'')===k}" ${used?'disabled title="כבר הופעל או מתוכנן בחצי הזה"':''}>${esc(l)}</button>`;}).join('')}</div>
-   ${n?`<div class="txl">${chips}</div>`:''}${changed?`<div class="txl"><span class="txh" style="margin:0">${(T.swaps||[]).length||T.xi?`הרכב חדש · `:''}${T.cap?'קפטן חדש · ':''}${T.chip?esc(CHIP[T.chip])+' · ':''}הטיוטה נשמרת רק אצלך.</span><button type="button" class="btn ghost txr" data-txreset="1">איפוס</button></div>`:''}</div>`;}
-function txSwapList(id,el){const sq=planSquadX(id),p=sq.find(x=>x.id===+el);if(!p)return '';
-  const cand=sq.filter(q=>(q.mult>0)!==(p.mult>0)).filter(q=>{const t=sq.map(x=>({...x}));const A=t.find(x=>x.id===p.id),B=t.find(x=>x.id===q.id);const ma=A.mult;A.mult=B.mult>0?1:0;B.mult=ma>0?1:0;return txFormOK(t);});
-  return cand.length?`<p class="txh">${p.mult>0?'מי נכנס במקומו?':'במקום מי?'}</p><div class="txsw">${cand.map(q=>`<button type="button" class="txi" data-txsw="${q.id}" data-el="${p.id}">${shirt(q.team,q.pos===1)}<div><b>${nmb(q.name)}</b><small>${esc(q.team)} · ${POSN[q.pos]} · צפי ${txXp(q).toFixed(1)}</small></div></button>`).join('')}</div>`:'<p class="txh">אין החלפה שמשאירה מערך חוקי (שוער אחד, 3–5 מגנים, 2–5 קשרים, 1–3 חלוצים).</p>';}
-function txPick(id,el){const sq=planSquadX(id),p=sq.find(x=>x.id===+el);if(!p)return '';const sp=txSellPrice(id,p.id),{bank}=txBank(id),bud=bank+sp,tc={};sq.forEach(x=>{if(x.id!==p.id)tc[x.team]=(tc[x.team]||0)+1;});
-  const own=new Set(sq.map(x=>x.id)),C=(D.players?D.players.r:[]).filter(r=>r[3]===p.pos&&!own.has(r[0])&&r[4]/10<=bud+1e-9&&(tc[D.players.t[r[2]]]||0)<3).map(plFromRow).map(c=>({...c,x:txXp(c),x3:trXp(c.team,c.ppg,c.form,c.ch,3,c.tp)}));
-  return `<div><p class="txh">מחיר מכירה ${sp.toFixed(1)} · תקציב ${bud.toFixed(1)}</p>
-   <div class="txf"><input type="search" id="txq" placeholder="חיפוש שחקן או קבוצה" aria-label="חיפוש שחקן או קבוצה"><select id="txs" aria-label="מיון"><option value="x">לפי צפי למחזור</option><option value="x3">לפי צפי ל-3 מחזורים</option><option value="form">לפי כושר</option><option value="cost">הכי יקר</option><option value="cheap">הכי זול</option><option value="sel">לפי בעלות</option></select></div>
-   <div class="txf2"><select id="txp" aria-label="מחיר מקסימלי"><option value="99">כל המחירים</option>${[4.5,5,5.5,6,6.5,7,8,9,10.5].filter(v=>v<bud).map(v=>`<option value="${v}">עד ${v.toFixed(1)}</option>`).join('')}</select><button type="button" class="txe" id="txe" aria-pressed="false">רק לוח קל</button><select id="txt" aria-label="קבוצה"><option value="">כל הקבוצות</option>${[...new Set(C.map(c=>c.team))].sort().map(t=>`<option>${esc(t)}</option>`).join('')}</select></div>
-   <div class="txlist" id="txlist" data-out="${p.id}">${txRows(C,'x','')}</div><script type="application/json" id="txdata">${JSON.stringify(C.map(c=>[c.id,c.name,c.team,c.cost,c.form,c.sel,c.x,c.x3,c.pos,c.ch]))}<\/script></div>`;}
-function txRows(C,sortBy,q,cap=99,easy=false,team=''){const qq=q.trim().toLowerCase();let L=C.filter(c=>(!qq||c.name.toLowerCase().includes(qq)||c.team.toLowerCase().includes(qq))&&c.cost<=cap+1e-9&&(!team||c.team===team)&&(!easy||!hasFx()||fxAvg(c.team)<=2.8));
-  L.sort((a,b)=>sortBy==='cost'?b.cost-a.cost:sortBy==='cheap'?a.cost-b.cost||b.x-a.x:sortBy==='form'?b.form-a.form:sortBy==='sel'?b.sel-a.sel:sortBy==='x3'?b.x3-a.x3:b.x-a.x);
-  return L.slice(0,40).map(c=>`<button type="button" class="txi" data-txin="${c.id}">${shirt(c.team,c.pos===1)}<div><b>${nmb(c.name)}</b><small>${esc(c.team)} · ${c.cost.toFixed(1)}${pcTag(c.id)} · כושר ${c.form.toFixed(1)} · ${c.sel}%${c.ch!=null?` · ${c.ch}% לשחק`:''}</small><span class="tsf">${fxMini(c.team)}</span></div><span class="tsx">${c.x.toFixed(1)}<small>צפי</small></span></button>`).join('')||'<p class="txh">אין שחקן שמתאים לתקציב ולמגבלה של 3 מאותה קבוצה.</p>';}
+  return `<div class="txbar"><div class="txs s3"><div><b class="${bank<-1e-9?'eo-bad':''}">${bank.toFixed(1)}</b><span>בבנק</span></div><div><b>${free?n:`${n}<em>/${ft}</em>`}</b><span>${free?'העברות, חופשי':ft===1?'העברה חופשית אחת':'העברות חופשיות'}</span></div><div><b class="${hit?'eo-bad':''}">${hit?`<bdi dir="ltr">−${hit}</bdi>`:'0'}</b><span>קנס</span></div></div>
+   ${n?`<div class="txl2">${T.list.map(([o,nn],i)=>`<div><span class="tin">${nmb(nm(nn))}</span><span class="tto">במקום</span><span class="tou">${nmb(nm(o))}</span><button type="button" data-txu="${i}" aria-label="ביטול ההעברה של ${esc(nm(nn))}">✕</button></div>`).join('')}</div>`:''}
+   <div class="txch" role="group" aria-label="צ'יפ">${CH.map(([k,l])=>{const used=k&&chipTaken(id,k,g);return `<button type="button" data-txchip="${k}" aria-pressed="${(T.chip||'')===k}" ${used?'disabled title="כבר הופעל או מתוכנן בחצי הזה"':''}>${esc(l)}</button>`;}).join('')}</div></div>`;}
+/* ----- lineup swap on the pitch itself ----- */
+let SWP=null;
+function withT(id,T,fn){const k=id+':'+pgw(),o=txState(id);TXMEM[k]=T;try{return fn();}finally{TXMEM[k]=o;}}
+const xiFix=(id,T)=>{const sq=planSquadX(id);T.xi=sq.filter(p=>p.mult>0).map(p=>p.id);T.bench=sq.filter(p=>p.mult===0).sort((a,b)=>a.slot-b.slot).map(p=>p.id);T.swaps=[];};
+/* the draft after a and b trade places; null when the lineup would not be legal */
+function swT(id,a,b){const sq=planSquadX(id),A=sq.find(p=>p.id===a),B=sq.find(p=>p.id===b);if(!A||!B||a===b)return null;const sa=A.mult>0,sb=B.mult>0;if(sa&&sb)return null;if(!sa&&!sb&&(A.pos===1||B.pos===1))return null;
+  const T=JSON.parse(JSON.stringify(txState(id)));xiFix(id,T);const f=e=>e===a?b:e===b?a:e;T.xi=T.xi.map(f);T.bench=T.bench.map(f);if(sa!==sb&&!txFormOK(sq.map(p=>({...p,mult:T.xi.includes(p.id)?1:0}))))return null;return T;}
+function swMap(id,el){const v0=txSum(planSquadX(id),txState(id).chip),o={},me=planSquadX(id).find(p=>p.id===el);planSquadX(id).forEach(p=>{const T=swT(id,el,p.id);if(T)o[p.id]={ord:!(me.mult>0)&&!(p.mult>0),d:withT(id,T,()=>txSum(planSquadX(id),T.chip))-v0};});return o;}
+/* ----- transfers in the draft ----- */
+function trAdd(id,o,n){const T=txState(id);if((T.swaps||[]).length||T.list.some(x=>x[0]===n))xiFix(id,T);const L=T.list.map(x=>[...x]),i=L.findIndex(x=>x[1]===o);let a=o;if(i>=0){a=L[i][0];L.splice(i,1);}
+  if(a!==n){const j=L.findIndex(x=>x[0]===n);if(j>=0){const y=L[j][1];L.splice(j,1);L.push([a,y]);}else L.push([a,n]);}
+  const f=e=>e===o?n:e;T.list=L;if(T.xi){T.xi=T.xi.map(f);T.bench=(T.bench||[]).map(f);}if(T.cap===o)T.cap=null;if(T.vc===o)T.vc=null;}
+function trDel(id,i){const T=txState(id);if((T.swaps||[]).length)xiFix(id,T);const [o,n]=T.list[i],f=e=>e===n?o:e;T.list.splice(i,1);if(T.xi){T.xi=T.xi.map(f);T.bench=(T.bench||[]).map(f);}if(T.cap===n)T.cap=null;if(T.vc===n)T.vc=null;}
+/* later gameweeks are built on the earlier ones: drop moves that no longer make sense */
+function draftClean(id){const P=PLR();fxAll().filter(g=>g>=NXT()).forEach(g=>{const T=txStateAt(id,g);if(!T.list.length)return;const ids=new Set(planBase(id,g).map(p=>p.id)),L=T.list.filter(([o,n])=>{if(!ids.has(o)||ids.has(n)||!P[n])return false;ids.delete(o);ids.add(n);return true;});if(L.length!==T.list.length){T.list=L;txSet(id,T,g);}});}
+/* ----- the transfer picker ----- */
+const PKS=[['best','הכי משתלמים'],['form','בפורם'],['fix','לוח קל'],['top','טופ 100'],['cost','הכי יקרים'],['cheap','הכי זולים']];
+function pkSheet(id,K){const c=planCtx(id,txXpGw()||pgw()),p=c.sq.find(x=>x.id===K.out);if(!p)return '';
+  return `<div class="psh pick"><div class="pkhd"><div class="pkh"><button type="button" class="pkb" data-pkback="${p.id}" aria-label="חזרה">→</button><div><small>מי בא במקום</small><b>${nmb(p.name)}</b></div><div class="pkm"><b>${(c.bank+c.sell(p)).toFixed(1)}</b><small>תקציב</small></div><button type="button" class="pkb" data-close="1" aria-label="סגירה">✕</button></div>
+   <input type="search" id="txq" placeholder="חיפוש שחקן או קבוצה" aria-label="חיפוש שחקן או קבוצה" autocomplete="off"><div class="pks" role="group" aria-label="מיון">${PKS.filter(k=>k[0]!=='top'||TOP).map(([k,l])=>`<button type="button" data-pks="${k}" aria-pressed="${k===K.sort}">${esc(l)}</button>`).join('')}</div></div>
+   <p class="txh">${esc(`${c.left||c.fresh.has(p.id)?'':'אין לך חופשיות: העברה עולה 4. '}המספר: כמה נקודות צפי זה מוסיף לקבוצה ${inHz(c.H)}.`)}</p><div class="txlist" id="txlist">${pkRows(id,K)}</div></div>`;}
+function pkRows(id,K){const c=planCtx(id,txXpGw()||pgw()),o=c.sq.find(x=>x.id===K.out);if(!o)return '';const q=K.q.trim().toLowerCase();c.pk=c.pk||{};
+  const A=c.pk[o.id]||(c.pk[o.id]=c.P[o.pos].filter(p=>p.id!==o.id).map(p=>{const no=whyNot(c,c.sq,c.bank,o,p);return {p,no,m:no?null:gainOf(c,c.sq,c.v0,o,p),fa:fxAvg(p.team,c.H),t:t100(p.id)};}));
+  const S={best:(a,b)=>byGain(a.m,b.m),form:(a,b)=>b.p.form-a.p.form||b.m.rank-a.m.rank,fix:(a,b)=>a.fa-b.fa||b.p.w-a.p.w,top:(a,b)=>(b.t?b.t.own+b.t.inn*2:0)-(a.t?a.t.own+a.t.inn*2:0)||b.m.rank-a.m.rank,cost:(a,b)=>b.p.cost-a.p.cost||b.p.w-a.p.w,cheap:(a,b)=>a.p.cost-b.p.cost||b.p.w-a.p.w}[K.sort];
+  const hit=z=>!q||z.p.name.toLowerCase().includes(q)||z.p.team.toLowerCase().includes(q),L=A.filter(z=>!z.no&&hit(z)).sort(S).slice(0,40),X=q?A.filter(z=>z.no&&hit(z)).sort((a,b)=>b.p.w-a.p.w).slice(0,12):[];
+  const row=z=>{const p=z.p;return `<button type="button" class="txi" data-trgo="${o.id}:${p.id}" ${z.no?'disabled':''}>${shirt(p.team,p.pos===1)}<div><b>${nmb(p.name)}</b><small>${esc(`${p.team} · ${p.cost.toFixed(1)}`)}${pcTag(p.id)}${esc(` · כושר ${p.form.toFixed(1)}${z.t&&z.t.own?` · ${z.t.own}% בטופ 100`:''}${p.ch!=null&&p.ch<100?` · ${p.ch}% לשחק`:''}`)}</small></div>${z.no?`<span class="tsx no"><small>${esc(z.no)}</small></span>`:`<span class="tsx${z.m.gain>=0.05?' up':''}">${xf(r1(z.m.gain))}<small>צפי ${p.h.toFixed(1)}</small></span>`}<span class="tsf">${fxTags(p.team,c.H)}</span></button>`;};
+  return L.map(row).join('')+X.map(row).join('')||`<p class="txh">${q?'לא מצאתי אף אחד כזה בעמדה הזאת.':'אין אף אחד שנכנס בתקציב.'}</p>`;}
 
 /* ---------- season page ---------- */
 const seasonSeg=k=>`<nav class="seg ssg" aria-label="עמודי העונה">${[['season','העונה'],['market','שוק ההעברות'],['archive','ארכיון']].map(([h,l])=>`<a href="#${h}" ${h===k?'aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
@@ -2101,7 +2231,7 @@ function renderCoach(slug,tab='sq',vsSlug=null){PGW=0;
 ${tab==='pro'?`   <div class="facts f7"><div><b>${posAt(G,m.id)}</b><span>מקום בליגה</span></div><div><b>${x.tot[G-1]}</b><span>נקודות</span></div><div><b>${kr(x.orank[G-1])}</b><span>דירוג עולמי</span></div>${od?`<div><b class="two">${pctH(od.w)} <small>/</small> ${pctH(od.l)}</b><span>סיכוי לאליפות / לסיים אחרון</span></div>`:''}<div><b>${kc.filter(c=>c[0]).length}/${kc.filter(c=>c[1]).length}</b><span>כתרים / תחתיות</span></div>${(()=>{const L=luckSeason(m.id);return L?`<div><b><bdi dir="ltr">${L.t>0?'+':L.t<0?'−':''}${Math.abs(L.t)}</bdi></b><span>נקודות מזל העונה</span></div>`:'';})()}</div>
    ${pill('card',`הכרטיס האישי של ${esc(m.he)}`)}`:''}<p class="status" id="st" role="status"></p></div></section>`;
   if(tab==='sq')h+=planSection(m);
-  if(tab==='fx'){const sq=planSquadX(m.id),G2=fxGws();if(hasFx()&&sq.length)h+=sec('c-fx',`הלוח של ${esc(m.he)}, מחזורים ${G2[0]}–${G2[G2.length-1]}`,`<div class="fxw">${fxGrid(sq.map(p=>({team:p.team,bench:p.mult===0,h:`<b>${esc(p.name)}${p.cv===1?' ©':''}</b><small>${esc(p.team)} · ${f2(fxAvg(p.team))}</small>`})),'שחקן')}</div><p class="note">כולל הטיוטה שלך, אם יש. השורות החיוורות: ספסל. המספר ליד הקבוצה: ממוצע הקושי, נמוך זה טוב.</p>`);h+=renderFixtures(true);}
+  if(tab==='fx'){const sq=planSquadX(m.id),G2=fxAll();if(hasFx()&&sq.length)h+=sec('c-fx',`הלוח של ${esc(m.he)}, מחזורים ${G2[0]}–${G2[G2.length-1]}`,`<div class="fxw">${fxGrid(sq.map(p=>({team:p.team,bench:p.mult===0,h:`<b>${esc(p.name)}${p.cv===1?' ©':''}</b><small>${esc(p.team)} · ${f2(fxAvg(p.team,G2))}</small>`})),'שחקן',G2)}</div><p class="note">כולל הטיוטה שלך, אם יש. השורות החיוורות: ספסל. המספר ליד הקבוצה: ממוצע הקושי, נמוך זה טוב.</p>`);h+=renderFixtures(true);}
   if(tab==='fx'&&D.pm){const L=Object.entries(D.pm.R).map(([t,r])=>({t,a:r[0],d:r[1],s:r[0]/r[1]})).sort((x,y)=>y.s-x.s),mxA=Math.max(...L.map(x=>x.a)),mxD=Math.max(...L.map(x=>x.d));
     h+=sec('c-str','כוח הקבוצות',`<p class="lede2">${esc('כמה כל קבוצה מבקיעה וסופגת ביחס לממוצע בליגה (100 = ממוצע), לפי ה-xG והשערים שלה, כשהמשחקים האחרונים שוקלים יותר. זה מה שהצפי משתמש בו במקום דירוג הקושי של FPL.')}</p><div class="strl"><div class="strh"><span></span><span>התקפה</span><span>ספיגה (נמוך = טוב)</span></div>${L.map(x=>`<div class="strr"><span class="strt">${shirt(x.t)}<b>${esc(x.t)}</b></span><span class="strb"><i class="sa" style="width:${(x.a/mxA*100).toFixed(0)}%"></i><em>${Math.round(x.a*100)}</em></span><span class="strb"><i class="sd" style="width:${(x.d/mxD*100).toFixed(0)}%"></i><em>${Math.round(x.d*100)}</em></span></div>`).join('')}</div><p class="note">מסודר לפי היחס בין התקפה לספיגה. ביתיות שווה בערך ${Math.round((D.pm.home-1)*100)}% יותר שערים לקבוצה הביתית.</p>`);}
   if(tab==='pro')h+=insSection(m)+rateSection(m);
@@ -2226,7 +2356,7 @@ const cdTxt=ms=>{if(ms<=0)return 'הדדליין עבר';const m=Math.floor(ms/6
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-hmjump]');if(!a)return;e.preventDefault();const id=a.dataset.hmjump;location.hash=a.getAttribute('href');setTimeout(()=>{const t=document.getElementById(id);if(t){const sct=t.closest('section')||t;scrollTo({top:sct.getBoundingClientRect().top+scrollY-110,behavior:'smooth'});}},350);});
 /* ===== Top 100: what the best 100 managers in the world own, buy, sell and captain ===== */
 let TOP=null,TOPERR=false;const TS0={src:'back',g:0,sort:'own'};
-function topLoad(){if(TOP||TOPERR)return;fetch('top100.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{TOP=j;if(location.hash==='#top')renderTop();else if(/^#gw\d+-(final|preview)$/.test(location.hash)){const y=scrollY;IMGP=null;route();scrollTo({top:y});}}).catch(()=>{TOPERR=true;if(location.hash==='#top')renderTop();});}
+function topLoad(){if(TOP||TOPERR)return;fetch('top100.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{TOP=j;if(location.hash==='#top')renderTop();else if(/^#gw\d+-(final|preview)$/.test(location.hash)){const y=scrollY;IMGP=null;route();scrollTo({top:y});}else if(window.__plTop&&/^#(coach-|me)/.test(location.hash))window.__plTop();}).catch(()=>{TOPERR=true;if(location.hash==='#top')renderTop();});}
 function renderTop(){const V=$('view');
   if(!TOP){V.innerHTML=`<section class="band lead"><div class="in"><h1>טופ 100</h1><p class="dek">${TOPERR?'הנתונים של הטופ 100 עוד לא מוכנים. הם נאספים פעם במחזור, אחרי הדדליין.':'טוען את 100 הטובים בעולם…'}</p></div></section>`;topLoad();return;}
   const T=TOP,Gs=Object.keys(T.back).map(Number).sort((a,b)=>a-b),last=Gs[Gs.length-1];if(!TS0.g||!T.back[TS0.g])TS0.g=last;const g=TS0.g;
@@ -2274,7 +2404,7 @@ function renderTop(){const V=$('view');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tsrc],[data-tg],[data-tsort]');if(!b||location.hash!=='#top')return;
   if(b.dataset.tsrc)TS0.src=b.dataset.tsrc;if(b.dataset.tsort)TS0.sort=b.dataset.tsort;if(b.dataset.tg){const Gs=Object.keys(TOP.back).map(Number).sort((a,c)=>a-c),i=Gs.indexOf(TS0.g)+(+b.dataset.tg);if(Gs[i])TS0.g=Gs[i];}
   const y=scrollY;renderTop();jumpify();scrollTo(0,y);});
-function route(){
+function route(){if(!D)return;
   $('ov').classList.remove('on');
   if(location.hash==='#me'){let lc=meGet();if(!lc){try{lc=localStorage.getItem('pp-coach');}catch(e){}}if(!MG().some(m=>m.slug===lc))lc=MG()[0].slug;location.replace('#coach-'+lc);return;}
   {const mp=/^#gw(\d+)-pre$/.exec(location.hash);useView(mp&&D0&&D0.preSnap&&D0.preSnap.gw===+mp[1]?'snap':'live');}
@@ -3814,7 +3944,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-lvsd-close
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jump-to]');if(!b)return;const t=$(b.dataset.jumpTo);if(!t)return;const j=document.querySelector('.jump');const y=t.getBoundingClientRect().top+scrollY-($('apphd')?$('apphd').offsetHeight:110)-(j?j.offsetHeight:0)-8;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
 /* a short tick on Android when something happens (iPhone browsers do not support vibration) */
 const buzz=(ms=10)=>{try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}};
-document.addEventListener('click',e=>{if(e.target.closest('.walink,[data-me],.isme,[data-recapply],[data-trtry],[data-txin],[data-txsw],[data-txact],[data-txchip],[data-txreset],[data-txu]'))buzz(10);},true);
+document.addEventListener('click',e=>{if(e.target.closest('.walink,[data-me],.isme,[data-recapply],[data-trgo],[data-cand],[data-hz],[data-pgw],[data-txact],[data-txchip],[data-txreset],[data-txu]'))buzz(10);},true);
 document.getElementById('tabbar').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('aria-current')==='page'&&scrollY>40){e.preventDefault();scrollTo({top:0,behavior:'smooth'});}});
 const footTxt=()=>{const v=D.builtAt||(D.planner&&D.planner.asOf)||D.updated,t=new Date(v);const w=isNaN(t)?v:D.builtAt?t.toLocaleString('he-IL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'}):t.toLocaleDateString('he-IL',{day:'numeric',month:'numeric'});
   $('foot').textContent=`ליגת \u2068Psychopaths\u2069 · ${D.managers.length} מאמנים · הנתונים מ-\u2068FPL\u2069, מתעדכנים לבד · עודכן ${w}`;};

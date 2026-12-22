@@ -87,9 +87,10 @@ async function build(get, CUR, log = () => {}) {
   // ---- globals ----
   const glob = { avg: fin.sort((a, b) => a - b).map(g => ev.find(e => e.id === g).average_entry_score), high: fin.map(g => ev.find(e => e.id === g).highest_score) };
   const phases = (bs.phases || []).filter(p => p.name !== 'Overall').map(p => [MONTH[p.name] || p.name, p.start_event, p.stop_event]);
-  // fixtures for the next 5 GWs
+  // fixtures for the next 8 GWs (the planner looks that far; the rest of the site uses the first 5), and their deadlines
   const g0 = nxt ? nxt.id : G + 1, fixtures = {}; Object.values(TS).forEach(s => fixtures[s] = []);
-  FX.filter(f => f.event && f.event >= g0 && f.event < g0 + 5).sort((a, b) => a.event - b.event).forEach(f => { fixtures[TS[f.team_h]].push([f.event, TS[f.team_a], 'H', f.team_h_difficulty]); fixtures[TS[f.team_a]].push([f.event, TS[f.team_h], 'A', f.team_a_difficulty]); });
+  FX.filter(f => f.event && f.event >= g0 && f.event < g0 + 8).sort((a, b) => a.event - b.event).forEach(f => { fixtures[TS[f.team_h]].push([f.event, TS[f.team_a], 'H', f.team_h_difficulty]); fixtures[TS[f.team_a]].push([f.event, TS[f.team_h], 'A', f.team_a_difficulty]); });
+  const dls = {}; bs.events.filter(e => e.id >= g0 && e.id < g0 + 8).forEach(e => { dls[e.id] = e.deadline_time; });
   const gw = {};
   const kickOf = g => FX.filter(f => f.event === g).sort((a, b) => (a.kickoff_time || '').localeCompare(b.kickoff_time || '')).map(f => [TS[f.team_h], TS[f.team_a], f.kickoff_time, f.team_h_score, f.team_a_score, f.finished || f.finished_provisional ? 2 : f.started ? 1 : 0]);
   const fdrOf = g => { const o = {}; FX.filter(f => f.event === g).forEach(f => { o[TS[f.team_h]] = f.team_h_difficulty; o[TS[f.team_a]] = f.team_a_difficulty; }); return o; };
@@ -134,12 +135,14 @@ async function build(get, CUR, log = () => {}) {
     const sell = {}; P.picks.forEach(p => { const e = EL[p.element], buy = [...T[id]].filter(t => t.element_in === p.element && !fh.has(t.event)).sort((a, b) => b.event - a.event)[0], pp = buy ? buy.element_in_cost : e.now_cost - e.cost_change_start; sell[p.element] = e.now_cost > pp ? pp + Math.floor((e.now_cost - pp) / 2) : e.now_cost; });
     C[id] = { bank: num(hc.bank), val: num(hc.value), chip: P.active_chip || null, sq, sell };
   }
-  const Erow = e => [e.web_name, TS[e.team], e.element_type, e.now_cost, e.total_points, +e.form, +e.selected_by_percent, +e.ep_next, e.status, e.chance_of_playing_next_round, e.news, e.goals_scored, e.assists, e.clean_sheets, +e.expected_goal_involvements, e.minutes, e.cost_change_start, e.bonus, num(e.defensive_contribution), +e.points_per_game];
+  // the return date in the news ("Expected back 02 Jan", "Suspended until 28 Dec"): YYYY-MM-DD, '?' when it says unknown, else null
+  const backOf = n => { if (!n) return null; const m = /(?:expected back|until)\s+(\d{1,2})\s+([A-Za-z]{3})/i.exec(n); if (!m) return /unknown return/i.test(n) ? '?' : null; const mo = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(m[2].toLowerCase()); if (mo < 0) return null; let d = Date.UTC(new Date().getUTCFullYear(), mo, +m[1]); if (d < Date.now() - 60 * 864e5) d = Date.UTC(new Date().getUTCFullYear() + 1, mo, +m[1]); return new Date(d).toISOString().slice(0, 10); };
+  const Erow = e => [e.web_name, TS[e.team], e.element_type, e.now_cost, e.total_points, +e.form, +e.selected_by_percent, +e.ep_next, e.status, e.chance_of_playing_next_round, e.news, e.goals_scored, e.assists, e.clean_sheets, +e.expected_goal_involvements, e.minutes, e.cost_change_start, e.bonus, num(e.defensive_contribution), +e.points_per_game, backOf(e.news)];
   const E = {}; Eset.forEach(el => E[el] = Erow(EL[el]));
   const planner = { gw: pg, C, E, asOf: new Date().toISOString().slice(0, 10), nextGw: nxt ? nxt.id : null };
   // players list for the transfer picker
   const tl = bs.teams.map(t => t.short_name);
-  const players = { gw: nxt ? nxt.id : G, t: tl, r: bs.elements.filter(e => e.status !== 'u' && (e.minutes > 0 || Eset.has(e.id))).map(e => [e.id, e.web_name, e.team - 1, e.element_type, e.now_cost, +e.form, +e.points_per_game, e.total_points, +e.selected_by_percent, e.chance_of_playing_next_round == null ? null : e.chance_of_playing_next_round]) };
+  const players = { gw: nxt ? nxt.id : G, t: tl, r: bs.elements.filter(e => e.status !== 'u' && (e.minutes > 0 || Eset.has(e.id))).map(e => [e.id, e.web_name, e.team - 1, e.element_type, e.now_cost, +e.form, +e.points_per_game, e.total_points, +e.selected_by_percent, e.chance_of_playing_next_round == null ? null : e.chance_of_playing_next_round, backOf(e.news)]) };
   // ---- prices (official predictor fields + recent changes) ----
   let price = null;
   try {
@@ -166,7 +169,7 @@ async function build(get, CUR, log = () => {}) {
     const K = sp ? sa / sp : 1; calib = { at: new Date().toISOString().slice(0, 10), K: +K.toFixed(3), G0: 3, ids, rows: rows.map(r => [r[0], r[1], +(r[2] * K).toFixed(1), r[3]]), top, model: 'xg', gw: G };
   }
   // ---- assemble ----
-  const out = { builtAt: new Date().toISOString(), updated: new Date().toISOString().slice(0, 10), league: { id: LEAGUE, name: st.league.name }, current: G, live: started, next: nxt ? { gw: nxt.id, deadline: nxt.deadline_time } : null, managers, glob, m, gw, phases, fixtures, planner, players, price, pm, calib };
+  const out = { builtAt: new Date().toISOString(), updated: new Date().toISOString().slice(0, 10), league: { id: LEAGUE, name: st.league.name }, current: G, live: started, next: nxt ? { gw: nxt.id, deadline: nxt.deadline_time } : null, managers, glob, m, gw, phases, fixtures, dls, planner, players, price, pm, calib };
   return applyCurated(out, CUR);
 }
 
