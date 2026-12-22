@@ -115,7 +115,7 @@ async function build(get, CUR, log = () => {}) {
     const capTop = Object.entries(caps).sort((a, b) => b[1].length - a[1].length), he = id => (managers.find(x => x.id === id) || {}).he;
     const auto = capTop.length > 1 ? `${capTop[0][1].length === 1 ? 'אחד' : capTop[0][1].length} על ${capTop[0][0]}, ${capTop.slice(1).map(c => `${c[1].length === 1 ? 'אחד' : c[1].length} על ${c[0]}`).join(', ')}` : `כולם על ${capTop[0] ? capTop[0][0] : ''}`;
     const movers = Object.keys(transfers).map(Number);
-    gw[k].preview = { headline: auto.replace(/\bHaaland\b/g, 'האלנד'), dek: `לפני מחזור ${g}. ${movers.length ? `${movers.map(he).join(', ')} ${movers.length > 1 ? 'עשו' : 'עשה'} העברות` : 'אף אחד לא עשה העברה'}${Object.keys(chips).length ? `, ו${Object.keys(chips).map(id => `${he(+id)} הפעיל ${CHIPHE[chips[id]] || chips[id]}`).join(', ')}` : ''}.`,
+    gw[k].preview = { headline: auto.replace(/\bHaaland\b/g, 'האלנד'), dek: `לפני מחזור ${g}. ${movers.length ? `${(l => l.length > 1 ? l.slice(0, -1).join(', ') + ' ו' + l[l.length - 1] : l[0])(movers.map(he))} ${movers.length > 1 ? 'עשו' : 'עשה'} העברות` : 'אף אחד לא עשה העברה'}${Object.keys(chips).length ? `, ו${Object.keys(chips).map(id => `${he(+id)} הפעיל ${CHIPHE[chips[id]] || chips[id]}`).join(', ')}` : ''}.`,
       captains: Object.fromEntries(capTop), chips, transfers, hits, template, diffs, pairs, watch: [], jabs: [], eo };
     gw[k].kick = kickOf(g); gw[k].fdr = fdrOf(g);
     // finished: how the differentials did. In progress: a live snapshot (points so far)
