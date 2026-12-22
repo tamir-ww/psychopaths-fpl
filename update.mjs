@@ -115,7 +115,7 @@ async function build(get, CUR, log = () => {}) {
     const capTop = Object.entries(caps).sort((a, b) => b[1].length - a[1].length), he = id => (managers.find(x => x.id === id) || {}).he;
     const auto = capTop.length > 1 ? `${capTop[0][1].length === 1 ? 'אחד' : capTop[0][1].length} על ${capTop[0][0]}, ${capTop.slice(1).map(c => `${c[1].length === 1 ? 'אחד' : c[1].length} על ${c[0]}`).join(', ')}` : `כולם על ${capTop[0] ? capTop[0][0] : ''}`;
     const movers = Object.keys(transfers).map(Number);
-    gw[k].preview = { headline: auto.replace(/\bHaaland\b/g, 'האלנד'), dek: `לפני מחזור ${g}. ${movers.length ? `${(l => l.length > 1 ? l.slice(0, -1).join(', ') + ' ו' + l[l.length - 1] : l[0])(movers.map(he))} ${movers.length > 1 ? 'עשו' : 'עשה'} העברות` : 'אף אחד לא עשה העברה'}${Object.keys(chips).length ? `, ו${Object.keys(chips).map(id => `${he(+id)} הפעיל ${CHIPHE[chips[id]] || chips[id]}`).join(', ')}` : ''}.`,
+    gw[k].preview = { autoHead: 1, headline: auto.replace(/\bHaaland\b/g, 'האלנד'), dek: `לפני מחזור ${g}. ${movers.length ? `${(l => l.length > 1 ? l.slice(0, -1).join(', ') + ' ו' + l[l.length - 1] : l[0])(movers.map(he))} ${movers.length > 1 ? 'עשו' : 'עשה'} העברות` : 'אף אחד לא עשה העברה'}${Object.keys(chips).length ? `, ו${Object.keys(chips).map(id => `${he(+id)} הפעיל ${CHIPHE[chips[id]] || chips[id]}`).join(', ')}` : ''}.`,
       captains: Object.fromEntries(capTop), chips, transfers, hits, template, diffs, pairs, watch: [], jabs: [], eo };
     gw[k].kick = kickOf(g); gw[k].fdr = fdrOf(g);
     // finished: how the differentials did. In progress: a live snapshot (points so far)
@@ -184,7 +184,7 @@ function applyCurated(out, cur) {
   out.gw = out.gw || {};
   Object.entries(cur.gw || {}).forEach(([k, c]) => {
     const g = out.gw[k]; if (!g) return;
-    if (c.preview && g.preview) ['headline', 'dek', 'watch', 'jabs', 'prediction'].forEach(f => { if (c.preview[f] != null) g.preview[f] = c.preview[f]; });
+    if (c.preview && g.preview) { ['headline', 'dek', 'watch', 'jabs', 'prediction'].forEach(f => { if (c.preview[f] != null) g.preview[f] = c.preview[f]; }); if (c.preview.headline) delete g.preview.autoHead; }
     if (c.final && +k <= out.current) { const ck = (g.final && g.final.check) || null; g.final = { ...(g.final || {}), ...JSON.parse(JSON.stringify(c.final)) }; if (ck || c.final.check) g.final.check = { ...(ck || {}), ...(c.final.check || {}) }; }
   });
   return out;
