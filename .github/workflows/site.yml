@@ -45,6 +45,11 @@ jobs:
         if: steps.data.outputs.deploy == 'true'
         run: gzip -9c _site/data.json | base64 -w 50000 | sed "s/^/DATA64:/"
 
+      # nothing goes live unless the data is whole and adds up
+      - name: Validate data.json
+        if: steps.data.outputs.deploy == 'true'
+        run: node .github/validate.mjs _site/data.json
+
       # read-only: the official numbers of the current gameweek, for checking hand-written text
       - name: Gameweek check
         if: github.event_name != 'schedule'

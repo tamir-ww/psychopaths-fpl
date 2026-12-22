@@ -47,7 +47,7 @@ async function build(get, CUR, log = () => {}) {
       const top = [...(chip === 'bboost' ? pk : pk.filter(p => p.position <= 11))].sort((a, b) => pts(g, b.element) - pts(g, a.element))[0];
       const bb = chip === 'bboost' ? null : [...bench].sort((a, b) => pts(g, b.element) - pts(g, a.element))[0];
       const trs = T[id].filter(t => t.event === g).map(t => [nm(t.element_in), pts(g, t.element_in), nm(t.element_out), pts(g, t.element_out)]);
-      o.d.push({ chip, cap: [nm(capP.element), pts(g, capP.element), mins(g, capP.element) > 0 ? 1 : 0], vc: [nm(vcP.element), pts(g, vcP.element)], top: [nm(top.element), pts(g, top.element)], bb: bb ? [nm(bb.element), pts(g, bb.element)] : null, tr: trs, subs: (P.automatic_subs || []).map(s => [nm(s.element_in), nm(s.element_out)]) });
+      o.d.push({ chip, cap: [nm(capP.element), pts(g, capP.element), mins(g, capP.element) > 0 ? 1 : 0], vc: [nm(vcP.element), pts(g, vcP.element)], top: [nm(top.element), pts(g, top.element)], bb: bb ? [nm(bb.element), pts(g, bb.element)] : null, tr: trs, bn: bench.map(p => [nm(p.element), pts(g, p.element)]), subs: (P.automatic_subs || []).map(s => [nm(s.element_in), nm(s.element_out)]) });
       // regret
       const mult = chip === '3xc' ? 3 : 2, all = pk.map(p => ({ el: p.element, pos: EL[p.element] ? EL[p.element].element_type : 3, v: pts(g, p.element) }));
       let opt;
@@ -71,6 +71,12 @@ async function build(get, CUR, log = () => {}) {
       rows.push([t.event, nm(t.element_in), nm(t.element_out), ip, op, wc ? 1 : 0, wc ? 'wc' : '', lastG, n]);
     });
     rows.sort((a, b) => a[0] - b[0]); o.ledger = rows;
+    // sold: what each sold player made after he left, until bought back (wildcards and free hits excluded)
+    o.sold = T[id].filter(t => t.event <= G && !fh.has(t.event) && chipAt(id, t.event) !== 'wildcard').map(t => {
+      const back = T[id].filter(u => u.element_in === t.element_out && u.event > t.event).sort((a, b) => a.event - b.event)[0];
+      const end = back ? back.event - 1 : G; let s0 = 0, n = 0; for (let g = t.event; g <= end; g++) { s0 += pts(g, t.element_out); n++; }
+      return [nm(t.element_out), t.event, s0, n, back ? back.event : 0, nm(t.element_in)];
+    });
     const clean = rows.filter(r => !r[6]).map(r => ({ r, v: r[3] - r[4] }));
     const pick = f => { if (!clean.length) return null; const r = clean.reduce((a, b) => f(b.v, a.v) ? b : a).r; return [r[1], r[2], r[0], r[3] - r[4], r[7], r[8]]; };
     o.trBest = pick((a, b) => a > b); o.trWorst = pick((a, b) => a < b);
