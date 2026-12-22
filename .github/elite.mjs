@@ -32,7 +32,9 @@ const cur = bs.events.find(e => e.is_current);
 if (!cur) { console.log('top100: no gameweek in progress yet'); process.exit(0); }
 const G = cur.id, fin = !!(cur.finished && cur.data_checked);
 
-const need = S.back.G !== G || (fin && !S.back.fin) || !S.snaps[G];
+// a snapshot's squads were read at its deadline, before the points were in: read them again once that gameweek is final
+const staleSnap = () => Object.entries(S.snaps).flatMap(([g0, s]) => { const g = +g0; if (!(g < G || fin)) return []; return (s.ids || []).filter(e => { const x = S.sq[e] && S.sq[e][g]; return x === undefined || (x && !x.f); }).map(e => [e, g]); });
+const need = S.back.G !== G || (fin && !S.back.fin) || !S.snaps[G] || staleSnap().length > 0;
 let changed = false;
 if (need) {
   // the top 100 right now
@@ -45,6 +47,7 @@ if (need) {
     // squads: every gameweek we do not have yet, and this gameweek again until it is final
     const jobs = [];
     ids.forEach(e => { S.sq[e] ||= {}; for (let g = 1; g <= G; g++) { const x = S.sq[e][g]; if (x === undefined || (g === G && x && !x.f)) jobs.push([e, g]); } });
+    { const seen = new Set(jobs.map(j => j.join(':'))); staleSnap().forEach(j => { S.sq[j[0]] ||= {}; if (!seen.has(j.join(':'))) { seen.add(j.join(':')); jobs.push(j); } }); }
     await pool(jobs, 6, async ([e, g]) => {
       const pk = await get(`entry/${e}/event/${g}/picks/`);
       if (!pk) return;
