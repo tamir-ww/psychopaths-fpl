@@ -1012,7 +1012,7 @@ function extraSections(g){
     let predH='';const PRD=predOf(g);if(PRD){const pv=ms.map(m=>md(m.id).pts[i]),hi=Math.max(...pv),lo=Math.min(...pv),K=ms.filter(m=>md(m.id).pts[i]===hi).map(m=>m.id),F=ms.filter(m=>md(m.id).pts[i]===lo).map(m=>m.id),ok1=K.includes(PRD.king),ok2=F.includes(PRD.flop);
       let hit=0,tot=0;Object.keys(D.gw).forEach(k=>{const q=predOf(+k);if(!q||+k>D.current)return;const kk=+k-1,v=ms.map(m=>md(m.id).pts[kk]);tot+=2;if(ms.filter(m=>md(m.id).pts[kk]===Math.max(...v)).some(m=>m.id===q.king))hit++;if(ms.filter(m=>md(m.id).pts[kk]===Math.min(...v)).some(m=>m.id===q.flop))hit++;});
       predH=`<div class="mk" style="margin-bottom:16px"><span>מלך: חזינו ${esc(he(PRD.king))}, יצא ${esc(K.map(he).join(', '))} <b>${ok1?'צדקנו':'פספסנו'}</b></span><span>תחתית: חזינו ${esc(he(PRD.flop))}, יצא ${esc(F.map(he).join(', '))} <b>${ok2?'צדקנו':'פספסנו'}</b></span><span>מאזן התחזיות העונה: <b>${hit}/${tot}</b></span></div>`;}
-    h+=sec('check','הפתיחה מול התוצאה',`${predH}${pvPredCheck(g)}${CK&&CK.note?`<p class="lede2">${esc(CK.note)}</p>`:''}<div class="chk"><div><h3 class="kar" style="font-size:20px;margin-bottom:10px">הימורי הקפטן</h3>${capH}<h3 class="kar" style="font-size:20px;margin:18px 0 6px">הכי דומים</h3>${pr('similar')}<h3 class="kar" style="font-size:20px;margin:18px 0 6px">הכי שונים</h3>${pr('different')}</div>
+    h+=sec('check','מה חזינו ומה יצא',`${predH}${pvPredCheck(g)}${CK&&CK.note?`<p class="lede2">${esc(CK.note)}</p>`:''}<div class="chk"><div><h3 class="kar" style="font-size:20px;margin-bottom:10px">הימורי הקפטן</h3>${capH}<h3 class="kar" style="font-size:20px;margin:18px 0 6px">הכי דומים</h3>${pr('similar')}<h3 class="kar" style="font-size:20px;margin:18px 0 6px">הכי שונים</h3>${pr('different')}</div>
       <div>${difH?`<h3 class="kar" style="font-size:20px;margin-bottom:6px">הדיפרנשלים: כמה עשו</h3>${difH}${perH}`:'<p class="note">התוצאות של הדיפרנשלים יתווספו עם סיכום הסיום.</p>'}</div></div>`);
   }
   /* rivalry + head to head */
@@ -1056,7 +1056,7 @@ function foldify(TT='עוד מהמחזור',closed=false){
   if(!items.length)return;
   items.sort((x,y)=>x.sect.compareDocumentPosition(y.sect)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
   if(items.every(it=>it.id.startsWith('pre-'))){const fi=id=>FOLDS.findIndex(f=>f[0]===id);items.sort((x,y)=>fi(x.id)-fi(y.id));}
-  const SHORT={'f-made':'שחקנים וקפטנים','top-cap':'הקפטנים','top-chip':"הצ'יפים",'notes':'מה ההיסטוריה מספרת','records':'שיאים','fx-rank':'הלוח הכי קל','fx-teams':'כל הקבוצות','c-str':'כוח הקבוצות','pre-uniq':'רק אצלו','f-table':'הטבלה המלאה','pv-caps':'הקפטנים','pv-table':'הטבלה','moves':'מה כל אחד עשה','pred':'התחזית','pv-lu':'ההרכבים של כולם','watch':'למה לצפות',need:'מה צריך כדי לחזור','pre-pricef':'מחירים','pre-chips':"צ'יפים",'pre-fx':'משחקי המחזור','pre-rate':'דירוג הסגלים','pre-st':'מה על הכף',gwaw:'פרסי המחזור',odds:'סיכויים',check:'הפתיחה מול התוצאה',bets:'ההימורים',h2h:'יריבויות',form:'כושר ורצפים',caps:'קפטנים',hof:'היכל התהילה וההשפלה',month:"החודש והצ'יפים",regret:'מדד ההחלטות',acc:'דיוק הצפי',hall:'כתרים ותחתיות','awards-h':'פרסי העונה'};
+  const SHORT={'f-made':'שחקנים וקפטנים','top-cap':'הקפטנים','top-chip':"הצ'יפים",'notes':'מה ההיסטוריה מספרת','records':'שיאים','fx-rank':'הלוח הכי קל','fx-teams':'כל הקבוצות','c-str':'כוח הקבוצות','pre-uniq':'רק אצלו','f-table':'הטבלה המלאה','pv-caps':'הקפטנים','pv-table':'הטבלה','moves':'מה כל אחד עשה','pred':'התחזית','pv-lu':'ההרכבים של כולם','watch':'למה לצפות',need:'מה צריך כדי לחזור','pre-pricef':'מחירים','pre-chips':"צ'יפים",'pre-fx':'משחקי המחזור','pre-rate':'דירוג הסגלים','pre-st':'מה על הכף',gwaw:'פרסי המחזור',odds:'סיכויים',check:'מה חזינו ומה יצא',bets:'ההימורים',h2h:'יריבויות',form:'כושר ורצפים',caps:'קפטנים',hof:'היכל התהילה וההשפלה',month:"החודש והצ'יפים",regret:'מדד ההחלטות',acc:'דיוק הצפי',hall:'כתרים ותחתיות','awards-h':'פרסי העונה'};
   const tabsSec=document.createElement('section');tabsSec.className='band tabsec';tabsSec.style.paddingTop='0';
   tabsSec.innerHTML=`<div class="in"><h2 class="sec">${esc(TT)}</h2><div class="tabs" role="tablist" aria-label="${esc(TT)}">${items.map((it,k)=>`<button type="button" role="tab" id="t-${it.id}" aria-controls="p-${it.id}" aria-selected="false" tabindex="-1">${esc(SHORT[it.id]||it.title)}</button>`).join('')}</div><div class="tpanels"></div></div>`;
   const panels=tabsSec.querySelector('.tpanels');
@@ -1301,7 +1301,7 @@ function oddsSection(g){
   const rows=[...now].sort((a,b)=>b.w-a.w||a.l-b.l).map(x=>{const p=pv(x.m.id),dw=p?Math.round(x.w*100)-Math.round(p.w*100):0;
     return `<div class="od"><a class="nm" href="#coach-${x.m.slug}">${esc(x.m.he)}</a><div class="obar"><i class="w" style="width:${(x.w*100).toFixed(1)}%"></i></div><b>${pctH(x.w)}</b><span class="ch">${p&&dw?`<bdi dir="ltr">${dw>0?'▲':'▼'}${Math.abs(dw)}</bdi>`:''}</span><div class="obar"><i class="l" style="width:${(x.l*100).toFixed(1)}%"></i></div><b class="lb">${pctH(x.l)}</b></div>`;}).join('');
   const fav=[...now].sort((a,b)=>b.w-a.w)[0],dang=[...now].sort((a,b)=>b.l-a.l)[0];
-  return sec('odds','סיכויי אליפות ותחתית',`<p class="lede2">${esc(`${fav.m.he} פייבוריט עם ${pct(fav.w)} לזכות באליפות. ${dang.m.he} בסכנה הכי גדולה, עם ${pct(dang.l)} לסיים אחרון.`)}</p>
+  return sec('odds','סיכויי אליפות ותחתית',`<p class="lede2">${esc(`${fav.m.he} פייבוריט עם ${pct(fav.w)} לזכות באליפות. ${dang.m.he} בסכנה הכי גדולה, עם ${pct(dang.l)} לסיים אחרון. מתחיל להריח רע.`)}</p>
    <div class="odh"><span></span><span class="oh2">אליפות</span><span></span><span class="oh2">אחרון</span><span></span></div>${rows}
    ${oddsChart(g)}
    <p class="note">סימולציה של 20,000 המשכים לעונה. לכל מאמן יש "רמה": כמה נקודות למחזור הוא עושה מעל או מתחת לממוצע הליגה. הרמה נשענת על העונה הזו (בלי מחזורי צ'יפים), אבל ${g} מחזורים הם מעט מדי כדי להאמין להם לגמרי, אז היא נמשכת גם לעבר העונות הקודמות שלו ולעבר הממוצע. בכל עונה מדומה הרמה עצמה זזה קצת (אף אחד לא באמת יודע אותה), ועל כל מחזור יש מזל של בערך ${Math.round(oddsSkill(g)[0].sig)} נקודות לכאן או לכאן, שזה גודל התנודות האמיתי בליגה. צ'יפים שנשארו מוסיפים נקודות: בנץ' בוסט לפי ממוצע הספסל של המאמן, טריפל קפטן לפי ממוצע הקפטן שלו, כולל הסט השני (מחזורים 20 עד 38). וויילדקארד, פרי היט ולוח המשחקים לא נכנסים. החצים: שינוי מהמחזור הקודם, בנקודות אחוז.</p>`);
@@ -1777,7 +1777,7 @@ function preDuels(g,M,oP){const T=m=>md(m.id).tot[D.current-1],X=m=>(M.xp.find(z
   return sec('pre-duel','הקרבות בטבלה: איפה הם שונים',`<p class="lede2">${esc('השחקנים המשותפים מבטלים זה את זה. מה שיכריע בין שכנים בטבלה הוא מה שיש רק לאחד מהם, והקפטן. לפי ההרכבים של המחזור הקודם, לפני העברות.')}</p><div class="dqs">${meFirst.slice(0,2).map(card).join('')}</div>${meFirst.length>2?`<details class="fold inner"><summary><span class="ft">${esc(meFirst.length-2===1?'עוד קרב אחד':`עוד ${meFirst.length-2} קרבות`)}</span><span class="chev" aria-hidden="true"></span></summary><div class="dqs">${meFirst.slice(2).map(card).join('')}</div></details>`:''}`);}
 function renderPre(g){const M=preModel(g),ms=MG(),dl=D.next.deadline,c0=M.caps[0],x0=M.xp[0],xl=M.xp[M.xp.length-1],ni=M.inj.length,url=location.href.split('#')[0];
   const head=`הדדליין ${dlFmt(dl)}`;
-  const dek=`${preLeft()}. ${ni?`${ni>1?`${ni} שחקנים בסגלים של הליגה בסימן שאלה`:'שחקן אחד בסגלים של הליגה בסימן שאלה'}${M.inj[0]?`${ni>1?', הבולט':''}: ${M.inj[0].name} (${flagOf(M.inj[0]).pct}% לשחק, ${M.inj[0].own.length===MG().length?'אצל כולם':'אצל '+andJ(M.inj[0].own.map(m=>m.he))})`:''}.`:'אין פצועים בסגלים של הליגה.'} הקפטן הכי חזק לפי התחזית: ${HEn(c0.name)}. עם הסגלים של היום, ל${x0.m.he} התחזית הכי גבוהה ול${xl.m.he} הכי נמוכה.`;
+  const dek=`${preLeft()}. ${ni?`${ni>1?`${ni} שחקנים בסגלים של הליגה בסימן שאלה`:'שחקן אחד בסגלים של הליגה בסימן שאלה'}${M.inj[0]?`${ni>1?', הבולט':''}: ${M.inj[0].name} (${flagOf(M.inj[0]).pct}% לשחק, ${M.inj[0].own.length===MG().length?'אצל כולם':'אצל '+andJ(M.inj[0].own.map(m=>m.he))})`:''}.`:'אין פצועים בסגלים של הליגה.'} הקפטן הכי חזק לפי התחזית: ${HEn(c0.name)}. עם הסגלים של היום ${x0.m.he} הכי חזק על הנייר, ו${xl.m.he} הכי חלש. יש עוד זמן לתקן.`;
   const snapAt=DV==='snap'?new Date(D0.preSnap.at):null;
   /* one coach before the deadline, opened from the short table: what to do and what to watch */
   const oP=orderAt(D.current),lead0=md(oP[0].id).tot[D.current-1],xpOf=m=>(M.xp.find(z=>z.m.id===m.id)||{}).xp||0,xs=M.xp.map(z=>z.xp),xhi=Math.max(...xs),xlo=Math.min(...xs);
@@ -3092,53 +3092,53 @@ function numFacts(g){const i=g-1,ms=MG(),N=ms.length,Fx=finalFacts(g),G=D.gw[g]|
   const nm=m=>m.he,names=a=>andJ(a.map(nm));
   /* captains */
   const caps=Fx.caps;if(caps.length>1){const best=[...caps].sort((a,b)=>b.pts-a.pts)[0],big=caps[0];
-    if(best!==big&&best.pts>=big.pts+8)add(80+best.pts-big.pts,best.pts,`${best.name} עם הסרט`,`${names(best.who)}${big.who.length>=2?` · ${big.who.length} שמו על ${big.name} וקיבלו ${big.pts}`:''}`,'g','cap:'+best.name);
-    else if(big.who.length>=Math.ceil(N/2)&&big.pts<=6&&best.pts>big.pts)add(64,big.pts,`${big.name} עם הסרט, אצל ${big.who.length}`,`${names(best.who)} ${plV(best.who.length,'הלך','הלכו')} על ${best.name}: ${best.pts}`,'b','cap:'+big.name);}
+    if(best!==big&&best.pts>=big.pts+8)add(80+best.pts-big.pts,best.pts,`${best.name} עם הסרט, איזה מכה`,`${names(best.who)}${big.who.length>=2?` · ${big.who.length} הלכו על ${big.name} והסתפקו ב־${big.pts}`:''}`,'g','cap:'+best.name);
+    else if(big.who.length>=Math.ceil(N/2)&&big.pts<=6&&best.pts>big.pts)add(64,big.pts,`${big.name} עם הסרט אצל ${big.who.length}, ויצא פלופ`,`${names(best.who)} ${plV(best.who.length,'הלך','הלכו')} על ${best.name} וקיבל${best.who.length>1?'ו':''} ${best.pts}`,'b','cap:'+big.name);}
   /* transfers */
   const trs=ms.flatMap(m=>((md(m.id).d[i]||{}).tr||[]).map(t=>({m,t,v:t[1]-t[3]})));const used=new Set();
   const grp=(L,f)=>{const o={};L.forEach(z=>{const k=f(z);(o[k]=o[k]||[]).push(z);});return Object.values(o);};
   grp(trs.filter(z=>z.t[3]>=8&&z.v<=-5),z=>z.t[2]).sort((a,b)=>b[0].t[3]-a[0].t[3]).slice(0,1).forEach(L=>{const z=L[0],who=[...new Set(L.map(y=>y.m))];used.add(z.t[2]);
-    add(66+z.t[3],z.t[3],`${z.t[2]}, אחרי ש${names(who)} ${plV(who.length,'מכר','מכרו')} אותו`,who.length===1?`במקומו: ${z.t[0]} (${z.t[1]})`:'','b',z.t[2]);});
+    add(66+z.t[3],z.t[3],`${z.t[2]} התפוצץ שבוע אחרי ש${names(who)} ${plV(who.length,'זרק','זרקו')} אותו`,who.length===1?`במקומו: ${z.t[0]} (${z.t[1]}). אאוץ'`:'אאוץ\'','b',z.t[2]);});
   {const tv=trs.filter(z=>!['wildcard','freehit'].includes((md(z.m.id).d[i]||{}).chip));
     const one=(v,lab,tone,key)=>{const L=tv.filter(z=>z.v===v),pairs=[...new Set(L.map(z=>`${z.t[0]} (${z.t[1]}) במקום ${z.t[2]} (${z.t[3]})`))],who=[...new Set(L.map(z=>z.m))];
       add(50+Math.abs(v),v>0?`+${v}`:`−${-v}`,`${names(who)}: ${pairs.join(' · ')}`,lab,tone,key);};
     if(tv.length){const mx=Math.max(...tv.map(z=>z.v)),mn=Math.min(...tv.map(z=>z.v));
-      if(mx>=3)one(mx,'ההעברה של המחזור','g','trbest');if(mn<=-3&&mn!==mx&&!tv.filter(z=>z.v===mn).some(z=>used.has(z.t[2])))one(mn,'ההעברה הכי גרועה','b','trworst');}}
+      if(mx>=3)one(mx,'ההעברה של המחזור. נכנס ופגע','g','trbest');if(mn<=-3&&mn!==mx&&!tv.filter(z=>z.v===mn).some(z=>used.has(z.t[2])))one(mn,'ההעברה הכי עקומה של המחזור','b','trworst');}}
   /* seller's remorse: what a sold player has made since he left (only on the latest gameweek, where the data runs to) */
   if(g===D.current){const S=ms.flatMap(m=>(md(m.id).sold||[]).filter(r=>!r[4]&&r[1]<=g).map(r=>({m,r})));if(S.length){const mx=Math.max(...S.map(z=>z.r[2]));
     if(mx>=25){const W=S.filter(z=>z.r[2]===mx),byP={};W.forEach(z=>(byP[z.r[0]]=byP[z.r[0]]||[]).push(z));
       Object.entries(byP).slice(0,1).forEach(([pn,L])=>{const who=[...new Set(L.map(z=>z.m))],r=L[0].r;
-        add(61,mx,`נקודות של ${pn} מאז ש${names(who)} ${plV(who.length,'מכר','מכרו')} אותו`,who.length===1?`מכר אותו במחזור ${r[1]} וקנה את ${r[5]}`:`נמכר במחזור ${andJ([...new Set(L.map(z=>z.r[1]))])}`,'b','remorse');});}}}
+        add(61,mx,`נקודות שעשה ${pn} מאז ש${names(who)} ${plV(who.length,'זרק','זרקו')} אותו`,who.length===1?`זרק אותו במחזור ${r[1]} בשביל ${r[5]}. מתגעגע?`:`נמכר במחזור ${andJ([...new Set(L.map(z=>z.r[1]))])}`,'b','remorse');});}}}
   /* the bench (bench boost excluded) */
   {const B=ms.filter(m=>(md(m.id).d[i]||{}).chip!=='bboost').map(m=>({m,v:md(m.id).bench[i]||0})),mx=B.length?Math.max(...B.map(z=>z.v)):0;
     if(mx>=12){const W=B.filter(z=>z.v===mx),bn=W.length===1?((md(W[0].m.id).d[i]||{}).bn||[]).filter(b=>b[1]>0).sort((a,b)=>b[1]-a[1]):[];
-      add(50+mx/2,mx,`נקודות על הספסל של ${names(W.map(z=>z.m))}`,bn.length?bn.map(b=>`${b[0]} ${b[1]}`).join(', '):'הכי הרבה בליגה','b','bench');}}
+      add(50+mx/2,mx,`נקודות ש${names(W.map(z=>z.m))} ${plV(W.length,'שכח','שכחו')} על הספסל`,bn.length?bn.map(b=>`${b[0]} ${b[1]}`).join(', '):'הכי הרבה בליגה','b','bench');}}
   /* players: left on the bench, or owned by one coach only */
   pl.filter(p=>p.pts>=7).forEach(p=>{const bn=ms.filter(m=>p.inSq[m.id]&&!(p.mult[m.id]>0));if(bn.length)add(52+p.pts+3*bn.length,p.pts,`${p.name} על הספסל`,`אצל ${names(bn)}`,'b',p.name);});
   {const lone=pl.map(p=>({p,st:ms.filter(m=>p.mult[m.id]>0),ow:ms.filter(m=>p.inSq[m.id])})).filter(z=>z.st.length===1);
     const v=z=>z.p.pts*(z.p.mult[z.st[0].id]||1),mx=lone.length?Math.max(...lone.map(v)):0;
-    if(mx>=8)lone.filter(z=>v(z)===mx).slice(0,2).forEach(z=>{const bn=z.ow.filter(m=>m!==z.st[0]);add(58+mx,mx,`${z.p.name}, ההימור הבודד של ${nm(z.st[0])}`,z.p.mult[z.st[0].id]>=2?'רק אצלו בהרכב, ועם הסרט':bn.length?`רק אצלו בהרכב · ${names(bn)} ${plV(bn.length,'השאיר','השאירו')} אותו על הספסל`:'אף אחד אחר בליגה לא מחזיק בו','g',z.p.name);});
+    if(mx>=8)lone.filter(z=>v(z)===mx).slice(0,2).forEach(z=>{const bn=z.ow.filter(m=>m!==z.st[0]);add(58+mx,mx,`${z.p.name}, ההימור הבודד של ${nm(z.st[0])}`,z.p.mult[z.st[0].id]>=2?'רק אצלו בהרכב, ועוד עם הסרט. גדול':bn.length?`רק אצלו בהרכב · ${names(bn)} ${plV(bn.length,'השאיר','השאירו')} אותו על הספסל. ביי`:'אף אחד אחר בליגה לא נגע בו. יצא גדול','g',z.p.name);});
     const bad=lone.filter(z=>z.p.pts<=2&&z.p.sel>=5);if(bad.length){const mn=Math.min(...bad.map(z=>z.p.pts)),B=bad.filter(z=>z.p.pts===mn).sort((a,b)=>b.p.sel-a.p.sel),W=B.filter(z=>z.p.sel===B[0].p.sel);
-      add(47,mn,W.map(z=>`${z.p.name}, ההימור הבודד של ${nm(z.st[0])}`).join(' · '),W.length===1?'רק אצלו בהרכב, ולא השתלם':'רק אצלם בהרכב, ולא השתלם','b','lonebad');}}
+      add(47,mn,W.map(z=>`${z.p.name}, ההימור הבודד של ${nm(z.st[0])}`).join(' · '),W.length===1?'רק אצלו בהרכב, ולא ממש השתלם':'רק אצלם בהרכב, ולא ממש השתלם','b','lonebad');}}
   /* the perfect lineup */
-  {const lr=ms.map(m=>({m,v:md(m.id).lr?md(m.id).lr[i]:0})),mx=Math.max(...lr.map(z=>z.v));if(mx>=14){const W=lr.filter(z=>z.v===mx).map(z=>z.m);add(44+mx/2,mx,`נקודות ש${names(W)} ${plV(W.length,'השאיר','השאירו')} בחוץ`,'מול ההרכב והקפטן הכי טובים שהיה אפשר מהסגל','b','lr');}}
+  {const lr=ms.map(m=>({m,v:md(m.id).lr?md(m.id).lr[i]:0})),mx=Math.max(...lr.map(z=>z.v));if(mx>=14){const W=lr.filter(z=>z.v===mx).map(z=>z.m);add(44+mx/2,mx,`נקודות ש${names(W)} ${plV(W.length,'השאיר','השאירו')} בחוץ`,'עם ההרכב והקפטן הנכונים מאותו סגל. חבל','b','lr');}}
   /* world rank */
   if(i>0){const dr=ms.map(m=>({m,v:md(m.id).orank[i-1]-md(m.id).orank[i]})).sort((a,b)=>b.v-a.v),fm=v=>v>=1e6?`${(v/1e6).toFixed(1)}M`:`${Math.round(v/1e3)}K`;
-    const or=m=>md(m.id).orank;if(dr[0].v>=250000)add(46,`▲${fm(dr[0].v)}`,`${nm(dr[0].m)} טיפס הכי הרבה בדירוג העולמי`,`ממקום ${kr(or(dr[0].m)[i-1])} למקום ${kr(or(dr[0].m)[i])}`,'g','rk+');const lw=dr[dr.length-1];if(lw.v<=-250000)add(45,`▼${fm(-lw.v)}`,`${nm(lw.m)} צנח הכי הרבה בדירוג העולמי`,`ממקום ${kr(or(lw.m)[i-1])} למקום ${kr(or(lw.m)[i])}`,'b','rk-');}
+    const or=m=>md(m.id).orank;if(dr[0].v>=250000)add(46,`▲${fm(dr[0].v)}`,`${nm(dr[0].m)} טס בדירוג העולמי`,`ממקום ${kr(or(dr[0].m)[i-1])} למקום ${kr(or(dr[0].m)[i])}`,'g','rk+');const lw=dr[dr.length-1];if(lw.v<=-250000)add(45,`▼${fm(-lw.v)}`,`${nm(lw.m)} צנח בדירוג העולמי`,`ממקום ${kr(or(lw.m)[i-1])} למקום ${kr(or(lw.m)[i])}`,'b','rk-');}
   /* the best 100 in the world */
   if(typeof TOP!=='undefined'&&TOP&&TOP.back&&TOP.back[g]&&(g<TOP.G||TOP.fin)&&((TOP.snap[g]||TOP.back[g]).avg!=null)){const ta=(TOP.snap[g]||TOP.back[g]).avg,beat=ms.filter(m=>md(m.id).pts[i]>ta);
-    add(57,ta,'הממוצע של 100 הטובים בעולם במחזור',beat.length?`${beat.length===N?'כל הליגה':names(beat)} ${plV(beat.length,'עשה','עשו')} יותר`:'אף אחד מאיתנו לא הגיע לזה','n','top100');}
+    add(57,ta,'הממוצע של 100 הטובים בעולם במחזור',beat.length?`${beat.length===N?'כל הליגה':names(beat)} ${plV(beat.length,'עקף','עקפו')} אותם. מכבדים`:'אף אחד מאיתנו לא התקרב. נו באמת','n','top100');}
   /* the table */
   const o=orderAt(g),rk=(m,k)=>orderAt(k).findIndex(z=>z.id==m.id)+1,run=fn=>{let n=0;for(let k=g;k>=1&&fn(k);k--)n++;return n;},ids=k=>orderAt(k).map(m=>m.id).join(',');
-  {let n=0;for(let k=g;k>=2&&ids(k)===ids(k-1);k--)n++;if(n>=3)add(50+n,n,'מחזורים ברצף באותו סדר בטבלה','','n','frozen');}
-  if(g>1){const op=orderAt(g-1),T0=md(op[0].id).tot[i-1]-md(op[1].id).tot[i-1],T1=md(o[0].id).tot[i]-md(o[1].id).tot[i];if(Math.abs(T1-T0)>=8||o[0].id!==op[0].id)add(o[0].id!==op[0].id?78:56,T1,o[0].id!==op[0].id?`הפער של ${nm(o[0])}, הראשון החדש, על ${nm(o[1])}`:`הפער של ${nm(o[0])} בראש, על ${nm(o[1])}`,`לפני המחזור ${nm(op[0])} הוביל ב־${T0}`,'n','gap');}
-  {const n=run(k=>rk(o[0],k)===1);if(n>=5)add(42+n,n,`מחזורים ברצף ש${nm(o[0])} ראשון`,'','n','lead');}
-  {const lm=o[N-1],n=run(k=>rk(lm,k)===N);if(n>=5)add(40+n,n,`מחזורים ברצף ש${nm(lm)} אחרון`,'','b','last');}
+  {let n=0;for(let k=g;k>=2&&ids(k)===ids(k-1);k--)n++;if(n>=3)add(50+n,n,'מחזורים ברצף שהטבלה לא זזה','בטון','n','frozen');}
+  if(g>1){const op=orderAt(g-1),T0=md(op[0].id).tot[i-1]-md(op[1].id).tot[i-1],T1=md(o[0].id).tot[i]-md(o[1].id).tot[i];if(Math.abs(T1-T0)>=8||o[0].id!==op[0].id)add(o[0].id!==op[0].id?78:56,T1,o[0].id!==op[0].id?`הפער של ${nm(o[0])}, הראשון החדש, על ${nm(o[1])}`:`הפער של ${nm(o[0])} בראש, על ${nm(o[1])}`,`לפני המחזור ${nm(op[0])} הוביל ב־${T0}${o[0].id!==op[0].id?'. תהפוכות':''}`,'n','gap');}
+  {const n=run(k=>rk(o[0],k)===1);if(n>=5)add(42+n,n,`מחזורים ברצף ש${nm(o[0])} בראש`,'מישהו יעצור אותו?','n','lead');}
+  {const lm=o[N-1],n=run(k=>rk(lm,k)===N);if(n>=5)add(40+n,n,`מחזורים ברצף ש${nm(lm)} מחזיק את התחתית`,'מישהו יזרוק לו חבל?','b','last');}
   {const sp=k=>{const v=ms.map(m=>md(m.id).pts[k]);return Math.max(...v)-Math.min(...v);},all=Array.from({length:g},(_,k)=>sp(k)),cur=sp(i);
-    if(g>=4&&cur<=Math.min(...all))add(66,cur,'נקודות בין הראשון לאחרון במחזור','המחזור הכי צמוד העונה','n','spread');else if(g>=4&&cur>=Math.max(...all))add(62,cur,'נקודות בין הראשון לאחרון במחזור','הפער הכי גדול העונה','n','spread');}
-  {const la=Fx.lAvg,wa=Fx.wAvg;if(wa!=null&&Math.abs(la-wa)>=10)add(40,la.toFixed(1),'הממוצע של הליגה במחזור',`העולם: ${wa}`,la>wa?'g':'b','world');}
+    if(g>=4&&cur<=Math.min(...all))add(66,cur,'נקודות בין הראשון לאחרון במחזור','המחזור הכי צמוד העונה. כולם העתיקו מכולם','n','spread');else if(g>=4&&cur>=Math.max(...all))add(62,cur,'נקודות בין הראשון לאחרון במחזור','הפער הכי פרוע העונה','n','spread');}
+  {const la=Fx.lAvg,wa=Fx.wAvg;if(wa!=null&&Math.abs(la-wa)>=10)add(40,la.toFixed(1),'הממוצע של הליגה במחזור',`העולם: ${wa}. ${la>wa?'ליגה של תותחים':'לא המחזור שלנו'}`,la>wa?'g':'b','world');}
   /* the bench card already names its players */
-  {const bc=C.find(z=>z.key==='bench');if(bc){const tl=bc.t.replace('נקודות על הספסל של ','');for(let k=C.length-1;k>=0;k--)if(C[k].t.endsWith(' על הספסל')&&C[k].s===`אצל ${tl}`)C.splice(k,1);}}
+  {const bc=C.find(z=>z.key==='bench');if(bc){const tl=bc.t.replace(/^נקודות ש/,'').replace(/ (שכח|שכחו) על הספסל$/,'');for(let k=C.length-1;k>=0;k--)if(C[k].t.endsWith(' על הספסל')&&C[k].s===`אצל ${tl}`)C.splice(k,1);}}
   const seen=new Set();return C.sort((a,b)=>b.w-a.w).filter(z=>{if(seen.has(z.key))return false;seen.add(z.key);return true;});}
 const HEn=s=>String(s).replace(/\bHaaland\b/g,'האלנד');
 /* hand-written cards win (final.poster.cards: [[number, what, who, tone]]); otherwise the computed ones */
@@ -3213,31 +3213,31 @@ function posterFinalCard(g){
 function openNum(g){const P=D.gw[g].preview,E=eoModel(g),ms=MG(),N=ms.length,C=[],b=g-1,heI=id=>(ms.find(m=>String(m.id)===String(id))||{}).he||'';
   if(!E)return C;
   const caps=[...E.caps].sort((a,c)=>c.cap.length-a.cap.length);
-  if(caps.length===1)C.push({k:'cap',n:`${N}/${N}`,t:`כולם על ${HEn(caps[0].name)} עם הסרט`,s:'הסרט לא יזיז אף נקודה בטבלה',tone:'n'});
+  if(caps.length===1)C.push({k:'cap',n:`${N}/${N}`,t:`כולם על ${HEn(caps[0].name)} עם הסרט`,s:'אפס אומץ, אפס סיכון. הסרט לא יזיז כלום',tone:'n'});
   else if(caps.length){const top=caps[0];C.push({k:'cap',n:`${top.cap.length}/${N}`,t:`${HEn(top.name)} עם הסרט אצל ${top.cap.length===N-1?'כולם חוץ מאחד':top.cap.length}`,s:caps.slice(1).map(c=>`${andJ(c.cap.map(m=>m.he))} על ${HEn(c.name)}`).join(' · '),tone:'g'});}
   const CH={bboost:'BB','3xc':'TC',freehit:'FH',wildcard:'WC'};
   Object.entries(P.chips||{}).forEach(([id,c])=>{const cp=caps.find(z=>z.cap.some(m=>String(m.id)===String(id)));
-    C.push({k:'chip',n:CH[c]||c,t:`${heI(id)} הפעיל ${CHIP[c]||c}`,s:{bboost:'כל 15 השחקנים שלו סופרים השבוע','3xc':cp?`${HEn(cp.name)} סופר לו פי 3`:'הקפטן שלו סופר פי 3',freehit:'סגל לשבוע אחד, ואז הכל חוזר',wildcard:'סגל חדש, מאפס'}[c]||'',tone:'g'});});
-  Object.entries(P.hits||{}).forEach(([id,h])=>C.push({k:'hit',n:`−${h}`,t:`${heI(id)} לקח מינוס ${h}`,s:'שילם בנקודות כדי לעשות עוד העברות',tone:'b'}));
+    C.push({k:'chip',n:CH[c]||c,t:`${heI(id)} שלף ${CHIP[c]||c}`,s:{bboost:'כל ה־15 סופרים. הכל או כלום','3xc':cp?`${HEn(cp.name)} סופר לו פי 3. מהמר בגדול`:'הקפטן שלו סופר פי 3. מהמר בגדול',freehit:'סגל לשבוע אחד, ואז הכל חוזר',wildcard:'סגל חדש, דף חדש'}[c]||'',tone:'g'});});
+  Object.entries(P.hits||{}).forEach(([id,h])=>C.push({k:'hit',n:`−${h}`,t:`${heI(id)} לקח מינוס ${h}`,s:'שילם כדי לעשות עוד העברות. שיהיה שווה',tone:'b'}));
   try{const X=pvXp(g);if(X&&X.length>2){const r=z=>Math.round(z.xp),hi=X.filter(z=>r(z)===r(X[0])),lo=X.filter(z=>r(z)===r(X[X.length-1])),nx=X.filter(z=>!hi.includes(z)),n2=nx.length?nx.filter(z=>r(z)===r(nx[0])):[];
-    C.push({k:'pred',n:String(r(X[0])),t:`התחזית: ${andJ(hi.map(z=>z.m.he))} ${plV(hi.length,'מלך','מלכי')} המחזור`,s:`${n2.length?`אחריו ${andJ(n2.map(z=>z.m.he))} עם ${r(n2[0])}. `:''}אחרון לפי המודל: ${andJ(lo.map(z=>z.m.he))} (${r(lo[0])})`,tone:'n'});}}catch(e){}
+    C.push({k:'pred',n:String(r(X[0])),t:`התחזית: ${andJ(hi.map(z=>z.m.he))} ${plV(hi.length,'מלך','מלכי')} המחזור`,s:`${n2.length?`אחריו ${andJ(n2.map(z=>z.m.he))} עם ${r(n2[0])}. `:''}בתחתית לפי המודל: ${andJ(lo.map(z=>z.m.he))} (${r(lo[0])}). סורי`,tone:'n'});}}catch(e){}
   if(b>0){const o=orderAt(b),H=h2hAt(b),adj=[];for(let k=0;k<o.length-1;k++)adj.push([o[k],o[k+1],md(o[k].id).tot[b-1]-md(o[k+1].id).tot[b-1],k+1]);
     const mn=Math.min(...adj.map(a=>a[2])),A=adj.filter(a=>a[2]===mn);if(A.length===1){const [ra,rb,gap,pos]=A[0],rec=H[ra.id][rb.id];
       C.push({k:'duel',n:String(gap),t:`${ra.he} מול ${rb.he} על מקום ${pos}`,s:`${gap?`${gap===1?'נקודה אחת':gap+' נקודות'} ביניהם`:'תיקו'}. בראש בראש: ${ra.he} ${rec[0]}, ${rb.he} ${rec[1]}`,tone:'g'});}}
   {const six=E.pl.filter(p=>p.st.length===N-1).sort((a,c)=>c.sel-a.sel).slice(0,2);if(six.length){const miss=p=>ms.find(m=>!p.st.some(z=>z.id===m.id));
     const solo=new Set(six.map(p=>miss(p).he)).size===1;
-    C.push({k:'six',n:`${N-1}/${N}`,t:six.length===1?`${six[0].name} אצל כולם חוץ מ${miss(six[0]).he}`:solo?`${six.map(p=>p.name).join(' ו־')} אצל כולם חוץ מ${miss(six[0]).he}`:six.map(p=>`${p.name} בלי ${miss(p).he}`).join(', '),s:six.length===1?'כל נקודה שלו היא מינוס רק לו':solo?'כל נקודה שלהם היא מינוס רק לו':'כל נקודה שלהם היא מינוס רק למי שבלעדיהם',tone:'b'});}}
+    C.push({k:'six',n:`${N-1}/${N}`,t:six.length===1?`${six[0].name} אצל כולם חוץ מ${miss(six[0]).he}`:solo?`${six.map(p=>p.name).join(' ו־')} אצל כולם חוץ מ${miss(six[0]).he}`:six.map(p=>`${p.name} בלי ${miss(p).he}`).join(', '),s:six.length===1?'כל נקודה שלו כואבת רק לו':solo?'כל נקודה שלהם כואבת רק לו':'כל נקודה שלהם כואבת רק למי שבלעדיהם',tone:'b'});}}
   if(P.diffs&&P.diffs.length){const lo=Math.min(...P.diffs.map(d=>d[6])),W=P.diffs.filter(d=>d[6]===lo);
-    C.push({k:'diff',n:`${lo}%`,t:`${W.map(d=>`${d[0]} של ${heI(d[1])}`).join(', ')}, ${W.length>1?'הדיפרנשלים הכי פרועים':'הדיפרנשל הכי פרוע'}`,s:`רק ${lo}% מהמאמנים בעולם ${W.length>1?'מחזיקים בהם':'מחזיקים בו'}`,tone:'g'});
+    C.push({k:'diff',n:`${lo}%`,t:`${W.map(d=>`${d[0]} של ${heI(d[1])}`).join(', ')}, ${W.length>1?'הדיפרנשלים הכי פרועים':'הדיפרנשל הכי פרוע'}`,s:`רק ${lo}% מהעולם ${W.length>1?'מחזיקים בהם':'מחזיקים בו'}. אומץ או טירוף`,tone:'g'});
     const cnt={};P.diffs.forEach(d=>cnt[d[1]]=(cnt[d[1]]||0)+1);const mx=Math.max(...Object.values(cnt)),who=Object.keys(cnt).filter(k=>cnt[k]===mx);
-    if(mx>=3)C.push({k:'uniq',n:String(mx),t:who.length===1?`שחקנים ש${heI(who[0])} פותח איתם ואף אחד אחר לא`:`${andJ(who.map(heI))}: לכל אחד ${mx} שחקנים שאף אחד אחר לא פותח`,s:who.length===1?P.diffs.filter(d=>String(d[1])===String(who[0])).map(d=>d[0]).join(', '):'',tone:'n'});}
+    if(mx>=3)C.push({k:'uniq',n:String(mx),t:who.length===1?`שחקנים ש${heI(who[0])} פותח איתם ואף אחד אחר לא`:`${andJ(who.map(heI))}: לכל אחד ${mx} שחקנים שאף אחד אחר לא נוגע בהם`,s:who.length===1?P.diffs.filter(d=>String(d[1])===String(who[0])).map(d=>d[0]).join(', '):'',tone:'n'});}
   {const PR=[];ms.forEach((a,i)=>ms.slice(i+1).forEach(c=>PR.push([a,c,E.pl.filter(p=>p.st.some(m=>m.id===a.id)&&p.st.some(m=>m.id===c.id)).length])));
     if(PR.length){const hi=Math.max(...PR.map(z=>z[2])),lo=Math.min(...PR.map(z=>z[2])),Hh=PR.filter(z=>z[2]===hi),Lo=PR.filter(z=>z[2]===lo),nm=L=>L.map(z=>`${z[0].he} ו${z[1].he}`).join(', ');
-      if(Hh.length<=3)C.push({k:'sim',n:`${hi}/11`,t:`${nm(Hh)} ${Hh.length>1?'הזוגות':''} הכי דומים`.replace('  ',' '),s:`${hi} פותחים זהים`,tone:'n'});
-      if(Lo.length<=3)C.push({k:'dif',n:`${lo}/11`,t:`${nm(Lo)} הכי שונים`,s:`רק ${lo} ${lo===1?'פותח משותף':'פותחים משותפים'}`,tone:'n'});}}
+      if(Hh.length<=3)C.push({k:'sim',n:`${hi}/11`,t:`${nm(Hh)} ${Hh.length>1?'הזוגות':''} הכי דומים`.replace('  ',' '),s:`${hi} פותחים זהים. מישהו פה מעתיק?`,tone:'n'});
+      if(Lo.length<=3)C.push({k:'dif',n:`${lo}/11`,t:`${nm(Lo)} הכי שונים`,s:`רק ${lo} ${lo===1?'פותח משותף':'פותחים משותפים'}. עולמות אחרים`,tone:'n'});}}
   {const tr=ms.map(m=>({m,n:(P.chips||{})[m.id]==='wildcard'||(P.chips||{})[m.id]==='freehit'?0:((P.transfers||{})[m.id]||[]).length})),tot=sum(tr.map(z=>z.n));
     const gr={};tr.forEach(z=>(gr[z.n]=gr[z.n]||[]).push(z.m.he));
-    C.push({k:'tr',n:String(tot),t:tot?'העברות בליגה לפני הדדליין':'אף אחד לא עשה העברה',s:tot?Object.keys(gr).map(Number).sort((a,c)=>c-a).map(n=>n?`${andJ(gr[n])} ${n}`:`${andJ(gr[n])} בלי`).join(' · '):'',tone:'n'});}
+    C.push({k:'tr',n:String(tot),t:tot?'העברות בליגה לפני הדדליין':'אף אחד לא נגע בסגל. עצלנים',s:tot?Object.keys(gr).map(Number).sort((a,c)=>c-a).map(n=>n?`${andJ(gr[n])} ${n}`:`${andJ(gr[n])} בלי`).join(' · '):'',tone:'n'});}
   /* the best 100 in the world, at the same deadline */
   if(typeof TOP!=='undefined'&&TOP&&TOP.snap&&TOP.snap[g]){const T=TOP.snap[g],n=+T.n||100,pc=c=>Math.round(c/n*100),en=el=>HEn((TOP.E[el]||['?'])[0]),rn=el=>(TOP.E[el]||[''])[0];
     const tc=(T.cap||[])[0];if(tc){const lg=caps.find(c=>c.name===rn(tc[0])),t2=(T.cap||[])[1];
@@ -3255,14 +3255,14 @@ function liveNum(g){const L=liveData(g),R=L.M.rows,ms=MG(),C=[],V=L.done;
   else{const up=R.map(r=>({r,v:r.prev-r.pos})).filter(z=>z.v>0),mx=up.length?Math.max(...up.map(z=>z.v)):0;
     if(mx>0){const W=up.filter(z=>z.v===mx);C.push({k:'up',n:`▲${mx}`,t:W.map(z=>`${z.r.m.he} ${V?'עלה':'עולה'} למקום ${z.r.pos}`).join(', '),s:`בזכות ${W.map(z=>z.r.live).join(' ו־')} במחזור`,tone:'g'});}}
   {const cp=L.caps.filter(c=>c.st>0);if(L.caps.length===1&&cp.length){const c=cp[0],r=R.find(r=>r.cap&&r.cap.name===c.p.name);
-      C.push({k:'cap',n:String(r?r.capPts:c.p.pts*2),t:`${HEn(c.p.name)} עם הסרט אצל כולם`,s:`${c.p.pts} נקודות כפול 2, ולא הזיז נקודה בטבלה`,tone:'n'});}
+      C.push({k:'cap',n:String(r?r.capPts:c.p.pts*2),t:`${HEn(c.p.name)} עם הסרט אצל כולם`,s:`${c.p.pts} כפול 2, ולא הזיז נקודה בטבלה. משעמם`,tone:'n'});}
     else if(cp.length>1){const S=[...cp].sort((a,c)=>c.p.pts-a.p.pts),hi=S[0],lo=S[S.length-1];if(hi.p.pts!==lo.p.pts)
       C.push({k:'cap',n:String((hi.p.pts-lo.p.pts)*2),t:`הפער בין הקפטנים: ${HEn(hi.p.name)} מול ${HEn(lo.p.name)}`,s:`${andJ(hi.who.map(m=>m.he))}: ${hi.p.pts}. ${andJ(lo.who.map(m=>m.he))}: ${lo.p.pts}`,tone:'g'});}}
   const SW=L.moments.map(z=>({z,w:L.swing(z.p)})).filter(q=>q.w.who.length&&q.w.v).sort((a,c)=>Math.abs(c.w.v)-Math.abs(a.w.v));
   SW.slice(0,4).forEach(({z,w},k)=>{const n=w.who.length,neg=w.v<0;
-    C.push({k:'sw'+k,n:(neg?'−':'+')+Math.abs(w.v),t:`${z.p.name} עשה ${z.p.pts}`,s:`${andJ(w.who.map(m=>m.he))} ${neg?plV(n,'מפסיד','מפסידים'):plV(n,'מרוויח','מרוויחים')} ${Math.abs(w.v)} מול שאר הליגה`,tone:neg?'b':'g'});});
+    C.push({k:'sw'+k,n:(neg?'−':'+')+Math.abs(w.v),t:`${z.p.name} עשה ${z.p.pts}`,s:neg?`${andJ(w.who.map(m=>m.he))} בלעדיו: −${Math.abs(w.v)} מול שאר הליגה. כואב`:`${andJ(w.who.map(m=>m.he))} ${plV(n,'חוגג','חוגגים')}: +${w.v} מול שאר הליגה`,tone:neg?'b':'g'});});
   if(!V){const lf=R.map(r=>r.left.length),mx=Math.max(...lf);if(mx>0){const W=R.filter(r=>r.left.length===mx);
-    C.push({k:'left',n:String(mx),t:`${andJ(W.map(r=>r.m.he))} עם הכי הרבה שחקנים שעוד משחקים`,s:`בליגה כולה עוד ${sum(lf)} שחקנים לא שיחקו`,tone:'n'});}}
+    C.push({k:'left',n:String(mx),t:`${andJ(W.map(r=>r.m.he))} עם הכי הרבה שחקנים שעוד משחקים`,s:`בליגה כולה עוד ${sum(lf)} שחקנים לא עלו לדשא. זה לא נגמר`,tone:'n'});}}
   const ord=['lead','up','cap','sw0','left','sw1','sw2','sw3'];return C.sort((a,c)=>ord.indexOf(a.k)-ord.indexOf(c.k));}
 /* the number cards as page HTML: six open, the rest folded */
 function numSec(id,title,NF,extra=''){const card=c=>`<div class="nfc t-${c.tone||'n'}"><b><bdi dir="ltr">${esc(c.n)}</bdi></b><span>${esc(c.t)}</span>${c.s?`<small>${esc(c.s)}</small>`:''}</div>`;
@@ -3553,7 +3553,7 @@ function betsSection(g){
   const B=betsModel(g);if(!B)return '';const r1=B.rows[0],rl=B.rows[B.rows.length-1];
   const f=(z,c)=>`<span class="bch ${c}">${shirt(z.p.team,z.p.pos===1)}<b>${nmb(z.p.name)}</b><small>${z.p.pts} נק'</small><em>${xf(z.v)}</em></span>`;
   const rows=B.rows.map(r=>`<div class="btc"><div class="bet-n"><b class="btn2">${esc(r.m.he)}</b><span class="${r.tot>=0?'eo-g':'eo-bad'}">${xf(r.tot)}</span></div><div class="btr"><span class="btl up">השתלם</span>${r.up.length?r.up.map(z=>f(z,'up')).join(''):'<span class="btz">כלום</span>'}</div><div class="btr"><span class="btl dn">עלה לו</span>${r.dn.length?r.dn.map(z=>f(z,'dn')).join(''):'<span class="btz">כלום</span>'}</div></div>`).join('');
-  return sec('bets','מי ניצח בהימורים',`<p class="lede2">לפי ההרכבים מהדדליין: כמה נקודות כל מאמן הרוויח או הפסיד מול הממוצע של שאר הליגה, בגלל השחקנים שבחר, מי שלא בחר ומי שקיבל את הסרט. ${esc(r1.m.he)} הרוויח הכי הרבה (${xf(r1.tot)}), ו${esc(rl.m.he)} הפסיד הכי הרבה (${xf(rl.tot)}).</p>
+  return sec('bets','מי ניצח בהימורים',`<p class="lede2">לפי ההרכבים מהדדליין: כמה נקודות כל מאמן הרוויח או הפסיד מול הממוצע של שאר הליגה, בגלל השחקנים שבחר, מי שלא בחר ומי שקיבל את הסרט. ${esc(r1.m.he)} יצא גדול (${xf(r1.tot)}), ו${esc(rl.m.he)} שילם ביוקר (${xf(rl.tot)}).</p>
    <div class="bts">${rows}</div><p class="note">ההימור שהשתלם הכי הרבה: ${nmb(B.best.p.name)} של ${esc(B.best.m.he)}, ${xf(B.best.v)}. זה שהתפוצץ: ${nmb(B.worst.p.name)} של ${esc(B.worst.m.he)}, ${xf(B.worst.v)}. בלי חילופים אוטומטיים ובלי קנסות.</p>`);
 }
 function betsFacts(g){const B=betsModel(g);if(!B)return [];const F=[];
