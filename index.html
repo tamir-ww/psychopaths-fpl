@@ -3108,9 +3108,9 @@ function numFacts(g){const i=g-1,ms=MG(),N=ms.length,Fx=finalFacts(g),G=D.gw[g]|
   pl.filter(p=>p.pts>=7).forEach(p=>{const bn=ms.filter(m=>p.inSq[m.id]&&!(p.mult[m.id]>0));if(bn.length)add(52+p.pts+3*bn.length,p.pts,`${p.name} על הספסל`,`אצל ${names(bn)}`,'b',p.name);});
   {const lone=pl.map(p=>({p,st:ms.filter(m=>p.mult[m.id]>0),ow:ms.filter(m=>p.inSq[m.id])})).filter(z=>z.st.length===1);
     const v=z=>z.p.pts*(z.p.mult[z.st[0].id]||1),mx=lone.length?Math.max(...lone.map(v)):0;
-    if(mx>=8)lone.filter(z=>v(z)===mx).slice(0,2).forEach(z=>{const bn=z.ow.filter(m=>m!==z.st[0]);add(58+mx,mx,`${z.p.name}, ההימור הבודד של ${nm(z.st[0])}`,z.p.mult[z.st[0].id]>=2?'רק הוא פתח איתו, ועם הסרט':bn.length?`רק הוא פתח איתו · ${names(bn)} ${plV(bn.length,'השאיר','השאירו')} אותו על הספסל`:'אף אחד אחר בליגה לא מחזיק בו','g',z.p.name);});
+    if(mx>=8)lone.filter(z=>v(z)===mx).slice(0,2).forEach(z=>{const bn=z.ow.filter(m=>m!==z.st[0]);add(58+mx,mx,`${z.p.name}, ההימור הבודד של ${nm(z.st[0])}`,z.p.mult[z.st[0].id]>=2?'רק אצלו בהרכב, ועם הסרט':bn.length?`רק אצלו בהרכב · ${names(bn)} ${plV(bn.length,'השאיר','השאירו')} אותו על הספסל`:'אף אחד אחר בליגה לא מחזיק בו','g',z.p.name);});
     const bad=lone.filter(z=>z.p.pts<=2&&z.p.sel>=5);if(bad.length){const mn=Math.min(...bad.map(z=>z.p.pts)),B=bad.filter(z=>z.p.pts===mn).sort((a,b)=>b.p.sel-a.p.sel),W=B.filter(z=>z.p.sel===B[0].p.sel);
-      add(47,mn,W.map(z=>`${z.p.name} של ${nm(z.st[0])}`).join(', '),W.length===1?'ההימור הבודד שלו: רק הוא פתח איתו':'ההימורים הבודדים שלהם','b','lonebad');}}
+      add(47,mn,W.map(z=>`${z.p.name} של ${nm(z.st[0])}`).join(', '),W.length===1?'ההימור הבודד שלו: רק אצלו בהרכב':'ההימורים הבודדים שלהם','b','lonebad');}}
   /* the perfect lineup */
   {const lr=ms.map(m=>({m,v:md(m.id).lr?md(m.id).lr[i]:0})),mx=Math.max(...lr.map(z=>z.v));if(mx>=14)add(44+mx/2,mx,'נקודות שנשארו בחוץ, מול ההרכב הכי טוב שהיה אפשר',names(lr.filter(z=>z.v===mx).map(z=>z.m)),'b','lr');}
   /* world rank */
@@ -3193,7 +3193,7 @@ function posterFinalCard(g){
   /* one line about the race, the world and the next deadline */
   {const o=orderAt(g),gap=o[1]?md(o[0].id).tot[i]-md(o[1].id).tot[i]:0,la=Fx.lAvg,wa=Fx.wAvg;
     const TA=typeof TOP!=='undefined'&&TOP&&TOP.back&&TOP.back[g]&&(g<TOP.G||TOP.fin)?(TOP.snap[g]||TOP.back[g]).avg:null;
-    const l1=[o[1]?(gap?`${o[0].he} מוביל ב־${gap} על ${o[1].he}`:`תיקו בראש`):'',wa!=null?`הליגה ${la.toFixed(1)}${TA!=null?` · טופ 100 ${TA}`:''} · העולם ${wa}`:''].filter(Boolean).join('   ·   ');
+    const l1=[o[1]?(gap?`${o[0].he} מוביל ב־${gap} על ${o[1].he}`:`תיקו בראש`):'',wa!=null?`הליגה ${la.toFixed(1)}${TA!=null?` · טופ 100: ${TA}`:''} · העולם ${wa}`:''].filter(Boolean).join('   ·   ');
     t(l1,R0,y+26,F(700,22),soft);y+=40;const ml=monthLine(g);if(ml){t(fit(ml,F(700,21),CW),R0,y+22,F(700,21),soft);y+=36;}
     if(Md.next&&Md.next.gw===g+1&&D.next&&D.next.gw===g+1&&Date.parse(D.next.deadline)>Date.now()){t(`מחזור ${Md.next.gw}: הדדליין ${Md.next.dl}`,R0,y+22,F(700,21),dim);y+=36;}}
   return waOut(cv,Math.min(H,Math.ceil(y+24)));
