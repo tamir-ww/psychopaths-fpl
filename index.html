@@ -996,7 +996,9 @@ function autoAwards(g){
 
 /* ---------- head to head, months, chips ---------- */
 const h2hAt=g=>{const ms=MG(),r={};ms.forEach(a=>{r[a.id]={};ms.forEach(b=>{if(a.id===b.id)return;let w=0,l=0,t=0;for(let k=0;k<g;k++){const x=md(a.id).pts[k]-md(a.id).hits[k],y=md(b.id).pts[k]-md(b.id).hits[k];if(x>y)w++;else if(x<y)l++;else t++;}r[a.id][b.id]=[w,l,t];});});return r;};
-const phaseOf=g=>(D.phases||[]).find(p=>g>=p[1]&&g<=p[2]);
+/* only the calendar months (FPL also lists special phases such as "Festive Fixtures") */
+const PHM=()=>(D.phases||[]).filter(p=>/[\u0590-\u05FF]/.test(p[0]));
+const phaseOf=g=>PHM().find(p=>g>=p[1]&&g<=p[2]);
 const monthTable=(p,g)=>MG().map(m=>{let v=0;for(let k=p[1];k<=Math.min(p[2],g);k++)v+=md(m.id).pts[k-1]-md(m.id).hits[k-1];return {m,v};}).sort((a,b)=>b.v-a.v);
 const usedChip=(id,c,g)=>{const h=g<=19?[1,19]:[20,38];const u=md(id).chips.find(x=>x[0]===c&&x[1]>=h[0]&&x[1]<=Math.min(g,h[1]));return u?u[1]:null;};
 const secSplit=h=>{const out=[];let i=0;while(true){const a=h.indexOf('<section',i);if(a<0)break;let b=h.indexOf('<section',a+8);if(b<0)b=h.length;out.push(h.slice(a,b));i=b;}return out;};
@@ -1035,7 +1037,7 @@ function extraSections(g){
   /* month + chips */
   const ph=phaseOf(g); let mH='';
   if(ph){const t=monthTable(ph,g),done=g>=ph[2];
-    const past=(D.phases||[]).filter(p=>p[2]<ph[1]).map(p=>{const tt=monthTable(p,p[2]);const top=tt.filter(x=>x.v===tt[0].v);return `<span>${esc(p[0])}: ${esc(top.map(x=>x.m.he).join(', '))} <b>${tt[0].v}</b></span>`;}).join('');
+    const past=PHM().filter(p=>p[2]<ph[1]).map(p=>{const tt=monthTable(p,p[2]);const top=tt.filter(x=>x.v===tt[0].v);return `<span>${esc(p[0])}: ${esc(top.map(x=>x.m.he).join(', '))} <b>${tt[0].v}</b></span>`;}).join('');
     mH=`<div><h3 class="kar" style="font-size:21px;margin-bottom:4px">${done?'מלך':'המירוץ על מלך'} ${esc(ph[0])}</h3><p class="note" style="margin:0 0 8px">מחזורים ${ph[1]}–${ph[2]}${done?'':`, אחרי ${g-ph[1]+1} מתוך ${ph[2]-ph[1]+1}`}. נקודות אחרי מינוסים.</p>${t.map((x,k)=>`<div class="mrow ${tieTop(t,z=>z.v,k)?'top':''}"><b>${tieLab(t,z=>z.v,k)}</b><span>${esc(x.m.he)}</span><span class="v">${x.v}</span></div>`).join('')}${past?`<h3 class="kar" style="font-size:18px;margin:16px 0 0">מלכי החודשים הקודמים</h3><div class="mk">${past}</div>`:''}</div>`;}
   let cH='';
   if(g<19){const C4=['wildcard','freehit','bboost','3xc'],left=id=>C4.filter(c=>!usedChip(id,c,g)).length,rows=[...ms].sort((a,b)=>left(b.id)-left(a.id));
@@ -1522,7 +1524,7 @@ function dStrip(id){const T=txState(id),n=T.list.length,ch=n||(T.swaps||[]).leng
 function recMini(id){const g=txXpGw();if(!g)return '';const sq=planSquadX(id),R0=planBest(sq);if(!R0)return '';const M=planMove(id,g);
   const mv=M&&M.top[0]&&M.top[0].gain>=(M.hit?2:1)?M.top[0]:null,capNow=sq.find(p=>p.cv===1),capOk=capNow&&capNow.id===R0.cap.id;
   const txt=mv?`<b>${nmb(mv.c.name)}</b> במקום <b>${nmb(mv.o.name)}</b> <em><bdi dir="ltr">+${(Math.round(mv.gain*10)/10).toFixed(1)}</bdi></em>`:!capOk?`קפטן מומלץ: <b>${nmb(R0.cap.name)}</b>`:'הסגל במצב טוב. אין שינוי ששווה את זה.';
-  return `<button type="button" class="rmini${mv||!capOk?'':' ok'}" data-rmini><span class="rml">${mv?'המהלך המומלץ':!capOk?'שינוי מומלץ':'המלצה'}</span><span class="rmt">${txt}</span>${mv||!capOk?'<span class="rmg" aria-hidden="true">←</span>':''}</button>`;}
+  return `<button type="button" class="rmini${mv||!capOk?'':' ok'}" data-rmini><span class="rml">${mv?'המהלך המומלץ':!capOk?'שינוי מומלץ':'המלצה'}</span><span class="rmt">${txt}</span>${mv||!capOk?'<span class="rmg" aria-hidden="true">↓</span>':''}</button>`;}
 document.addEventListener('click',e=>{if(e.target.closest('[data-rmini]')){const r=$('recbox');if(r){const y=r.getBoundingClientRect().top+scrollY-($('apphd')?$('apphd').offsetHeight:100)-10;scrollTo({top:y,behavior:'smooth'});}}});
 function planRec(id){const g=txXpGw();if(!g)return '';const sq=planSquadX(id),R0=planBest(sq);if(!R0)return '';const M=planMove(id,g),T=txState(id);
   const capNow=sq.find(p=>p.cv===1),vcNow=sq.find(p=>p.cv===2),inI=new Set(R0.xi.map(p=>p.id)),toB=sq.filter(p=>p.mult>0&&!inI.has(p.id)),toX=R0.xi.filter(p=>p.mult===0);
@@ -2433,7 +2435,7 @@ function hallData(g){
   r=pick(s=>s.last,1);if(r.v>0)add(shame,'דייר המרתף',r,String(r.v),'מחזורים במקום האחרון בטבלה','last');
   r=pick(s=>s.flops,1);add(shame,'מנוי לתחתית',r,String(r.v),'פעמים הכי נמוך במחזור','flops');
   if(L.length){const wv=Math.min(...L.map(z=>z.v)),ww=L.filter(z=>z.v===wv);shame.push({t:'ההעברה של הבושה',who:[...new Set(ww.map(z=>z.m.he))],ids:[...new Set(ww.map(z=>z.m.id))],v:sgt(wv),sub:ww.slice(0,2).map(z=>`${z.i} במקום ${z.o}`).join(' · '),key:'tr-'});}
-  r=pick(s=>s.hits,1);if(r.v>0)add(shame,'הנדבן',r,'-'+r.v,'נקודות מינוס על העברות','hits');
+  r=pick(s=>s.hits,1);if(r.v>0)add(shame,'הנדבן',r,'−'+r.v,'נקודות מינוס על העברות','hits');
   r=pick(s=>s.lr,1);add(shame,'הכי רחוק ממושלם',r,String(r.v),'נקודות השאיר בחוץ כל העונה','lr');
   return {fame,shame,S};
 }
@@ -2711,13 +2713,21 @@ function monthFacts(ph){const ms=MG(),N=ms.length,G=[];for(let q=ph[1];q<=ph[2];
   S.forEach(z=>{z.t=z.t.replace(/\bHaaland\b/g,'האלנד');});
   return {G,T,top,sec2,bot,kings,spice:S.sort((a,b)=>b.w-a.w).filter((z,k,A)=>A.findIndex(y=>y.t===z.t)===k).slice(0,4),la,wa,pos0,pos1};}
 /* the month WhatsApp image, in the same 2:3 card as the gameweek one */
+/* the month's numbers: best gameweek, captain burn, bench, climber; ties named in full */
+function monthCards(ph){const ms=MG(),GWS=[];for(let q=ph[1];q<=ph[2];q++)GWS.push(q);const C=[],top=(arr,f,dir=1)=>{const v=arr.map(f),m=dir>0?Math.max(...v):Math.min(...v);return {v:m,W:arr.filter(z=>f(z)===m)};};
+  /* the best gameweek is already on the kings tiles */
+  {const c=top(ms.map(m=>({m,v:sum(GWS.map(q=>capPts(m.id,q)))})),z=>z.v);C.push({n:String(c.v),t:`${andJ(c.W.map(z=>z.m.he))}: הכי הרבה מהסרט`,s:'נקודות קפטן בחודש',tone:'g'});}
+  {const c=top(ms.map(m=>({m,v:sum(GWS.map(q=>md(m.id).cr[q-1]||0))})),z=>z.v);if(c.v>0)C.push({n:String(c.v),t:`${andJ(c.W.map(z=>z.m.he))} ${plV(c.W.length,'שרף','שרפו')} על הסרט`,s:'נקודות שהלכו על קפטן לא נכון',tone:'b'});}
+  {const c=top(ms.map(m=>({m,v:sum(GWS.map(q=>md(m.id).d[q-1]&&md(m.id).d[q-1].chip==='bboost'?0:md(m.id).bench[q-1]))})),z=>z.v);if(c.v>0)C.push({n:String(c.v),t:`${andJ(c.W.map(z=>z.m.he))} ${plV(c.W.length,'שכח','שכחו')} על הספסל`,s:'נקודות על הספסל בחודש',tone:'b'});}
+  {const p0=m=>ph[1]>1?posAt(ph[1]-1,m.id):null,last=Math.min(ph[2],D.current);if(ph[1]>1){const c=top(ms.map(m=>({m,v:p0(m)-posAt(last,m.id),a:p0(m),b:posAt(last,m.id)})),z=>z.v);if(c.v>0)C.push({n:`▲${c.v}`,t:`${andJ(c.W.map(z=>z.m.he))} ${plV(c.W.length,'טיפס','טיפסו')} בטבלה`,s:c.W.length===1?`ממקום ${c.W[0].a} למקום ${c.W[0].b}`:'',tone:'g'});}}
+  return C.slice(0,4);}
 function posterMonthCard(g,ph){
   const M=monthFacts(ph),ms=MG(),N=ms.length,{HB}=FK,W=1080,SC=2,R0=W-54,L0=54,CW=W-108;
   const ink='#ffffff',soft='#d8c8e0',dim='#a893b3',GRN='#00ff85',GOLD='#ffd400',PNK='#ff5c96';const F=(w,s)=>`${w} ${s}px ${HB}`;
   const top=M.top,mg=M.sec2.length?M.T[0].v-M.sec2[0].v:0;
   const head=`${andJ(top.map(z=>z.m.he))} ${plV(top.length,'אלוף','אלופי')} ${ph[0]} עם ${M.T[0].v}${top.length===1&&mg&&mg<=3?`, ${mg===1?'נקודה אחת':`${mg} נקודות`} לפני ${andJ(M.sec2.map(z=>z.m.he))}`:''}`;
-  const hl=fkLines(head,F(900,44),CW,2),SP=M.spice.slice(0,4),spL=SP.map(z=>fkLines(z.t,F(700,25),CW-34,2));
-  const G=26,rowH=60,hHead=96+hl.length*54,hAv=M.wa!=null?64:0,hK=140,hT=46+N*rowH,hSp=SP.length?46+sum(spL.map(l=>l.length*34+12)):0;
+  const hl=fkLines(head,F(900,44),CW,2),MC=monthCards(ph),cw=(CW-16)/2,cl=MC.map(c=>({c,tl:fkLines(c.t,F(800,24),cw-40,2),sl:c.s?fkLines(c.s,F(600,20),cw-40,2):[]})),chh=z=>30+60+z.tl.length*31+z.sl.length*26+18,rowsC=[];for(let k=0;k<cl.length;k+=2)rowsC.push(Math.max(chh(cl[k]),cl[k+1]?chh(cl[k+1]):0));
+  const G=26,rowH=60,hHead=96+hl.length*54,hAv=M.wa!=null?64:0,hK=140,hT=46+N*rowH,hSp=cl.length?46+sum(rowsC)+(rowsC.length-1)*14:0;
   const H=hHead+[hAv,hK,hT,hSp].filter(Boolean).reduce((a,b)=>a+b+G,0)+60;
   const cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;const x=cv.getContext('2d');x.scale(SC,SC);
   const t=(s,X,Y,f,c,al='right',dir='rtl')=>{x.direction=dir;x.font=f;x.fillStyle=c;x.textAlign=al;x.fillText(String(s),X,Y);x.direction='rtl';};
@@ -2727,7 +2737,7 @@ function posterMonthCard(g,ph){
   const sect=(s,Y,sub)=>{t(s,R0,Y,F(900,31),ink);if(sub)t(sub,R0-fkTw(s,F(900,31))-14,Y,F(600,21),dim);};
   const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2b0033');bg.addColorStop(1,'#13001a');x.fillStyle=bg;x.fillRect(0,0,W,H);
   const gl=x.createRadialGradient(W*.8,60,0,W*.8,60,560);gl.addColorStop(0,'rgba(255,200,0,.22)');gl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gl;x.fillRect(0,0,W,H);
-  fkLogo(x,L0+30,58,30);t(`פסיכו פאנטזי · סיכום ${ph[0]} · מחזורים ${ph[1]}–${ph[2]}`,R0,56,F(800,25),GOLD);
+  fkLogo(x,L0+30,58,30);t(`פסיכו פאנטזי · סיכום ${ph[0]} · מחזורים \u2066${ph[1]}–${ph[2]}\u2069`,R0,56,F(800,25),GOLD);
   hl.forEach((s,k)=>t(s,R0,122+k*54,F(900,44),ink));let y=hHead;
   if(hAv){const la=M.la,wa=M.wa,mx=Math.max(la,wa)*1.08,bw=CW-400,bx=L0+16;rr(L0,y,CW,hAv,18,'rgba(255,255,255,.06)');
     t(`ממוצע ${ph[0]}`,R0-18,y+28,F(800,22),soft);t(`סך ${M.G.length} המחזורים`,R0-18,y+52,F(600,21),dim);
@@ -2743,7 +2753,9 @@ function posterMonthCard(g,ph){
       const mv=M.pos0(z.m)!=null?M.pos0(z.m)-M.pos1(z.m):0,ov=M.pos1(z.m);t(`בטבלה: ${ov}${mv?` (${mv>0?'▲':'▼'}${Math.abs(mv)})`:''}`,R0-68-fkTw(z.m.he,F(800,27))-22,cy+8,F(600,20),dim);
       t(z.gws.join(' · '),L0+120,cy+8,F(700,21),soft,'left','ltr');rr(L0+12,cy-20,90,40,20,isTop?GOLD:'rgba(255,255,255,.12)');t(String(z.v),L0+57,cy+10,F(900,27),isTop?'#2b0033':ink,'center','ltr');});
     y+=N*rowH+G;}
-  if(hSp){sect('פיקנטריה',y+26);y+=46;SP.forEach((z,k)=>{x.beginPath();x.arc(R0-6,y+18,6,0,Math.PI*2);x.fillStyle=GOLD;x.fill();spL[k].forEach((s,q)=>t(s,R0-22,y+26+q*34,F(700,25),ink));y+=spL[k].length*34+12;});}
+  if(hSp){sect(`המספרים של ${ph[0]}`,y+26);y+=46;const TONE={g:GRN,b:PNK,n:GOLD};
+    rowsC.forEach((rh,r)=>{[0,1].forEach(col=>{const z=cl[r*2+col];if(!z)return;const X=R0-(col+1)*cw-col*16,RX=X+cw-20,c=TONE[z.c.tone]||GOLD;rr(X,y,cw,rh,22,'rgba(255,255,255,.065)');x.fillStyle=c;x.fillRect(X+cw-6,y+18,6,rh-36);
+      t(fit(z.c.n,F(900,58),cw-40),RX,y+82,F(900,58),c,'right','ltr');z.tl.forEach((s,q)=>t(s,RX,y+114+q*31,F(800,24),ink));z.sl.forEach((s,q)=>t(s,RX,y+110+z.tl.length*31+q*26,F(600,20),dim));});y+=rh+14;});}
   return waOut(cv,Math.min(H,Math.ceil(y+30)));
 }
 
@@ -2773,7 +2785,10 @@ function posterMonthFPL(g,ph,ST){
   y+=tH+gap;k.title(`פיקנטריה של ${ph[0]}`,y);y+=56;k.spice(SP,y);k.footer(g===D.current?FK_FOOT():'פסיכו פאנטזי');return k.done();
 }
 
-/* hall */
+/* hall: the same card style as the weekly images */
+function posterHallCard(g){const HD=hallData(g),cd=(a,tone)=>({n:a.v,t:`${a.t}: ${andJ(a.who)}`,s:a.sub,tone});
+  return posterNum({top:`פסיכו פאנטזי · היכל התהילה וההשפלה`,head:`אחרי ${g} מחזורים: ${andJ(HD.fame[0].who)} ${plV(HD.fame[0].who.length,'מלך','מלכי')} הכתרים, ${andJ(HD.shame[0].who)} ${plV(HD.shame[0].who.length,'מלך','מלכי')} הספסל`,
+    groups:[{title:'התהילה',cards:HD.fame.slice(1).map(a=>cd(a,'g'))},{title:'ההשפלה',cards:HD.shame.slice(1).map(a=>cd(a,'b'))}],max:6,foot:['מתעדכן כל מחזור']});}
 function posterHallFPL(g,ST){
   const {HB,P,SOFT,PK,GD,LINE}=FK,HD=hallData(g),rows=Math.max(HD.fame.length,HD.shame.length),rh=108,hh=170+58+40,gap=28,cH=80+rows*rh;
   const H=Math.max(ST?1920:0,hh+gap-60+cH+gap+120),k=fkCanvas(H),{t,fit,card,R0,L0,CW}=k;k.header(`אחרי ${g} מחזורים`,'היכל התהילה וההשפלה');let y=hh+gap-60;
@@ -3322,11 +3337,11 @@ function posterNum(o){
   const ink='#ffffff',soft='#d8c8e0',dim='#a893b3',GRN='#00ff85',GOLD='#ffd400',PNK='#ff5c96',RED='#e90052';
   const F=(w,s)=>`${w} ${s}px ${HB}`,TONE={g:GRN,b:PNK,n:GOLD};
   const hl=fkLines(o.head,F(900,48),CW,2);
-  const CD=(o.cards||[]).slice(0,o.max||6),cw=(CW-16)/2,cl=CD.map(c=>({c,tl:fkLines(c.t,F(800,24),cw-40,3),sl:c.s?fkLines(c.s,F(600,20),cw-40,3):[]})),ch=z=>30+60+z.tl.length*31+z.sl.length*26+18;
-  const rowsH=[];for(let k=0;k<cl.length;k+=2)rowsH.push(Math.max(ch(cl[k]),cl[k+1]?ch(cl[k+1]):0));
+  const cw=(CW-16)/2,ch=z=>30+60+z.tl.length*31+z.sl.length*26+18;
+  const GR=(o.groups||[{title:o.ctitle||'המספרים',cards:o.cards||[]}]).map(gp=>{const cl=(gp.cards||[]).slice(0,o.max||6).map(c=>({c,tl:fkLines(c.t,F(800,24),cw-40,3),sl:c.s?fkLines(c.s,F(600,20),cw-40,3):[]}));const rowsH=[];for(let k=0;k<cl.length;k+=2)rowsH.push(Math.max(ch(cl[k]),cl[k+1]?ch(cl[k+1]):0));return {title:gp.title,cl,rowsH,h:cl.length?52+sum(rowsH)+(rowsH.length-1)*14:0};}).filter(gp=>gp.cl.length);
   const bx=o.box,bt=bx?fkLines(bx.title,F(900,30),CW-56,2):[],bl=bx?(bx.lines||[]).flatMap(s=>fkLines(s,F(600,23),CW-56,2)):[];
-  const G=24,hHead=100+hl.length*58+(o.prog?34:0)+(o.sub?38:0),hBand=o.band&&o.band.length?92:0,rowH=64,hTab=o.table?o.table.length*rowH+32:0;
-  const hNum=CD.length?52+sum(rowsH)+(rowsH.length-1)*14:0,hBox=bx?36+bt.length*39+bl.length*31+28:0,hFoot=(o.foot||[]).filter(Boolean).length*36;
+  const G=24,hHead=116+hl.length*58+(o.prog?34:0)+(o.sub?38:0),hBand=o.band&&o.band.length?92:0,rowH=64,hTab=o.table?o.table.length*rowH+32:0;
+  const hNum=sum(GR.map(gp=>gp.h+24))-(GR.length?24:0),hBox=bx?36+bt.length*39+bl.length*31+28:0,hFoot=(o.foot||[]).filter(Boolean).length*36;
   const H=hHead+(hBand?hBand+G:0)+(hTab?hTab+G:0)+(hNum?hNum+G:0)+(hBox?hBox+G:0)+hFoot+70;
   const cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;const x=cv.getContext('2d');x.scale(SC,SC);
   const t=(s,X,Y,f,c,al='right',dir='rtl')=>{x.direction=dir;x.font=f;x.fillStyle=c;x.textAlign=al;x.fillText(String(s),X,Y);x.direction='rtl';};
@@ -3337,7 +3352,7 @@ function posterNum(o){
   const gl=x.createRadialGradient(W*.8,60,0,W*.8,60,560);gl.addColorStop(0,'rgba(140,30,180,.45)');gl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gl;x.fillRect(0,0,W,H);
   /* header */
   fkLogo(x,L0+30,58,30);t(o.top,R0,56,F(800,25),GRN);if(o.live){x.beginPath();x.arc(R0-fkTw(o.top,F(800,25))-16,48,8,0,Math.PI*2);x.fillStyle=RED;x.fill();}
-  hl.forEach((s,k)=>t(s,R0,124+k*58,F(900,48),ink));let y=100+hl.length*58;
+  hl.forEach((s,k)=>t(s,R0,140+k*58,F(900,48),ink));let y=116+hl.length*58;
   if(o.prog){const n=o.prog.length,sw=(CW-(n-1)*6)/Math.max(1,n);o.prog.forEach((st,k)=>rr(R0-(k+1)*sw-k*6,y-2,sw,10,5,st===2?'#ffffff':st===1?RED:'rgba(255,255,255,.14)'));y+=34;}
   if(o.sub){t(fit(o.sub,F(600,22),CW),R0,y+8,F(600,22),soft);y+=38;}
   /* captain band */
@@ -3350,13 +3365,13 @@ function posterNum(o){
       rr(L0,cy-24,92,48,24,r.hi?GRN:'rgba(255,255,255,.1)');t(String(r.pts),L0+46,cy+11,F(900,30),r.hi?'#13001a':ink,'center','ltr');});
     t(o.tabNote||'',L0+46,y-8,F(700,15),dim,'center');y+=hTab-22+G;}
   /* the numbers */
-  if(CD.length){t(o.ctitle||'המספרים',R0,y+30,F(900,32),ink);y+=52;
+  GR.forEach(({title,cl,rowsH})=>{t(title,R0,y+30,F(900,32),ink);y+=52;
     rowsH.forEach((rh,r)=>{[0,1].forEach(col=>{const z=cl[r*2+col];if(!z)return;const X=R0-(col+1)*cw-col*16,RX=X+cw-20,c=TONE[z.c.tone]||GOLD;rr(X,y,cw,rh,22,'rgba(255,255,255,.065)');
         x.fillStyle=c;x.fillRect(X+cw-6,y+18,6,rh-36);
         t(fit(z.c.n,F(900,58),cw-40),RX,y+30+52,F(900,58),c,'right','ltr');
         z.tl.forEach((s,q)=>t(s,RX,y+30+60+24+q*31,F(800,24),ink));
         z.sl.forEach((s,q)=>t(s,RX,y+30+60+z.tl.length*31+20+q*26,F(600,20),dim));});
-      y+=rh+14;});y+=G-14;}
+      y+=rh+14;});y+=G-14;});
   /* one box */
   if(bx){const c=TONE[bx.tone]||GOLD;rr(L0,y,CW,hBox,22,bx.tone==='b'?'rgba(255,92,150,.11)':'rgba(255,255,255,.065)');x.fillStyle=c;x.fillRect(R0-6,y+16,6,hBox-32);let yy=y+36;
     t(bx.lab,R0-26,yy,F(800,21),c);yy+=39;bt.forEach(s=>{t(s,R0-26,yy,F(900,30),ink);yy+=39;});bl.forEach(s=>{t(s,R0-26,yy,F(600,23),soft);yy+=31;});y+=hBox+G;}
@@ -3489,7 +3504,7 @@ async function poster(fmt='feed',mode=''){
   if(mode==='live'||(!mode&&S.ph==='preview'&&hasLive(g)))return ST?posterLiveFPL(g,ST):posterLiveNum(g);
   if(S.ph==='pre'&&!mode)return ST?posterPreFPL(g,ST):posterPreCard(g);
   if(mode==='month')return ST?posterMonthFPL(g,phaseOf(g),ST):posterMonthCard(g,phaseOf(g));
-  if(mode==='hall')return posterHallFPL(g,ST);
+  if(mode==='hall')return ST?posterHallFPL(g,ST):posterHallCard(g);
   if(mode==='card')return posterCardFPL(D.current,S.coachId,ST);
   if(S.ph!=='final')return ST?posterOpeningFPL(g,ST):posterOpenNum(g);
   return ST?posterFPL(g,posterModel(g),ST):posterFinalCard(g);
