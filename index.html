@@ -914,7 +914,8 @@ function jumpify(){meMark();navChrome();dekClamp();setTimeout(imgPrep,0);helloSh
   window.__jspy=()=>{if(!raf)raf=requestAnimationFrame(spy);};addEventListener('scroll',window.__jspy,{passive:true});spy();}
 function shotify(){const iss=$('issue').textContent.replace(/^פסיכו פאנטזי · /,'');
   document.querySelectorAll('#view>section.band').forEach(sc=>{if(sc.classList.contains('cplan')||sc.classList.contains('lead')||sc.classList.contains('tabsec')||sc.querySelector(':scope>.in>.shothd'))return;const inn=sc.querySelector(':scope>.in');if(!inn)return;
-    sc.querySelectorAll('.note').forEach(n=>{if(!n.closest('details')&&!n.querySelector('a,button')){const d=document.createElement('details');d.className='how';d.innerHTML='<summary>איך זה מחושב?</summary>';n.replaceWith(d);d.appendChild(n);}});
+    /* one "how is it calculated" per section: later notes join the first one */
+    const HW=new Map();sc.querySelectorAll('.note').forEach(n=>{if(!n.closest('details')&&!n.querySelector('a,button')){const host=n.closest('section')||sc;let d=HW.get(host);if(d){n.remove();d.appendChild(n);return;}d=document.createElement('details');d.className='how';d.innerHTML='<summary>איך זה מחושב?</summary>';n.replaceWith(d);d.appendChild(n);HW.set(host,d);}});
     });}
 const applyTheme=()=>{const t=effTheme();if(rt.dataset.mode!==t)rt.dataset.mode=t;{const m=document.getElementById('thc');if(m)m.content=t==='dark'?'#16001a':'#ffffff';}$('th-light').setAttribute('aria-pressed',t==='light');$('th-dark').setAttribute('aria-pressed',t==='dark');if(drawRace)drawRace();};
 const setHd=()=>{const h=$('apphd');if(h)document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px');};addEventListener('resize',setHd);setTimeout(setHd,50);new ResizeObserver(setHd).observe(document.getElementById('apphd'));
@@ -1465,7 +1466,7 @@ function planInsights(id){const sq=planSquad(id),xi=sq.filter(p=>p.mult>0),bn=sq
   if(hot&&weak&&hot.form>weak.form+1)I.push(['הספסל רותח',`${B(hot.name)} בכושר ${o1(hot.form)} על הספסל`,`בזמן ש-${B(weak.name)} פותח עם כושר של ${o1(weak.form)}. אולי הגיע הזמן להחליף.`]);
   else if(weak)I.push(['החוליה החלשה',`${B(weak.name)} בכושר ${o1(weak.form)}`,`הכושר הכי נמוך בהרכב. מועמד ראשון להעברה.`]);
   const uniq=sq.filter(p=>leagueOwn(p.id).length===1),ux=uniq.filter(p=>p.mult>0).length;
-  I.push(['רק אצלו',uniq.length?`${uniq.length} ${uniq.length>1?'שחקנים':'שחקן'} שאין לאף אחד אחר`:'אין לו אף שחקן ייחודי',uniq.length?`${AJ(uniq.map(p=>B(p.name)))}. ${ux?`${ux===uniq.length?'כולם':'מתוכם '+ux} בהרכב.`:(uniq.length>1?'כולם על הספסל, אז זה לא באמת הימור.':'הוא על הספסל, אז זה לא באמת הימור.')}`:'כל השחקנים שלו נמצאים גם אצל מישהו אחר. הקופי-פייסט של הליגה.']);
+  I.push(['רק אצלו',uniq.length?(uniq.length>1?`${uniq.length} שחקנים שאין לאף אחד אחר`:'שחקן אחד שאין לאף אחד אחר'):'אין לו אף שחקן ייחודי',uniq.length?`${AJ(uniq.map(p=>B(p.name)))}. ${ux?`${ux===uniq.length?'כולם':'מתוכם '+ux} בהרכב.`:(uniq.length>1?'כולם על הספסל, אז זה לא באמת הימור.':'הוא על הספסל, אז זה לא באמת הימור.')}`:'כל השחקנים שלו נמצאים גם אצל מישהו אחר. הקופי-פייסט של הליגה.']);
   const vfm=[...sq].filter(p=>p.min>=270).sort((a,b)=>b.tp/b.cost-a.tp/a.cost)[0];
   if(vfm)I.push(['הכי משתלם',`${o1(vfm.tp/vfm.cost)} נקודות לכל מיליון`,`${B(vfm.name)}: ${vfm.tp} נקודות העונה במחיר ${o1(vfm.cost)}. הקנייה הכי חכמה בסגל, ביחס למחיר.`]);
   {const DM=decisionModel(D.current),k=DM.findIndex(z=>z.m.id===id),z=DM[k];I.push(['מדד ההחלטות',`מקום ${tieLab(DM,q=>q.net,k)} בליגה, מאזן ${plS(z.net)}`,`${z.tr>=0?'הרוויח':'הפסיד'} ${Math.abs(z.tr)} נקודות מהעברות, והשאיר ${z.lost} נקודות בחוץ: ${z.lineup} מהרכב לא נכון, ${z.cap} מקפטן לא נכון${z.hits?` ו-${z.hits} מקנסות`:''}.`]);}
@@ -1578,7 +1579,7 @@ function planSection(m){
    ${D.players?`<div id="txbox">${txBar(m.id)}</div>`:''}<div id="recbox">${planRec(m.id)}</div>
    <p class="note">לחצו על שחקן במגרש: החלפה, ספסל או קפטן. הטיוטה נשמרת רק אצלך. הסגל וההרכב ממחזור ${D.planner.gw}, ועליהם הטיוטה שלך. העברות של מאמנים אחרים לא נראות עד הדדליין. "משחקים": היריבה במחזור שבחרתם, בצבע הקושי (H בית, A חוץ). "5 הבאים": פס צבעים לחמשת המחזורים הבאים, מימין לשמאל כמו בלוח. "צפי": הנקודות שהוא צפוי לעשות במחזור הקרוב.</p></div></section>`
    +chipSection(m);}
-function insSection(m){if(!hasPlan(m.id))return '';const I=planInsights(m.id);return sec('c-ins','מספרים מהסגל',`<div class="jabs">${I.map(x=>`<div class="jab"><span class="who">${esc(x[0])}</span><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('')}</div>`);}
+function insSection(m){if(!hasPlan(m.id))return '';const I=planInsights(m.id);return sec('c-ins','מספרים מהסגל',`<div class="jabs">${I.map(x=>`<div class="jab"><span class="who">${esc(x[0])}</span><h3>${HEn(x[1])}</h3><p>${HEn(x[2])}</p></div>`).join('')}</div>`);}
 function planWire(m){const box=$('pitchbox');if(!box)return;const det=$('pdet'),bk=$('pback'),id=m.id;let kind='fx';PVIEW='draft';
   const mode=()=>kind==='fx'?String(pgw()):kind,mob=()=>innerWidth<=900,ph='<p class="pdh0">בחרו שחקן במגרש.</p>';
   const close=()=>{det.classList.remove('open');bk.hidden=true;document.body.classList.remove('sheet');box.querySelectorAll('.pc.on').forEach(x=>x.classList.remove('on'));if(!mob())det.innerHTML=ph;};
@@ -1775,7 +1776,7 @@ function preDuels(g,M,oP){const T=m=>md(m.id).tot[D.current-1],X=m=>(M.xp.find(z
     const oa=only(A,B),ob=only(B,A),shared=Object.keys(A).filter(id=>A[id]>0&&B[id]>0).length;
     const ca=capOf(a),cb=capOf(b),sw=X(a)-X(b),ng=gap+sw;
     const col=(m,L,cap)=>`<div class="dqc"><div class="dqh">${cdot(m)}<b>${esc(m.he)}</b><span>${T(m)}</span></div><small class="dql">רק אצלו בהרכב</small>${L.length?L.slice(0,3).map(p=>`<div class="dqp">${shirt(p.team,p.pos===1)}<bdi>${esc(p.name)}</bdi>${cap&&cap.id===p.id?'<i class="dqcap">C</i>':''}<b>${p.xp.toFixed(1)}</b></div>`).join('')+(L.length>3?`<small class="dqm">ועוד ${L.length-3}</small>`:''):'<small class="dqm">אין. ההרכב שלו כלול כולו אצל היריב</small>'}</div>`;
-    const capL=ca&&cb?(ca.id===cb.id?`לשניהם אותו קפטן מהמחזור הקודם: ${nmb(ca.name)}`:`הקפטן מהמחזור הקודם: <span class="dqcp"><bdi>${esc(ca.name)}</bdi> <b>${ca.xp.toFixed(1)}</b></span> מול <span class="dqcp"><bdi>${esc(cb.name)}</bdi> <b>${cb.xp.toFixed(1)}</b></span>`):'';
+    const capL=ca&&cb?(ca.id===cb.id?`לשניהם אותו קפטן מהמחזור הקודם: ${nmb(HEn(ca.name))}`:`הקפטן מהמחזור הקודם: <span class="dqcp"><bdi>${esc(ca.name)}</bdi> <b>${ca.xp.toFixed(1)}</b></span> מול <span class="dqcp"><bdi>${esc(cb.name)}</bdi> <b>${cb.xp.toFixed(1)}</b></span>`):'';
     const verdict=Math.abs(sw)<0.5?`לפי התחזית: מחזור שקול, הפער נשאר בערך ${gap}`:sw>0?`לפי התחזית: ${esc(a.he)} צפוי להגדיל את הפער לכ־${Math.round(ng)}`:ng<-0.5?`לפי התחזית: ${esc(b.he)} צפוי לעקוף`:Math.abs(ng)<0.5?`לפי התחזית: ${esc(b.he)} צפוי להשוות`:`לפי התחזית: ${esc(b.he)} צפוי לצמצם לכ־${Math.round(ng)}`;
     const mine=me&&(a.slug===me||b.slug===me);
     return `<div class="dq${mine?' me':''}"><div class="dqt"><span>מקום ${oP.indexOf(a)+1} מול ${oP.indexOf(b)+1}</span><strong>${gap===0?'שוויון':`פער ${gap}`}</strong><span>${shared} משותפים בהרכב</span></div><div class="dqb">${col(a,oa,ca)}${col(b,ob,cb)}</div>${capL?`<p class="dqk">${capL}</p>`:''}<p class="dqv${sw<-0.5?' up':''}">${verdict}</p></div>`;};
