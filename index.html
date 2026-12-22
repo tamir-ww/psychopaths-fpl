@@ -822,6 +822,10 @@ details.how>summary{min-height:36px}
 .lvsi .wr{display:block;width:100%;font-size:11px;color:var(--soft)}.lvsi .wr i{font-style:normal;font-weight:800}.lvsi .wr i.up{color:light-dark(#00874a,#00b862)}.lvsi .wr i.dn{color:var(--red)}
 .mline{margin:8px 0 0;font-weight:700;font-size:14px}
 .kclose{margin:0 0 14px}.kch{margin:0 0 8px;font-size:17px}.kps{display:flex;flex-wrap:wrap;gap:6px}.kpc{display:inline-flex;align-items:center;gap:5px;background:var(--card);border-radius:999px;padding:4px 10px 4px 6px;font-size:14px}.kpc svg,.kpc img{width:20px;height:20px}.kpc em{font-style:normal;font-weight:900;color:light-dark(#00874a,#00ff85)}.kpc.kb{outline:1.5px dashed var(--soft)}.kbl{margin:10px 0 6px;font-size:14px;color:var(--soft)}
+.hmnext{background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 14px}.hmnh{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}.hmnh span{flex:1;font-weight:800;font-size:15px}.hmnh b{font:900 15px Heebo,sans-serif;color:light-dark(#00874a,#00ff85);white-space:nowrap}.hmnh i{font-style:normal;color:var(--soft)}
+.hmchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hmchip{font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--bg);color:var(--ink);text-decoration:none;border:1px solid var(--hair)}.hmchip.dn{border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.hmprev{display:grid;gap:2px;background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 14px;text-decoration:none;color:var(--ink)}.hmprev .hmnk{font-size:12.5px;color:var(--soft);font-weight:700}.hmprev b{font-size:15.5px;line-height:1.3}.hmprev small{font-size:13px;color:var(--soft)}
+.hmpulse{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 18px;padding:10px 14px;border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);font-size:13.5px}.hmpulse b{font-weight:800}
 .lvmv{font-style:normal;font-weight:800;font-size:.85em;margin-inline-start:4px}.lvmv.up{color:#00a85a}.lvmv.dn{color:var(--red,#e90052)}
 </style>
 </head>
@@ -2164,13 +2168,14 @@ function renderHome(){const H=homeMoment(),g=H.g,ms=MG(),me=meGet();let hero='',
         <div class="hmpr" aria-hidden="true">${FS.map(f=>`<i class="${f.st===2?'d':f.st===1?'n':''}"></i>`).join('')}</div>${nxt?`<p class="hmsub">${nxt.st===1?'עכשיו':'הבא'}: <bdi>${esc(nxt.h)}–${esc(nxt.a)}</bdi>${nxt.st===1?` <b><bdi dir="ltr">${lvScore(nxt)}</bdi></b>`:` · ${esc(wd(nxt.t))}`}</p>`:''}`;
       cols=['מחזור','סה״כ','נשארו'];const hi=Math.max(...M.rows.map(r=>r.live)),lo=Math.min(...M.rows.map(r=>r.live));
       rows=M.rows.map(r=>({m:r.m,pl:r.pl,a:r.live,b:r.tot,c:r.left.length+(r.cap&&!r.capDone?'<i class="hmc">C</i>':''),mv:r.prev-r.pos,hi:r.live===hi&&hi>lo,lo:r.live===lo&&hi>lo}));
-      const R=L.race[0];if(R){const nm=a=>andJ(a.slice(0,2).map(z=>z.p.name));card(R.gap?`${R.r.m.he} יכול לעקוף את ${R.a.m.he}`:`${R.r.m.he} ו${R.a.m.he} שווים`,[R.mine.length?`${nm(R.mine)} אצלו`:'',R.theirs.length?`${nm(R.theirs)} אצל ${R.a.m.he}`:'',R.fx?`\u2066${R.fx.h}–${R.fx.a}\u2069 ${wd(R.fx.t)}`:''].filter(Boolean).join(' · '),R.gap?`פער ${R.gap}`:'',stage+'@lv-race');}
+      const R=L.race[0];if(R){const nm=a=>a.slice(0,2).map(z=>z.p.name).join(', ');card(R.gap?`${R.r.m.he} יכול לעקוף את ${R.a.m.he}`:`${R.r.m.he} ו${R.a.m.he} שווים`,[R.mine.length?`${nm(R.mine)} אצלו`:'',R.theirs.length?`${nm(R.theirs)} אצל ${R.a.m.he}`:'',R.fx?`\u2066${R.fx.h}–${R.fx.a}\u2069 ${wd(R.fx.t)}`:''].filter(Boolean).join(' · '),R.gap?`פער ${R.gap}`:'',stage+'@lv-race');}
       const K=L.key[0];if(K){const ex=ms.map(m=>({m,v:K.ex[m.id]})).sort((a,b)=>b.v-a.v),up=tieEnd(ex),dn=tieEnd(ex,true);card(`המשחק שיכריע: \u2066${K.h}–${K.a}\u2069`,`${up.m.he} ${plV(up.n,'הכי מרוויח','הכי מרוויחים')}${dn&&dn.v<0?`, ${dn.m.he} ${plV(dn.n,'הכי חשוף','הכי חשופים')}`:''}`,K.st===1?'עכשיו':wd(K.t),stage+'@lv-left');}
       const Z=L.moments.map(z=>({z,w:L.swing(z.p)})).find(o=>o.w.who.length);if(Z)card(`${Z.z.p.name} עשה ${Z.z.p.pts}`,`${andJ(Z.w.who.map(m=>m.he))} ${Z.w.v>0?plV(Z.w.who.length,'מרוויח','מרוויחים'):plV(Z.w.who.length,'מפסיד','מפסידים')} מול שאר הליגה`,`${Z.w.v>0?'+':'−'}${Math.abs(Z.w.v)}`,stage+'@lv-sofar',Z.w.v>0?'up':'dn');
       if(me){const r=M.rows.find(x=>x.m.slug===me),nd=r&&L.need.find(z=>z.m.id===r.m.id);if(r)mine=`<p><b>${r.live}</b> במחזור · מקום ${r.pl} · ${r.left.length?`עוד ${r.left.length} שחקנים`:'סיימת את המחזור'}</p>${nd&&nd.up.length?`<p class="hmmn">צריך שיעשו הרבה: ${andH(nd.up.map(q=>`<bdi>${esc(q.p.name)}</bdi>${q.c?' (C)':''}`))}</p>`:''}`;}}}
   if(H.k==='open'){const P=D.gw[g].preview,cp=Object.entries(P.captains||{}).sort((a,b)=>b[1].length-a[1].length);
-    hero=`<p class="hmk">מחזור ${g} · אחרי הדדליין</p><h1>${esc(P.headline||`מחזור ${g}`)}</h1>${cp.length?`<p class="hmsub">הסרט: ${cp.map(([n,w])=>`<bdi>${esc(n)}</bdi>${w.length>1?` <bdi dir="ltr">×${w.length}</bdi>`:''}`).join(' · ')}</p>`:''}`;
-    (P.watch||[]).slice(0,3).forEach(w=>card(w[0],w[1],'',stage+'@watch'));}
+    hero=`<p class="hmk">מחזור ${g} · אחרי הדדליין</p><h1>${esc(P.eo?openHead(g):(P.headline||`מחזור ${g}`))}</h1>${cp.length?`<p class="hmsub">הסרט: ${cp.map(([n,w])=>`<bdi>${esc(n)}</bdi>${w.length>1?` <bdi dir="ltr">×${w.length}</bdi>`:''}`).join(' · ')}</p>`:''}`;
+    (P.watch||[]).slice(0,3).forEach(w=>card(w[0],w[1],'',stage+'@watch'));
+    if(!cards.length&&P.eo){try{openNum(g).filter(c=>c.k!=='cap').slice(0,3).forEach(c=>card(c.t,c.s,c.n,stage+'@pv-num',c.tone==='g'?'up':c.tone==='b'?'dn':''));}catch(e){}}}
   if(H.k==='pre'){let M;try{M=preModel(g);}catch(e){console.warn(e);}
     const dl=D.next.deadline,ago=new Date(dl)-Date.now();
     hero=`<p class="hmk">לפני הדדליין · מחזור ${g}</p><h1>הדדליין ${esc(dlRel(dl))}</h1><p class="hmsub"><b id="hmcd">${esc(cdTxt(ago))}</b>${M&&M.caps[0]?` · הקפטן הכי חזק לפי התחזית: <bdi>${esc(M.caps[0].name)}</bdi>`:''}</p>`;
@@ -2186,19 +2191,33 @@ function renderHome(){const H=homeMoment(),g=H.g,ms=MG(),me=meGet();let hero='',
   if(H.k==='final'){const i=g-1,C=(D.gw[g]&&D.gw[g].final)||{},A=autoFinal(g),o=orderAt(g),pts=ms.map(m=>md(m.id).pts[i]),hi=Math.max(...pts),lo=Math.min(...pts),K=ms.filter(m=>md(m.id).pts[i]===hi),Fl=ms.filter(m=>md(m.id).pts[i]===lo),T=m=>md(m.id).tot[i];
     hero=`<p class="hmk">סיכום מחזור ${g}</p><h1>${esc(C.headline||A.headline||'')}</h1><p class="hmsub"><span class="hmkg">${plV(K.length,'מלך','מלכים')}: ${esc(andJ(K.map(m=>m.he)))} ${hi}</span> <span class="hmfl">תחתית: ${esc(andJ(Fl.map(m=>m.he)))} ${lo}</span></p>`;
     rows=o.map((m,r)=>({m,pl:tieLab(o,z=>T(z),r),a:md(m.id).pts[i],b:T(m),c:r?`<bdi dir="ltr">−${T(o[0])-T(m)}</bdi>`:'–',mv:g>1?posAt(g-1,m.id)-(r+1):0,hi:md(m.id).pts[i]===hi,lo:md(m.id).pts[i]===lo}));
-    const J=C.jabs||[];J.slice(0,3).forEach(j=>card(j[0],j[2],'',stage+'@jabs-h'));
-    if(cards.length<3){try{finalFacts(g).spice.slice(0,3-cards.length).forEach(z=>card(z.t,'','',stage+'@f-spice'));}catch(e){}}
+    try{finalCards(g).slice(0,3).forEach(c=>card(c.t,c.s,c.n,stage+'@f-num',c.tone==='g'?'up':c.tone==='b'?'dn':''));}catch(e){}
+    if(cards.length<3){const J=C.jabs||[];J.slice(0,3-cards.length).forEach(j=>card(j[0],j[2],'',stage+'@jabs-h'));}
     if(me){const m=ms.find(x=>x.slug===me);if(m){const d=md(m.id).d[i],r=o.indexOf(m)+1,mv=g>1?posAt(g-1,m.id)-r:0;mine=`<p><b>${md(m.id).pts[i]}</b> במחזור · מקום ${r}${mv?` <span class="fmv ${mv>0?'up':'dn'}">${mv>0?'▲':'▼'}${Math.abs(mv)}</span>`:''}</p><p class="hmmn">${d.top?`הכי טוב אצלך: ${esc(d.top[0])} (${d.top[1]})`:''}${d.cap?` · קפטן: ${esc(d.cap[0])} (${d.cap[1]})`:''}</p>`;}}}
   const tb=rows.length?`<div class="hmt" role="table" aria-label="הטבלה"><div class="hmr hmh" role="row"><span>#</span><span>מאמן</span>${cols.map(c=>`<span>${c}</span>`).join('')}</div>${rows.map(r=>`<a class="hmr${r.m.slug===me?' me':''}" role="row" href="#coach-${r.m.slug}"><span class="hmp">${r.pl}${r.mv?`<i class="hmv ${r.mv>0?'up':'dn'}">${r.mv>0?'▲':'▼'}</i>`:''}</span><span class="hmn">${cdot(r.m)}${esc(r.m.he)}</span><span class="hma${r.hi?' hi':r.lo?' lo':''}">${r.a}</span><span class="hmb">${r.b}</span><span class="hmx">${r.c}</span></a>`).join('')}</div>`:'';
   const cd=cards.slice(0,3).map(c=>{const [hr,jm]=c.href.split('@');return `<a class="hmcard ${c.cl}" href="${hr}"${jm?` data-hmjump="${jm}"`:''}><span class="hmct"><b>${esc(c.t)}</b>${c.s?`<small>${esc(c.s)}</small>`:''}</span>${c.n?`<span class="hmcn"><bdi dir="${/^[+−\-]?\d/.test(String(c.n))?'ltr':'auto'}">${esc(String(c.n))}</bdi></span>`:''}</a>`;}).join('');
   const meM=me&&ms.find(m=>m.slug===me);
+  /* the other half of the week: after a closing edition, what's coming; before or during a gameweek, how the last one ended */
+  let side='';
+  if(H.k==='final'&&D.next&&hasPre(D.next.gw)){const ng=D.next.gw,dl=D.next.deadline,ch=[];let M=null;try{M=preModel(ng);}catch(e){}
+    if(M&&M.inj.length)ch.push([M.inj.length===1?`${M.inj[0].name} בסימן שאלה`:`${M.inj.length} שחקנים בסימן שאלה`,'pre-inj','dn']);
+    try{const pm=priceMovers(0);if(pm.length)ch.push([`${pm.length} ${pm.length===1?'מחיר זז':'מחירים זזים'} הלילה`,'pre-pricef','']);}catch(e){}
+    if(M&&M.caps[0])ch.push([`הסרט לפי התחזית: ${HEn(M.caps[0].name)}`,'pre-cap','']);
+    if(ng<=19){const W=ms.filter(m=>['wildcard','freehit','bboost','3xc'].some(c=>!usedChip(m.id,c,ng-1)));if(W.length)ch.push([`${W.length===ms.length?'לכולם':W.length<=2?`ל${andJ(W.map(m=>m.he))}`:`ל־${W.length} מאמנים`} יש צ'יפ שנשרף אחרי מחזור 19`,'pre-chips','dn']);}
+    side=`<div class="hmnext"><a class="hmnh" href="#gw${ng}-pre"><span>מחזור ${ng} · הדדליין ${esc(dlRel(dl))}</span><b id="hmcd">${esc(cdTxt(new Date(dl)-Date.now()))}</b><i aria-hidden="true">←</i></a>${ch.length?`<div class="hmchips">${ch.map(([t,id,cl])=>`<a class="hmchip ${cl}" href="#gw${ng}-pre" data-hmjump="${id}">${esc(t)}</a>`).join('')}</div>`:''}</div>`;}
+  else if(H.k!=='final'&&D.current>=1&&H.g>D.current){const c=D.current,i=c-1,pts=ms.map(m=>md(m.id).pts[i]),hi=Math.max(...pts),lo=Math.min(...pts),K=ms.filter(m=>md(m.id).pts[i]===hi),Fl=ms.filter(m=>md(m.id).pts[i]===lo),C=(D.gw[c]&&D.gw[c].final)||{};
+    side=`<a class="hmprev" href="#gw${c}-final"><span class="hmnk">מחזור ${c} שהיה</span><b>${esc(C.headline||`מלך: ${andJ(K.map(m=>m.he))} ${hi}`)}</b><small>מלך: ${esc(andJ(K.map(m=>m.he)))} ${hi} · תחתית: ${esc(andJ(Fl.map(m=>m.he)))} ${lo}</small></a>`;}
+  let pulse='';try{const c=D.current;if(c>=3&&c<38){const od=oddsAt(c),W=[...od].sort((a,b)=>b.w-a.w),Lw=[...od].sort((a,b)=>b.l-a.l),p=x=>x<0.01?'<1%':Math.round(x*100)+'%',ml=monthLine(c);
+    pulse=`<a class="hmpulse" href="#season"><span><b>אליפות:</b> ${W.slice(0,2).map(x=>`${esc(x.m.he)} ${p(x.w)}`).join(' · ')}</span><span><b>הבור:</b> ${esc(Lw[0].m.he)} ${p(Lw[0].l)}</span>${ml?`<span>${esc(ml)}</span>`:''}</a>`;}}catch(e){}
   $('view').innerHTML=`<section class="band hm"><div class="in">
     <div class="hmhero">${hero}<div class="hmact">${shareRow('')}<a class="btn ghost hmgo" href="${stage}">${H.k==='pre'?'לכל ההכנות למחזור':H.k==='final'?'לסיכום המלא':'לדף המחזור'} ←</a></div><p class="status" id="st" role="status"></p></div>
+    ${side}
     ${tb}
+    ${pulse}
     ${cd?`<h2 class="hmh2">שווה לשים לב</h2><div class="hmcs">${cd}</div>`:''}
     ${meM&&mine?`<div class="hmme"><h2 class="hmh2">${cdot(meM)}שלך, ${esc(meM.he)}</h2>${mine}<a href="#coach-${meM.slug}">לפלאנר שלך ←</a></div>`:!me?`<div class="hmwho"><span>מי אתה? כך נסמן אותך ונציג לך את מה שרלוונטי</span><div class="mepick">${ms.map(m=>`<button type="button" data-me="${m.slug}" aria-pressed="false">${esc(m.he)}</button>`).join('')}</div></div>`:''}
   </div></section>`;
-  if(H.k==='pre'){clearInterval(window.__hmcd);window.__hmcd=setInterval(()=>{const e=$('hmcd');if(!e){clearInterval(window.__hmcd);return;}e.textContent=cdTxt(new Date(D.next.deadline)-Date.now());},30000);}}
+  if(H.k==='pre'||$('hmcd')){clearInterval(window.__hmcd);window.__hmcd=setInterval(()=>{const e=$('hmcd');if(!e){clearInterval(window.__hmcd);return;}e.textContent=cdTxt(new Date(D.next.deadline)-Date.now());},30000);}}
 const cdTxt=ms=>{if(ms<=0)return 'הדדליין עבר';const m=Math.floor(ms/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;return d?`עוד ${d} ${d===1?'יום':'ימים'} ו־${h} שעות`:h?`עוד ${h} שעות ו־${mi} דקות`:`עוד ${mi} דקות`;};
 /* a card on the home page opens the stage page at the right section */
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-hmjump]');if(!a)return;e.preventDefault();const id=a.dataset.hmjump;location.hash=a.getAttribute('href');setTimeout(()=>{const t=document.getElementById(id);if(t){const sct=t.closest('section')||t;scrollTo({top:sct.getBoundingClientRect().top+scrollY-110,behavior:'smooth'});}},350);});
