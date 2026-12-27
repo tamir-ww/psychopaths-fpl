@@ -3410,7 +3410,7 @@ function openHead(g){const P=D.gw[g].preview,E=eoModel(g),ms=MG(),N=ms.length,he
   const caps=[...E.caps].sort((a,c)=>c.cap.length-a.cap.length),cs=caps.length===1?`כולם על ${HEn(caps[0].name)}`:caps.find(c=>c.cap.length===1&&caps[0].cap.length>=N-2)?(()=>{const z=caps.find(c=>c.cap.length===1);return `${z.cap[0].he} הלך לבד עם ${HEn(z.name)}`;})():`${caps[0].cap.length} על ${HEn(caps[0].name)}, ${caps.slice(1).map(c=>`${c.cap.length===1?'אחד':c.cap.length} על ${HEn(c.name)}`).join(', ')}`;
   const ch=Object.entries(P.chips||{}),hit=Object.entries(P.hits||{}),CHV={bboost:"שלף בנץ' בוסט",'3xc':'שלף טריפל קפטן',freehit:'שלף פרי היט',wildcard:'שלף וויילדקארד'};
   const lead=ch.length?`${andJ(ch.map(([id,c])=>`${heI(id)} ${CHV[c]||'שלף צ\'יפ'}`))}`:hit.length?`${andJ(hit.map(([id,h])=>heI(id)))} ${hit.length>1?'לקחו':'לקח'} מינוס`:'';
-  if(lead)return `${lead}, ו${cs}`;
+  if(lead)return caps.length>2?lead:`${lead}, ו${cs}`;
   const d=(P.diffs||[]).slice().sort((a,c)=>a[6]-c[6])[0];return d&&caps.length===1?`${cs}, ו${heI(d[1])} מהמר על ${d[0]}`:cs;}
 function openNum(g){const P=D.gw[g].preview,E=eoModel(g),ms=MG(),N=ms.length,C=[],b=g-1,heI=id=>(ms.find(m=>String(m.id)===String(id))||{}).he||'';
   if(!E)return C;
@@ -3518,12 +3518,12 @@ function posterNum(o){
   return waOut(cv,Math.min(H,Math.ceil(y+24)));
 }
 function posterOpenNum(g){const Pv=D.gw[g].preview,E=eoModel(g);if(!E)return posterOpeningCard(g);
-  const caps=[...E.caps].sort((a,c)=>c.cap.length-a.cap.length),band=caps.map(c=>c.cap.length===1?`${HEn(c.name)} · ${c.cap[0].he}`:`${HEn(c.name)} \u2066×${c.cap.length}\u2069`);
-  const C=openNum(g).filter(c=>c.k!=='cap'||caps.length>1),M=pvMatchList(g)[0];
+  const caps=[...E.caps].sort((a,c)=>c.cap.length-a.cap.length),band=caps.map(c=>c.cap.length<=2?`${HEn(c.name)} · ${andJ(c.cap.map(m=>m.he))}`:`${HEn(c.name)} \u2066×${c.cap.length}\u2069`);
+  const C=openNum(g).filter(c=>c.k!=='cap'),M=pvMatchList(g)[0];
   const box=M?{lab:'המשחק של המחזור',tone:'n',title:`${M.home} נגד ${M.away}${M.when?` · ${M.when}`:''}`,lines:[M.own.slice(0,5).map(p=>`${p.name} ${p.st.length}/${E.N}`).join(' · '),[M.up.v>0.4?`${M.up.m.he} ${plV(M.up.n,'הכי מרוויח','הכי מרוויחים')} ממנו`:'',M.dn.v<-0.4?`${M.dn.m.he} ${plV(M.dn.n,'הכי חשוף','הכי חשופים')}`:''].filter(Boolean).join(' · ')].filter(Boolean)}:null;
   const K=(D.gw[g].kick||[]).filter(k=>k[2]).sort((a,c)=>Date.parse(a[2])-Date.parse(c[2]))[0];
   const hd=openHead(g),saysCap=caps.length===1&&hd.includes(HEn(caps[0].name));
-  return posterNum({top:`פסיכו פאנטזי · מחזור ${g} · אחרי הדדליין`,head:hd,band:saysCap?null:band,cards:C,ctitle:'המספרים של הפתיחה',box,
+  return posterNum({top:`פסיכו פאנטזי · מחזור ${g} · אחרי הדדליין`,head:hd,band:saysCap?null:band,cards:hd.includes('שלף')?C.map(c=>/^אצלנו: /.test(c.s||'')?{...c,s:''}:c):C,ctitle:'המספרים של הפתיחה',box,
     foot:[K&&Date.parse(K[2])>Date.now()?`שריקת פתיחה: ${K[0]}–${K[1]} · ${new Date(K[2]).toLocaleString('he-IL',{weekday:'long',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'})}`:'']});}
 function posterLiveNum(g){const L=liveData(g),{M,F}=L,FS=[...F].sort((a,b)=>a.t-b.t),nxt=FS.find(f=>f.st===1)||FS.find(f=>f.st===0);
   const capLeft=r=>r.cap&&F.some(f=>(f.h===r.cap.team||f.a===r.cap.team)&&f.st<2);
