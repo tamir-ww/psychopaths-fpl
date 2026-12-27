@@ -73,8 +73,8 @@ async function build(get, CUR, log = () => {}) {
     rows.sort((a, b) => a[0] - b[0]); o.ledger = rows;
     // sold: what each sold player made after he left, until bought back (wildcards and free hits excluded)
     o.sold = T[id].filter(t => t.event <= G && !fh.has(t.event) && chipAt(id, t.event) !== 'wildcard').map(t => {
-      const back = T[id].filter(u => u.element_in === t.element_out && u.event > t.event).sort((a, b) => a.event - b.event)[0];
-      const end = back ? back.event - 1 : G; let s0 = 0, n = 0; for (let g = t.event; g <= end; g++) { s0 += pts(g, t.element_out); n++; }
+      const back = T[id].filter(u => u.element_in === t.element_out && u.event > t.event && !fh.has(u.event)).sort((a, b) => a.event - b.event)[0];
+      const end = back ? back.event - 1 : G; let s0 = 0, n = 0; for (let g = t.event; g <= end; g++) { if (fh.has(g)) continue; s0 += pts(g, t.element_out); n++; }
       return [nm(t.element_out), t.event, s0, n, back ? back.event : 0, nm(t.element_in)];
     });
     const clean = rows.filter(r => !r[6]).map(r => ({ r, v: r[3] - r[4] }));
@@ -128,12 +128,17 @@ async function build(get, CUR, log = () => {}) {
   // ---- planner ----
   const pg = started || G, C = {}, Eset = new Set();
   for (const id of ids) {
-    const P = PK[id][pg]; if (!P) continue; const hc = H[id].current.find(x => x.event === pg) || {};
+    const now = PK[id][pg]; if (!now) continue;
     const fh = new Set(m[id].chips.filter(c => c[0] === 'freehit').map(c => c[1]));
-    const sq = P.picks.map(p => { let mp = 0, mw = 0, ms = 0, mc = 0; for (let g = 1; g <= G; g++) { if (fh.has(g)) continue; const q = PK[id][g] && PK[id][g].picks.find(z => z.element === p.element); if (!q) continue; mw++; if (q.multiplier > 0) ms++; if (q.is_captain) mc++; mp += q.multiplier * pts(g, p.element); } Eset.add(p.element); return [p.element, p.position, p.multiplier, p.is_captain ? 1 : p.is_vice_captain ? 2 : 0, mp, mw, ms, mc]; });
+    // a free hit lasts one gameweek: the squad, the bank and the prices go back to the last gameweek without one
+    let bg = pg; if (now.active_chip === 'freehit') { fh.add(pg); for (bg = pg - 1; bg > 0 && (fh.has(bg) || !PK[id][bg]); bg--); if (!bg) { log(`no squad before the free hit for ${id}`); bg = pg; } }
+    const P = PK[id][bg], hc = H[id].current.find(x => x.event === bg) || {}, bb = P.active_chip === 'bboost';
+    // the multipliers of a finished chip do not carry over: the bench goes back to the bench, the captain back to x2
+    const mul = p => bb && p.position > 11 ? 0 : Math.min(2, p.multiplier);
+    const sq = P.picks.map(p => { let mp = 0, mw = 0, ms = 0, mc = 0; for (let g = 1; g <= G; g++) { if (fh.has(g)) continue; const q = PK[id][g] && PK[id][g].picks.find(z => z.element === p.element); if (!q) continue; mw++; if (q.multiplier > 0) ms++; if (q.is_captain) mc++; mp += q.multiplier * pts(g, p.element); } Eset.add(p.element); return [p.element, p.position, mul(p), p.is_captain ? 1 : p.is_vice_captain ? 2 : 0, mp, mw, ms, mc]; });
     // sell prices from purchase prices (transfers), initial squad bought at the start price
     const sell = {}; P.picks.forEach(p => { const e = EL[p.element], buy = [...T[id]].filter(t => t.element_in === p.element && !fh.has(t.event)).sort((a, b) => b.event - a.event)[0], pp = buy ? buy.element_in_cost : e.now_cost - e.cost_change_start; sell[p.element] = e.now_cost > pp ? pp + Math.floor((e.now_cost - pp) / 2) : e.now_cost; });
-    C[id] = { bank: num(hc.bank), val: num(hc.value), chip: P.active_chip || null, sq, sell };
+    C[id] = { bank: num(hc.bank), val: num(hc.value), chip: now.active_chip || null, from: bg, sq, sell };
   }
   // the return date in the news ("Expected back 02 Jan", "Suspended until 28 Dec"): YYYY-MM-DD, '?' when it says unknown, else null
   const backOf = n => { if (!n) return null; const m = /(?:expected back|until)\s+(\d{1,2})\s+([A-Za-z]{3})/i.exec(n); if (!m) return /unknown return/i.test(n) ? '?' : null; const mo = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(m[2].toLowerCase()); if (mo < 0) return null; let d = Date.UTC(new Date().getUTCFullYear(), mo, +m[1]); if (d < Date.now() - 60 * 864e5) d = Date.UTC(new Date().getUTCFullYear() + 1, mo, +m[1]); return new Date(d).toISOString().slice(0, 10); };

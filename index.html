@@ -316,7 +316,7 @@ a.team{color:inherit;text-decoration:none}a.team:hover{color:var(--red)}
 .chg{display:grid;gap:4px}.chh,.chr{display:grid;grid-template-columns:5.5em repeat(4,minmax(0,1fr));gap:4px;align-items:center;text-align:center}.chh span{font-size:12px;color:var(--soft);font-weight:700}.chr b{text-align:start}.chr span{padding:6px 0;border-radius:8px;font-weight:900}.ca{background:light-dark(#d9fbe9,#0b3a26);color:light-dark(#00874a,#00ff85)}.cu{background:var(--card);color:var(--soft)}
 .pst{width:100%}
 @media(max-width:700px){.pcs{grid-template-columns:repeat(2,minmax(0,1fr))}.pcs .pcc.top{grid-column:1/-1}.pfr{grid-template-columns:3.2em minmax(0,1fr) auto minmax(0,1fr) 3.4em;gap:2px 6px;padding:7px 8px}.pt .shirt{width:24px;height:22px}.pt b{font-size:14px}.pt{gap:4px}.chh,.chr{grid-template-columns:4.5em repeat(4,minmax(0,1fr))}.chh span{font-size:10.5px}}
-.txch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px}.txch button{flex:none;font:700 12.5px Heebo,sans-serif;border:1px solid var(--hair);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer}.txch button[aria-pressed=true]{background:#37003c;color:#fff;border-color:#37003c}.txch button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.fhn{margin:8px 0;padding:9px 13px;border-radius:12px;background:var(--card);border-inline-start:4px solid #04f5ff;font-size:14px;font-weight:700;line-height:1.45}.txch button small{font-weight:600;display:inline-block;white-space:pre}.txch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px}.txch button{flex:none;font:700 12.5px Heebo,sans-serif;border:1px solid var(--hair);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer}.txch button[aria-pressed=true]{background:#37003c;color:#fff;border-color:#37003c}.txch button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
 .txa{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.8em,1fr));gap:6px;margin:10px 0}.txa .btn{justify-content:center;text-align:center}
 .psh{position:relative}.pshg{display:none;width:42px;height:5px;border-radius:3px;background:var(--hair);margin:0 auto 10px}@media(max-width:900px){.pshg{display:block}}.pshx{position:absolute;top:-2px;inset-inline-start:-4px;border:0;background:none;font-size:20px;color:var(--soft);cursor:pointer;padding:6px}.psh .pdh{padding-inline-start:28px}.pshx2{margin-inline-start:auto;text-align:center}.pshx2 b{display:block;font-size:24px;font-weight:900;line-height:1}.pshx2 small{font-size:11px;color:var(--soft);font-weight:700}
 .pmore{margin-top:10px;border-top:1px solid var(--hair);padding-top:8px}.pmore summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--soft)}.pmore .pdh{display:none}
@@ -1019,6 +1019,10 @@ const h2hAt=g=>{const ms=MG(),r={};ms.forEach(a=>{r[a.id]={};ms.forEach(b=>{if(a
 const PHM=()=>(D.phases||[]).filter(p=>/[\u0590-\u05FF]/.test(p[0]));
 const phaseOf=g=>PHM().find(p=>g>=p[1]&&g<=p[2]);
 const monthTable=(p,g)=>MG().map(m=>{let v=0;for(let k=p[1];k<=Math.min(p[2],g);k++)v+=md(m.id).pts[k-1]-md(m.id).hits[k-1];return {m,v};}).sort((a,b)=>b.v-a.v);
+const chHalf=g=>g<=19?[1,19]:[20,38],CHN=()=>NXT()||D.current+1;
+/* used before gameweek g (a chip of the gameweek in progress counts too), and what is still left for the next gameweek */
+const usedBefore=(id,c,g=CHN())=>{const u=md(id).chips.find(x=>x[0]===c&&x[1]>=chHalf(g)[0]&&x[1]<g);return u?u[1]:null;};
+const chipsNow=id=>['wildcard','freehit','bboost','3xc'].filter(c=>!usedBefore(id,c)).map(c=>CHIP[c]).join(', ')||'אין';
 const usedChip=(id,c,g)=>{const h=g<=19?[1,19]:[20,38];const u=md(id).chips.find(x=>x[0]===c&&x[1]>=h[0]&&x[1]<=Math.min(g,h[1]));return u?u[1]:null;};
 const secSplit=h=>{const out=[];let i=0;while(true){const a=h.indexOf('<section',i);if(a<0)break;let b=h.indexOf('<section',a+8);if(b<0)b=h.length;out.push(h.slice(a,b));i=b;}return out;};
 const secPick=(h,ids,keep)=>secSplit(h).filter(x=>ids.some(id=>x.includes(`id="${id}"`))===keep).join('');
@@ -1418,7 +1422,7 @@ function renderFixtures(embed){
   const cc={};F.coach.forEach(c=>{if(c.cap)cc[c.cap.name]=(cc[c.cap.name]||0)+1;});const majCap=Object.keys(cc).sort((a,b)=>cc[b]-cc[a])[0],majT=(F.coach.find(c=>c.cap&&c.cap.name===majCap)||{cap:{}}).cap.team;
   const spread=cz.avg-c0.avg,caps=[...new Set(F.coach.map(c=>c.cap&&c.cap.name).filter(Boolean))],oneCap=caps.length===1;
   const jH=F.gm.indexOf(Math.max(...F.gm)),jE=F.gm.indexOf(Math.min(...F.gm)),gH=G[jH],gE=G[jE];
-  const bb=ms.filter(m=>!usedChip(m.id,'bboost',D.current)).map(m=>m.he),tc=ms.filter(m=>!usedChip(m.id,'3xc',D.current)).map(m=>m.he);
+  const bb=ms.filter(m=>!usedBefore(m.id,'bboost')).map(m=>m.he),tc=ms.filter(m=>!usedBefore(m.id,'3xc')).map(m=>m.he);
   const head=spread<0.15?`הלוחות כמעט זהים: ההבדל בדיפרנשלים`:`ל${c0.m.he} הלוח הכי נוח, ל${cz.m.he} הכי עקום`;
   let h=`<section class="band lead"><div class="in"><h1>${esc(head)}</h1><p class="dek">${esc(`מחזורים ${rng}, לפי 11 השחקנים שפתחו אצל כל מאמן במחזור ${F.sqGw} ודירוג הקושי של FPL (1 קל, 5 סיוט). ${c0.m.he} עם הלוח הכי נוח (${f3(c0.avg)}), ${cz.m.he} עם הכי קשה (${f3(cz.avg)}). ${spread<0.15?'הפער קטן כי כולם מחזיקים את אותו הבסיס, אז מה שמכריע זה השחקנים שרק לך יש.':''}`)}</p>
    <div class="facts"><div><b>${gH}</b><span>המחזור הכי קשה (${f3(F.gm[jH])})</span></div><div><b>${gE}</b><span>המחזור הכי נוח (${f3(F.gm[jE])})</span></div>${majCap?`<div><b>${f2(fxAvg(majT))}</b><span>הלוח של ${esc(majCap)}, הקפטן של ${cc[majCap]===F.coach.length?'כולם':cc[majCap]+' מאמנים'}</span></div>`:''}</div></div></section>`;
@@ -1497,15 +1501,15 @@ function planInsights(id){const sq=planSquad(id),xi=sq.filter(p=>p.mult>0),bn=sq
   {const DM=decisionModel(D.current),k=DM.findIndex(z=>z.m.id===id),z=DM[k];I.push(['מדד ההחלטות',`מקום ${tieLab(DM,q=>q.net,k)} בליגה, מאזן ${plS(z.net)}`,`${z.tr>=0?'הרוויח':'הפסיד'} ${Math.abs(z.tr)} נקודות מהעברות, והשאיר ${z.lost} נקודות בחוץ: ${z.lineup} מהרכב לא נכון, ${z.cap} מקפטן לא נכון${z.hits?` ו-${z.hits} מקנסות`:''}.`]);}
   return I;}
 const txN=n=>n===1?'העברה אחת':`${n} העברות`;
-function chipPlan(id){if(!hasFx())return null;const g0=D.current,G=fxGws().filter(g=>g<=19).slice(0,5),left=chipRisk(id,g0).left;if(!G.length)return {left,G,rows:[]};
+function chipPlan(id){if(!hasFx())return null;const g0=D.current,G=fxGws().filter(g=>g<=chHalf(CHN())[1]).slice(0,5),left=chipRisk(id,g0,CHN()).left;if(!G.length)return {left,G,rows:[]};
   const sq=planSquadX(id),xi=sq.filter(p=>p.mult>0),bn=sq.filter(p=>p.mult===0);
   const rows=G.map(g=>{const xs=xi.map(p=>({p,x:preXp(g,p)})),cap=xs.reduce((a,b)=>b.x>a.x?b:a,xs[0]),bench=bn.reduce((s,p)=>s+preXp(g,p),0),tot=xs.reduce((s,o)=>s+o.x,0)+cap.x,blank=xi.filter(p=>!preFdr(g,p.team).length).length,dbl=xi.filter(p=>preFdr(g,p.team).length>1).length;return {g,bench,cap,tot,blank,dbl};});
   return {left,G,rows};}
-function chipSection(m){const P=chipPlan(m.id);if(!P)return '';const L=P.left;
-  if(!L.length)return sec('c-chip',"מתי להפעיל צ'יפ",`<p class="lede2">${esc(`${m.he} כבר ניצל את כל הצ'יפים של החצי הראשון. הסט השני נפתח במחזור 20.`)}</p>`);
+function chipSection(m){const P=chipPlan(m.id);if(!P)return '';const L=P.left,HE=chHalf(CHN())[1];
+  if(!L.length)return sec('c-chip',"מתי להפעיל צ'יפ",`<p class="lede2">${esc(`${m.he} כבר ניצל את כל הצ'יפים${HE===19?' של החצי הראשון. הסט השני נפתח במחזור 20':', לא נשאר כלום עד סוף העונה'}.`)}</p>`);
   if(!P.rows.length)return '';const R=P.rows,best=(f,mx=true)=>R.reduce((a,b)=>(mx?f(b)>f(a):f(b)<f(a))?b:a,R[0]),avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
-  const lines=[],hl={},lastG=P.G[P.G.length-1],wait=d=>` ההבדל מהממוצע קטן (${d.toFixed(1)} נקודות).${lastG<19?` אפשר לחכות ללוח של מחזורים ${lastG+1} עד 19, או למחזור כפול.`:''}`,hd=(m,g)=>m?'אין מחזור בולט':`מחזור ${g}`,bt=(m,g)=>m?`הכי טוב כרגע מחזור ${g}: `:'';
-  if(L.includes('bboost')){const b=best(r=>r.bench);hl.bench=b.g;const d=b.bench-avg(R.map(r=>r.bench)),mg=d<1;lines.push(["בנץ' בוסט",hd(mg,b.g),`${bt(mg,b.g)}הספסל צפוי לעשות ${b.bench.toFixed(1)}, מול ${avg(R.map(r=>r.bench)).toFixed(1)} בממוצע בחמשת המחזורים.${d<1?wait(d):''}`]);}
+  const lines=[],hl={},lastG=P.G[P.G.length-1],wait=d=>` ההבדל מהממוצע קטן (${d.toFixed(1)} נקודות).${lastG<HE?` אפשר לחכות ללוח של מחזורים ${lastG+1} עד ${HE}, או למחזור כפול.`:''}`,hd=(m,g)=>m?'אין מחזור בולט':`מחזור ${g}`,bt=(m,g)=>m?`הכי טוב כרגע מחזור ${g}: `:'';
+  if(L.includes('bboost')){const b=best(r=>r.bench);hl.bench=b.g;const d=b.bench-avg(R.map(r=>r.bench)),mg=d<1;lines.push(["בנץ' בוסט",hd(mg,b.g),`${bt(mg,b.g)}הספסל צפוי לעשות ${b.bench.toFixed(1)}, מול ${avg(R.map(r=>r.bench)).toFixed(1)} בממוצע במחזורים האלה.${d<1?wait(d):''}`]);}
   if(L.includes('3xc')){const b=best(r=>r.cap.x);hl.cap=b.g;const d=b.cap.x-avg(R.map(r=>r.cap.x)),mg=d<1.5;lines.push(['טריפל קפטן',hd(mg,b.g),`${bt(mg,b.g)}על ${b.cap.p.name}, שצפוי לעשות ${b.cap.x.toFixed(1)}. זה ${b.cap.x.toFixed(1)} נקודות נוספות.${d<1.5?wait(d):''}`]);}
   if(L.includes('freehit')){const b=best(r=>r.tot,false);hl.tot=b.g;const mg=avg(R.map(r=>r.tot))-b.tot<3;lines.push(['פרי היט',hd(mg,b.g),`${bt(mg,b.g)}המחזור הכי חלש של ההרכב, צפי ${b.tot.toFixed(1)}, מול ${avg(R.map(r=>r.tot)).toFixed(1)} בממוצע${b.blank?`, ו-${b.blank} שחקנים בלי משחק`:''}. פרי היט מחליף את כל ההרכב למחזור אחד, ולכן הכי שווה כשההרכב שלך חלש.${avg(R.map(r=>r.tot))-b.tot<3?wait(avg(R.map(r=>r.tot))-b.tot):''}`]);}
   if(L.includes('wildcard')){const fl=planSquadX(m.id).filter(p=>flagOf(p)).length;lines.push(['וויילדקארד','אין מחזור אחד',`הכי שווה לפני רצף משחקים טוב, או כשיש הרבה שחקנים שצריך להחליף. כרגע ${fl?`${fl} שחקנים בסגל עם דגל פציעה או ספק`:'אין בסגל שחקנים עם דגל'}.`]);}
@@ -1514,9 +1518,9 @@ function chipSection(m){const P=chipPlan(m.id);if(!P)return '';const L=P.left;
     ${L.includes('bboost')?`<tr><th>ספסל</th>${R.map(r=>cell('bench',r,r.bench.toFixed(1))).join('')}</tr>`:''}
     ${L.includes('3xc')?`<tr><th>קפטן</th>${R.map(r=>cell('cap',r,`${r.cap.x.toFixed(1)}<small>${esc(r.cap.p.name)}</small>`)).join('')}</tr>`:''}
     <tr><th>הרכב</th>${R.map(r=>cell('tot',r,`${r.tot.toFixed(1)}${r.blank?`<small>${r.blank} בלי משחק</small>`:r.dbl?`<small>${r.dbl} כפולים</small>`:''}`)).join('')}</tr></tbody></table></div>`;
-  return sec('c-chip',"מתי להפעיל צ'יפ",`<p class="lede2">${esc(`נשארו ל${m.he} ${L.map(c=>CHIP[c]).join(', ')} מהחצי הראשון, ואחרי מחזור 19 הם נשרפים. ככה זה נראה בחמשת המחזורים הקרובים, עם הסגל ${txState(m.id).list.length?'של הטיוטה':'הנוכחי'}:`)}</p>
+  return sec('c-chip',"מתי להפעיל צ'יפ",`<p class="lede2">${esc(`נשארו ל${m.he} ${L.map(c=>CHIP[c]).join(', ')} ${HE===19?'מהחצי הראשון, ואחרי מחזור 19 הם נשרפים':'לחצי השני'}. ככה זה נראה ${R.length===1?'במחזור הקרוב':`ב-${R.length} המחזורים הקרובים`}, עם הסגל ${txState(m.id).list.length?'של הטיוטה':'הנוכחי'}:`)}</p>
    <div class="chl">${lines.map(l=>`<div><span class="who">${esc(l[0])}</span><b>${esc(l[1])}</b><p>${esc(l[2])}</p></div>`).join('')}</div>${tb}
-   <p class="note">הצפי לכל מחזור לפי הלוח, בלי העברות עתידיות. מסומן: המחזור הכי שווה לכל צ'יפ.${P.G[P.G.length-1]<19?` הלוח ידוע רק עד מחזור ${P.G[P.G.length-1]}, אז מחזורים ${P.G[P.G.length-1]+1} עד 19 עוד לא בחישוב.`:''}</p>`);}
+   <p class="note">הצפי לכל מחזור לפי הלוח, בלי העברות עתידיות. מסומן: המחזור הכי שווה לכל צ'יפ.${P.G[P.G.length-1]<HE?` הלוח ידוע רק עד מחזור ${P.G[P.G.length-1]}, אז מחזורים ${P.G[P.G.length-1]+1} עד ${HE} עוד לא בחישוב.`:''}</p>`);}
 function planBest(sq,g=pgw()){const by=k=>sq.filter(p=>p.pos===k).map(p=>({p,x:xpG(p,g)})).sort((a,b)=>b.x-a.x);const G=by(1),D2=by(2),M=by(3),F=by(4);let best=null;
   for(let d=3;d<=5;d++)for(let m=2;m<=5;m++){const f=10-d-m;if(f<1||f>3||d>D2.length||m>M.length||f>F.length)continue;const xi=[G[0],...D2.slice(0,d),...M.slice(0,m),...F.slice(0,f)],v=xi.reduce((t,o)=>t+o.x,0);if(!best||v>best.v)best={v,xi,f:`${d}-${m}-${f}`};}
   if(!best)return null;const ids=new Set(best.xi.map(o=>o.p.id)),xs=[...best.xi].sort((a,b)=>b.x-a.x),bench=[...sq.filter(p=>!ids.has(p.id)&&p.pos===1),...sq.filter(p=>!ids.has(p.id)&&p.pos!==1).sort((a,b)=>xpG(b,g)-xpG(a,g))];
@@ -1665,16 +1669,16 @@ function capLeague(id,g,C){const ms=MG().filter(m=>m.id!==id&&hasPlan(m.id));if(
   if(L.id===C.id)return `🎯 ${top.who.length} מתוך ${n} האחרים צפויים לשים גם הם קפטן על ${C.name}. בחירה בטוחה: הקפטן לא יפתח פער מולם, וגם לא יסגור.`;
   return `🎯 ${top.who.length} מתוך ${n} האחרים צפויים לשים קפטן על ${L.name}${same?`, ו-${same.who.length} על ${C.name}`:''}. לפי הצפי ${C.name} עדיף ב-${d.toFixed(1)} נק', אבל זה הימור: אם ${L.name} יעשה יותר מ-${C.name}, ההפרש ילך ${top.who.length===1?`ל${top.who[0]}`:`ל-${top.who.length} המאמנים האלה`} ולא לך. הבחירה הבטוחה: ${L.name}.`;}
 function planSection(m){
-  if(!hasPlan(m.id))return '';const G=fxGws(),C=D.planner.C[m.id],ng=D.next?D.next.gw:null,dm=G.includes(ng)?String(ng):(G[0]?String(G[0]):'mp');
+  if(!hasPlan(m.id))return '';if(D.players)draftClean(m.id);const G=fxGws(),C=D.planner.C[m.id],ng=D.next?D.next.gw:null,dm=G.includes(ng)?String(ng):(G[0]?String(G[0]):'mp');
   const modes=[['fx','משחקים'],['n5','5 הבאים'],['xp','צפי'],['top','טופ 100'],['mp',"נק' אצלו"],['form','כושר'],['cost','מחיר']],nT=txState(m.id).list.length;
   const ddl=D.next?dlStr(D.next.deadline):'';
   /* the team first: gameweek picker, the pitch, then the transfer bar and the recommendation */
-  return `<section class="band cplan" style="padding-top:0"><div class="in"><h2 class="sec sr" id="c-plan">הפלאנר של ${esc(m.he)}</h2><div class="pgsel" id="pgsel">${pgSel(m.id)}</div>
+  return `<section class="band cplan" style="padding-top:0"><div class="in"><h2 class="sec sr" id="c-plan">הפלאנר של ${esc(m.he)}</h2><div class="pgsel" id="pgsel">${pgSel(m.id)}</div>${C.from&&C.from!==D.planner.gw?`<p class="fhn">${esc(`הפרי היט היה רק למחזור ${D.planner.gw}. למחזור ${ng||D.planner.gw+1} חוזר הסגל הרגיל, כמו שהיה במחזור ${C.from}.`)}</p>`:''}
    <div id="recmini">${recMini(m.id)}</div><div id="dstrip">${dStrip(m.id)}</div>
    <div class="pwrap"><div id="pitchbox">${planPitch(m.id,String(pgw()))}</div><div id="pdet" class="pdet"><p class="pdh0">בחרו שחקן במגרש.</p></div></div><div class="pback" id="pback" hidden></div><div class="swbar" id="swbar" role="status" hidden></div>
    <div class="pmrow"><span class="pml">מתחת לשחקן:</span><div class="pmode" role="group" aria-label="מה להציג מתחת לכל שחקן">${modes.map(([k,l])=>`<button type="button" data-pm="${k}" aria-pressed="${k==='fx'}">${esc(l)}</button>`).join('')}</div></div>
    ${D.players?`<div id="txbox">${txBar(m.id)}</div>`:''}<div id="recbox">${planRec(m.id)}</div><div id="worth">${worthBox(m.id)}</div>
-   <p class="note">הטיוטה נשמרת רק אצלך. הסגל ממחזור ${D.planner.gw}, ומה שאחרים עשו בינתיים רואים רק אחרי הדדליין. מחזור רחוק יותר = ניחוש פחות בטוח.</p></div></section>`
+   <p class="note">הטיוטה נשמרת רק אצלך. הסגל ממחזור ${C.from||D.planner.gw}, ומה שאחרים עשו בינתיים רואים רק אחרי הדדליין. מחזור רחוק יותר = ניחוש פחות בטוח.</p></div></section>`
    +chipSection(m);}
 function insSection(m){if(!hasPlan(m.id))return '';const I=planInsights(m.id);return sec('c-ins','מספרים מהסגל',`<div class="jabs">${I.map(x=>`<div class="jab"><span class="who">${esc(x[0])}</span><h3>${HEn(x[1])}</h3><p>${HEn(x[2])}</p></div>`).join('')}</div>`);}
 function planWire(m){const box=$('pitchbox');if(!box)return;const det=$('pdet'),bk=$('pback'),id=m.id,swb=$('swbar'),root=box.closest('.cplan');let kind='fx',PK=null;PVIEW='draft';SWP=null;
@@ -1858,7 +1862,7 @@ function priceSection(){
   const hH=hist.length?`<details class="fold inner"><summary><span class="ft">השבוע שהיה: מי עלה ומי ירד</span><span class="chev" aria-hidden="true"></span></summary><p class="pch">${hu.length?`<span class="up">▲ עלו:</span> ${hl(hu)}`:''}</p><p class="pch">${hd.length?`<span class="dn">▼ ירדו:</span> ${hl(hd)}`:''}</p><p class="note" style="margin-top:4px">שחקנים מהסגלים של הליגה, ב-7 הימים האחרונים. המספר: המחיר עכשיו.</p></details>`:'';
   return sec('pre-pricef','מי מתייקר ומי נזרק',`<p class="lede2">${esc(`מי מהשחקנים שלנו עומד להתייקר או לרדת, לפי המחשבון של FPL. המחירים זזים כל לילה ב־02:00: רוצים למכור מישהו שיורד? לפני הלילה. רוצים מישהו שעולה? עכשיו.`)}</p>${mv}${hH}<p class="note">מקור: FPL, עודכן ${esc(atH)}. האחוז: כמה השחקן קרוב לשינוי (100% = שינוי).</p>`);
 }
-const left19chips=m=>{try{const r=chipRisk(m.id,D.current);return r&&r.left||[];}catch(e){return [];}};
+const left19chips=m=>{try{const r=chipRisk(m.id,D.current,CHN());return r&&r.left||[];}catch(e){return [];}};
 function preModel(g){const ms=MG(),pl={};
   ms.forEach(m=>planSquad(m.id).forEach(p=>{const o=pl[p.id]=pl[p.id]||{...p,own:[],xi:[],capd:[]};o.own.push(m);if(p.mult>0)o.xi.push(m);if(p.cv===1)o.capd.push(m);}));
   const P=Object.values(pl).map(p=>({...p,xp:preXp(g,p),opp:preOpp(g,p.team)}));
@@ -1874,8 +1878,8 @@ function preLineup(g,m){const sq=planSquad(m.id).map(p=>({...p,xp:preXp(g,p)})),
   const ok=a=>{const c={1:0,2:0,3:0,4:0};a.forEach(p=>c[p.pos]++);return c[1]===1&&c[2]>=3&&c[2]<=5&&c[3]>=2&&c[3]<=5&&c[4]>=1&&c[4]<=3;};
   let best=null;XI.filter(x=>x.mult<2).forEach(x=>B.forEach(b=>{if((x.pos===1)!==(b.pos===1))return;if(!ok(XI.filter(z=>z!==x).concat([b])))return;const gn=b.xp-x.xp;if(!best||gn>best.gain+1e-9)best={o:x,i:b,gain:gn};}));
   return best&&best.gain>=1?best:null;}
-function chipWin(g){const F=D.fixtures||{},mx=Math.max(0,...Object.values(F).flatMap(a=>a.map(f=>f[0])));const end=Math.min(19,mx||g),W=[];for(let k=g;k<=end;k++)W.push(k);return W;}
-function preChipPlan(g,m){const left=(()=>{try{return chipRisk(m.id,D.current).left;}catch(e){return [];}})();const W=chipWin(g),sq=planSquad(m.id),XI=sq.filter(p=>p.slot<=11),B=sq.filter(p=>p.slot>11),out={left,W};
+function chipWin(g){const F=D.fixtures||{},mx=Math.max(0,...Object.values(F).flatMap(a=>a.map(f=>f[0])));const end=Math.min(chHalf(g)[1],mx||g),W=[];for(let k=g;k<=end;k++)W.push(k);return W;}
+function preChipPlan(g,m){const left=(()=>{try{return chipRisk(m.id,D.current,CHN()).left;}catch(e){return [];}})();const W=chipWin(g),sq=planSquad(m.id),XI=sq.filter(p=>p.slot<=11),B=sq.filter(p=>p.slot>11),out={left,W};
   if(left.includes('bboost')){const r=W.map(k=>({g:k,v:sum(B.map(p=>preXp(k,p)))}));out.bb={now:r[0],best:r.reduce((a,b)=>b.v>a.v+1e-9?b:a,r[0])};}
   if(left.includes('3xc')){const r=W.map(k=>{const c=XI.map(p=>({p,v:preXp(k,p)})).sort((a,b)=>b.v-a.v)[0];return {g:k,v:c?c.v:0,p:c?c.p:null};});out.tc={now:r[0],best:r.reduce((a,b)=>b.v>a.v+1e-9?b:a,r[0])};}
   return out;}
@@ -1948,15 +1952,15 @@ function renderPre(g){const M=preModel(g),ms=MG(),dl=D.next.deadline,c0=M.caps[0
   h+=priceSection();
   /* chips */
   const CH=['wildcard','freehit','bboost','3xc'],left19=19-g+1;
-  const RK=left19>0?ms.map(m=>({m,r:chipRisk(m.id,D.current)})).filter(x=>x.r.left.length).sort((a,b)=>b.r.left.length-a.r.left.length||b.r.val-a.r.val):[];
+  const RK=left19>0?ms.map(m=>({m,r:chipRisk(m.id,D.current,CHN())})).filter(x=>x.r.left.length).sort((a,b)=>b.r.left.length-a.r.left.length||b.r.val-a.r.val):[];
   const rkG={};RK.forEach(x=>{const k=x.r.left.join('+');(rkG[k]=rkG[k]||[]).push(x);});
   const rkS=Object.values(rkG).map(xs=>{const L=xs[0].r.left,nm=andJ(xs.map(x=>x.m.he)),ch=L.map(c=>CHIP[c]).join(' ו'),bb=xs.length===1&&L.includes('bboost')?`, והספסל שלו עושה בממוצע ${Math.round(xs[0].r.bb)}`:'';return `${ch} אצל ${nm}${bb}`;}).join('; ');
   const rkH=RK.length?`<p class="lede2">${esc(`${left19===1?'זה המחזור האחרון':`נשארו ${left19} מחזורים, כולל זה,`} להפעיל את הצ'יפים של החצי הראשון. מה שלא יופעל עד מחזור 19 הולך לפח. עוד לא נוצלו: ${rkS}.`)}</p>`:(left19>0?`<p class="lede2">כל הצ'יפים של החצי הראשון כבר נוצלו.</p>`:'');
   let cpH='';try{if(left19>0){const CP=oP.map(m=>({m,c:preChipPlan(g,m)})).filter(x=>x.c.bb||x.c.tc),W=CP.length?CP[0].c.W:[],gl=k=>k===g?'השבוע':`מחזור ${k}`;
-    const W2=chipWin(g),FX=D.fixtures||{},tm=Object.keys(FX),odd=W2.map(k=>{const n=t=>FX[t].filter(f=>f[0]===k).length;return {k,b:tm.filter(t=>n(t)===0).length,d:tm.filter(t=>n(t)>1).length};}).filter(x=>x.b||x.d),fhW=oP.filter(m=>{try{return chipRisk(m.id,D.current).left.includes('freehit');}catch(e){return false;}});
+    const W2=chipWin(g),FX=D.fixtures||{},tm=Object.keys(FX),odd=W2.map(k=>{const n=t=>FX[t].filter(f=>f[0]===k).length;return {k,b:tm.filter(t=>n(t)===0).length,d:tm.filter(t=>n(t)>1).length};}).filter(x=>x.b||x.d),fhW=oP.filter(m=>{try{return chipRisk(m.id,D.current,CHN()).left.includes('freehit');}catch(e){return false;}});
     const fhL=fhW.length&&W2.length?`<div class="cpr"><b>${esc(CHIP.freehit)}</b><p>${esc(`עוד זמין אצל ${andJ(fhW.map(m=>m.he))}. `)}${odd.length?esc(odd.map(x=>`במחזור ${x.k}: ${[x.b?`${x.b} קבוצות בלי משחק`:'',x.d?`${x.d} קבוצות עם שני משחקים`:''].filter(Boolean).join(' ו')}`).join('. ')+'. שם הוא הכי שווה.'):esc(`אין מחזור חסר או כפול עד מחזור ${W2[W2.length-1]}, אז עוד אין מחזור שבולט להפעלה.`)}</p></div>`:'';
     if(CP.length||fhL)cpH=`<h3 class="kar cph">מתי הכי שווה להפעיל</h3><div class="cpl">${fhL}${CP.map(({m,c})=>`<div class="cpr"><b>${cdot(m)}${esc(m.he)}</b>${c.bb?`<p><span class="chpn">${esc(CHIP.bboost)}</span> ${esc(`השבוע הספסל צפוי ל־${c.bb.now.v.toFixed(1)}`)}${c.bb.best.g===g?' · <strong>זה המחזור הכי טוב</strong>':` · הכי שווה: <strong>${esc(gl(c.bb.best.g))} (${c.bb.best.v.toFixed(1)})</strong>`}</p>`:''}${c.tc?`<p><span class="chpn">${esc(CHIP['3xc'])}</span> ${c.tc.now.p?`השבוע <bdi>${esc(c.tc.now.p.name)}</bdi> ${c.tc.now.v.toFixed(1)}`:''}${c.tc.best.g===g?' · <strong>זה המחזור הכי טוב</strong>':` · הכי שווה: <strong>${esc(gl(c.tc.best.g))} (<bdi>${esc(c.tc.best.p.name)}</bdi> ${c.tc.best.v.toFixed(1)})</strong>`}</p>`:''}</div>`).join('')}</div><p class="note">${esc(`לפי הסגל וההרכב הנוכחיים, על מחזורים ${W2[0]}–${W2[W2.length-1]} שכבר יש להם לוח משחקים.${CP.some(x=>x.c.bb)?" בנץ' בוסט: כמה הספסל צפוי לעשות.":''}${CP.some(x=>x.c.tc)?' טריפל קפטן: הנקודות הנוספות מהשחקן הכי חזק בהרכב.':''} העברות ישנו את התמונה.`)}</p>`;}}catch(e){console.warn(e);}
-  h+=sec('pre-chips',left19>0?`צ'יפים שפגים: עוד ${left19} מחזורים`:`הצ'יפים, החצי השני`,`${rkH}${cpH}<div class="chg"><div class="chh"><span></span>${CH.map(c=>`<span>${esc(CHIP[c])}</span>`).join('')}</div>${ms.map(m=>`<div class="chr"><a class="cl" href="#coach-${m.slug}"><b>${esc(m.he)}</b></a>${CH.map(c=>{const u=usedChip(m.id,c,D.current);return u?`<span class="cu">${u}</span>`:'<span class="ca">✓</span>';}).join('')}</div>`).join('')}</div><p class="note">✓ = עוד זמין. מספר = המחזור שבו הופעל. צ'יפים של החצי הראשון נשרפים אחרי מחזור 19.</p>`);
+  h+=sec('pre-chips',left19>0?`צ'יפים שפגים: עוד ${left19} מחזורים`:`הצ'יפים, החצי השני`,`${rkH}${cpH}<div class="chg"><div class="chh"><span></span>${CH.map(c=>`<span>${esc(CHIP[c])}</span>`).join('')}</div>${ms.map(m=>`<div class="chr"><a class="cl" href="#coach-${m.slug}"><b>${esc(m.he)}</b></a>${CH.map(c=>{const u=usedBefore(m.id,c);return u?`<span class="cu">${u}</span>`:'<span class="ca">✓</span>';}).join('')}</div>`).join('')}</div><p class="note">✓ = עוד זמין. מספר = המחזור שבו הופעל. צ'יפים של החצי הראשון נשרפים אחרי מחזור 19.</p>`);
   if(D.pm){const LR=leagueRates(),ks=['xi',1,2,3,4,'b'],ar=k=>LR.map(x=>x.r[k]),rows=[...LR].sort((a,b)=>b.r.xi-a.r.xi);
     h+=sec('pre-rate','של מי הסגל הכי חזק',`<p class="lede2">${esc(`ציון לכל סגל לפי הצפי ל-${pubGws().length} המחזורים הקרובים, ביחס לשאר הליגה: 6.5 = ממוצע הליגה. אדום: הנקודה החלשה של כל מאמן.`)}</p><div class="acw"><table class="rtt2"><thead><tr><th>מאמן</th><th>הרכב</th><th>שוער</th><th>הגנה</th><th>קישור</th><th>התקפה</th><th>ספסל</th></tr></thead><tbody>${rows.map(x=>{const sc=ks.map(k=>rateOf10(x.r[k],ar(k))),wi=1+sc.slice(1).indexOf(Math.min(...sc.slice(1)));return `<tr><th><a class="cl" href="#coach-${x.m.slug}">${esc(x.m.he)}</a></th>${sc.map((v,i)=>`<td class="${i===0?'tot':''}">${i===wi?`<span class="wk">${v.toFixed(1)}</span>`:v.toFixed(1)}</td>`).join('')}</tr>`;}).join('')}</tbody></table></div>`);}
   /* stakes */
@@ -2053,7 +2057,7 @@ function posterPreFPL(g,ST){const {HB,P,P2,SOFT,PK,GD,CHIP:CH,WH,CY,GR}=FK,M=pre
   y+=xH+gap;
   if(rtH){card(L0,y,CW,rtH);t('דירוג הסגלים',R0-28,y+56,`900 32px ${HB}`,P);t('ל-3 המחזורים הקרובים · 6.5 = ממוצע',L0+28,y+56,`600 19px ${HB}`,SOFT,'left');
     const bx=L0+110,bw=CW-110-250;LR.forEach((z,j)=>{const yy=y+92+j*50,sc=rateOf10(z.r.xi,LRa);t(z.m.he,R0-28,yy+28,`800 24px ${HB}`,P);rr(bx,yy+10,bw,22,11,CH);rr(bx+bw*(1-sc/10),yy+10,bw*sc/10,22,11,j===0?grad(bx,0,bx+bw,0,CY,GR):j===LR.length-1?PK:'#b48fbc');t(sc.toFixed(1),L0+28,yy+30,`900 24px ${HB}`,P,'left','ltr');});y+=rtH+gap;}
-  const c19=19-g+1,ck=c19>0&&c19<=8?MG().filter(m=>chipRisk(m.id,D.current).left.length).length:0;
+  const c19=19-g+1,ck=c19>0&&c19<=8?MG().filter(m=>chipRisk(m.id,D.current,CHN()).left.length).length:0;
   k.footer('סיכום "תוך כדי" יוצא אחרי הדדליין, כשההרכבים נחשפים',ck?`צ'יפים שפגים: עוד ${c19} מחזורים, ול-${ck} מאמנים עוד נשארו צ'יפים מהחצי הראשון`:'');return k.done();}
 /* ---------- short WhatsApp caption ---------- */
 function captionText(){const g=S.gw,url=siteUrl();
@@ -2076,7 +2080,8 @@ function ftReal(id){const x=md(id),ch={};(x.chips||[]).forEach(c=>ch[c[1]]=c[0])
   for(let g=2;g<=D.current;g++)st(x.tc[g-1]||0,ch[g]);for(let g=Math.max(2,D.current+1);g<NXT();g++){const P=(D.gw[g]||{}).preview;if(P)st(((P.transfers||{})[id]||[]).length,(P.chips||{})[id]);}return f;}
 function ftAt(id,g){if(g<=NXT())return ftReal(id);const T=txStateAt(id,g-1),f=ftAt(id,g-1);return T.chip==='wildcard'||T.chip==='freehit'?f:Math.min(5,Math.max(0,f-T.list.length)+1);}
 function hitAt(id,g){const T=txStateAt(id,g);return (T.chip==='wildcard'||T.chip==='freehit')?0:Math.max(0,T.list.length-ftAt(id,g))*4;}
-function chipTaken(id,c,g){if(usedChip(id,c,g))return true;const h=x=>x<=19?1:2;return fxAll().some(x=>x>=NXT()&&x!==g&&h(x)===h(g)&&txStateAt(id,x).chip===c);}
+/* also: never a free hit in two gameweeks in a row */
+function chipTaken(id,c,g){if(usedChip(id,c,g))return true;if(c==='freehit'&&[g-1,g+1].some(x=>md(id).chips.some(y=>y[0]===c&&y[1]===x)||(x>=NXT()&&txStateAt(id,x).chip===c)))return true;const h=x=>x<=19?1:2;return fxAll().some(x=>x>=NXT()&&x!==g&&h(x)===h(g)&&txStateAt(id,x).chip===c);}
 function planBase(id,g){if(g<=NXT())return planSquad(id).map(p=>({...p}));if(txStateAt(id,g-1).chip==='freehit')return planBase(id,g-1);return planSquadX(id,g-1).map(p=>({...p,fresh:false}));}
 const PLR=()=>{if(!D.players)return {};if(!D.__plr){const m={};D.players.r.forEach(r=>m[r[0]]=r);D.__plr=m;}return D.__plr;};
 function plFromRow(r){return {id:r[0],name:r[1],team:D.players.t[r[2]],pos:r[3],cost:r[4]/10,tp:r[7],form:r[5],sel:r[8],ep:r[5],st:r[9]==null||r[9]===100?'a':(r[9]===0?'i':'d'),ch:r[9],news:'',g:0,a:0,cs:0,xgi:0,min:0,cc:0,bon:0,dc:0,ppg:r[6],back:r[10]||null,mp:0,mw:0,ms:0,mc:0,fresh:true};}
@@ -2104,7 +2109,7 @@ function txBar(id){const g=pgw(),T=txState(id),n=T.list.length,free=T.chip==='wi
   const CH=[['','בלי צ\'יפ'],['bboost',"בנץ' בוסט"],['3xc','טריפל קפטן'],['wildcard','וויילדקארד'],['freehit','פרי היט']];
   return `<div class="txbar"><div class="txs s3"><div><b class="${bank<-1e-9?'eo-bad':''}">${bank.toFixed(1)}</b><span>בבנק</span></div><div><b>${free?n:`${n}<em>/${ft}</em>`}</b><span>${free?'העברות, חופשי':ft===1?'העברה חופשית אחת':'העברות חופשיות'}</span></div><div><b class="${hit?'eo-bad':''}">${hit?`<bdi dir="ltr">−${hit}</bdi>`:'0'}</b><span>קנס</span></div></div>
    ${n?`<div class="txl2">${T.list.map(([o,nn],i)=>`<div><span class="tin">${nmb(nm(nn))}</span><span class="tto">במקום</span><span class="tou">${nmb(nm(o))}</span><button type="button" data-txu="${i}" aria-label="ביטול ההעברה של ${esc(nm(nn))}">✕</button></div>`).join('')}</div>`:''}
-   <div class="txch" role="group" aria-label="צ'יפ">${CH.map(([k,l])=>{const used=k&&chipTaken(id,k,g);return `<button type="button" data-txchip="${k}" aria-pressed="${(T.chip||'')===k}" ${used?'disabled title="כבר הופעל או מתוכנן בחצי הזה"':''}>${esc(l)}</button>`;}).join('')}</div></div>`;}
+   <div class="txch" role="group" aria-label="צ'יפ">${CH.map(([k,l])=>{const used=k&&chipTaken(id,k,g);return `<button type="button" data-txchip="${k}" aria-pressed="${(T.chip||'')===k}" ${used?'disabled title="כבר הופעל, מתוכנן, או לא מותר במחזור הזה"':''}>${esc(l)}${k&&usedChip(id,k,g)?`<small> · מחזור ${usedChip(id,k,g)}</small>`:''}</button>`;}).join('')}</div></div>`;}
 /* ----- lineup swap on the pitch itself ----- */
 let SWP=null;
 function withT(id,T,fn){const k=id+':'+pgw(),o=txState(id);TXMEM[k]=T;try{return fn();}finally{TXMEM[k]=o;}}
@@ -2119,7 +2124,11 @@ function trAdd(id,o,n){const T=txState(id);if((T.swaps||[]).length||T.list.some(
   const f=e=>e===o?n:e;T.list=L;if(T.xi){T.xi=T.xi.map(f);T.bench=(T.bench||[]).map(f);}if(T.cap===o)T.cap=null;if(T.vc===o)T.vc=null;}
 function trDel(id,i){const T=txState(id);if((T.swaps||[]).length)xiFix(id,T);const [o,n]=T.list[i],f=e=>e===n?o:e;T.list.splice(i,1);if(T.xi){T.xi=T.xi.map(f);T.bench=(T.bench||[]).map(f);}if(T.cap===n)T.cap=null;if(T.vc===n)T.vc=null;}
 /* later gameweeks are built on the earlier ones: drop moves that no longer make sense */
-function draftClean(id){const P=PLR();fxAll().filter(g=>g>=NXT()).forEach(g=>{const T=txStateAt(id,g);if(!T.list.length)return;const ids=new Set(planBase(id,g).map(p=>p.id)),L=T.list.filter(([o,n])=>{if(!ids.has(o)||ids.has(n)||!P[n])return false;ids.delete(o);ids.add(n);return true;});if(L.length!==T.list.length){T.list=L;txSet(id,T,g);}});}
+function draftClean(id){const P=PLR();fxAll().filter(g=>g>=NXT()).forEach(g=>{const T=txStateAt(id,g),was=JSON.stringify(T);if(T.chip&&chipTaken(id,T.chip,g))T.chip='';const ids=new Set(planBase(id,g).map(p=>p.id));
+  T.list=T.list.filter(([o,n])=>{if(!ids.has(o)||ids.has(n)||!P[n])return false;ids.delete(o);ids.add(n);return true;});
+  /* a lineup or a captain from another squad (for example a free hit that is over) */
+  if(T.xi&&!T.xi.every(e=>ids.has(e))){T.xi=null;T.bench=null;}T.swaps=(T.swaps||[]).filter(w=>w.every(e=>ids.has(e)));if(T.cap&&!ids.has(T.cap))T.cap=null;if(T.vc&&!ids.has(T.vc))T.vc=null;
+  if(JSON.stringify(T)!==was)txSet(id,T,g);});}
 /* ----- the transfer picker ----- */
 const PKS=[['best','הכי משתלמים'],['form','בפורם'],['fix','לוח קל'],['top','טופ 100'],['cost','הכי יקרים'],['cheap','הכי זולים']];
 function pkSheet(id,K){const c=planCtx(id,txXpGw()||pgw()),p=c.sq.find(x=>x.id===K.out);if(!p)return '';
@@ -2189,7 +2198,7 @@ function vsSections(m,b){const G=D.current,A=m,ms=MG(),H=h2hAt(G)[A.id][b.id],ne
     ...(od?[['סיכוי לאליפות',w(A.id),w(b.id),1,v=>pct(v)]]:[]),['כתרי מחזור',ka[0],kb[0],1,v=>v],['תחתיות מחזור',ka[1],kb[1],-1,v=>v],
     ['נקודות מזל',lk(A.id),lk(b.id),0,v=>(v>0?'+':v<0?'−':'')+Math.abs(v)],
     ...(D.pm&&hasPlan(A.id)&&hasPlan(b.id)?(()=>{const LR=leagueRates(),ra=(LR.find(x=>x.m.id===A.id)||{}).r,rb=(LR.find(x=>x.m.id===b.id)||{}).r;if(!ra||!rb)return [];const ar=k=>LR.map(x=>x.r[k]);return [['דירוג הרכב (3 מחזורים)',rateOf10(ra.xi,ar('xi')),rateOf10(rb.xi,ar('xi')),1,v=>v.toFixed(1)],['דירוג ספסל',rateOf10(ra.b,ar('b')),rateOf10(rb.b,ar('b')),1,v=>v.toFixed(1)]];})():[]),
-    ["צ'יפים שנשארו",chipsLeft(A.id,G),chipsLeft(b.id,G),0,v=>v],
+    ["צ'יפים שנשארו",chipsNow(A.id),chipsNow(b.id),0,v=>v],
     ...(C[A.id]&&C[b.id]?[['שווי סגל',C[A.id].val/10,C[b.id].val/10,1,v=>v.toFixed(1)],['בבנק',C[A.id].bank/10,C[b.id].bank/10,0,v=>v.toFixed(1)]]:[])];
   const cmp=rows.map(([l,a,c,dir,f])=>{const wa=dir&&typeof a==='number'&&a!==c&&(dir>0?a>c:a<c),wb=dir&&typeof a==='number'&&a!==c&&!wa;return `<div class="vsr"><b class="${wa?'win':''}"><bdi dir="${typeof a==='number'?'ltr':'auto'}">${esc(String(f(a)))}</bdi></b><span>${esc(l)}</span><b class="${wb?'win':''}"><bdi dir="${typeof c==='number'?'ltr':'auto'}">${esc(String(f(c)))}</bdi></b></div>`;}).join('');
   const gap=md(A.id).tot[G-1]-md(b.id).tot[G-1],lede=gap===0?`${A.he} ו${b.he} שווים בנקודות.`:`${gap>0?A.he:b.he} לפני ${gap>0?b.he:A.he} ב-${Math.abs(gap)} נקודות.`;
@@ -2249,7 +2258,7 @@ const andJ=l=>l.length>1?l.slice(0,-1).join(', ')+' ו'+l[l.length-1]:(l[0]||'')
 function luckOf(g){const C=D.calib;if(!C||!C.rows)return null;const ms=MG(),rs=C.rows.filter(r=>r[0]===g&&ms.some(m=>m.id===C.ids[r[1]]));if(rs.length<ms.length)return null;
   const mean=rs.reduce((s,r)=>s+(r[3]-r[2]),0)/rs.length;return rs.map(r=>({m:ms.find(m=>m.id===C.ids[r[1]]),v:Math.round((r[3]-r[2])-mean),pred:r[2],act:r[3]})).sort((a,b)=>b.v-a.v);}
 function luckSeason(id){const C=D.calib;if(!C||!C.rows)return null;let t=0,n=0;[...new Set(C.rows.map(r=>r[0]))].forEach(g=>{const L=luckOf(g);const x=L&&L.find(o=>o.m.id===id);if(x){t+=x.v;n++;}});return n?{t,n}:null;}
-function chipRisk(id,g){const C4=['wildcard','freehit','bboost','3xc'],left=C4.filter(c=>!usedChip(id,c,g));const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+function chipRisk(id,g,nx){const C4=['wildcard','freehit','bboost','3xc'],left=C4.filter(c=>nx?!usedBefore(id,c,nx):!usedChip(id,c,g));const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
   const bb=av(md(id).bench.slice(0,g).filter((x,k)=>md(id).d[k].chip!=='bboost')),tc=av(Array.from({length:g},(_,k)=>capPts(id,k+1)/(md(id).d[k].chip==='3xc'?3:2)));
   return {left,val:(left.includes('bboost')?bb:0)+(left.includes('3xc')?tc:0),bb,tc};}
 function gwAwards(g){
@@ -3851,7 +3860,7 @@ function meSection(g,M){const me=MG().find(m=>m.slug===meGet());
   const cap=hb&&hb.best?`<p><b>${nmb(hb.best.p.name)}</b> עם ${hb.best.x.toFixed(1)} נק' צפויות, הכי גבוה בהרכב שלך.</p>${hb.fav?`<small>בדרך כלל אתה שם את ${nmb(hb.fav[0])} (${hb.fav[1]}/${md(me.id).d.length})${hb.inSq?'':', והוא כבר לא בסגל'}.</small>`:''}`:'<p>אין המלצה.</p>';
   const mv=tr&&tr.c?`<div class="swp"><div class="so">${shirt(tr.o.team,tr.o.pos===1)}<span>${nmb(tr.o.name)}</span></div><span class="arr" aria-hidden="true">←</span><div class="si">${shirt(tr.c.team,tr.c.pos===1)}<span>${nmb(tr.c.name)}</span></div></div><small><b class="up2">${xf(Math.round(tr.gain*10)/10)}</b> נק' צפויות ב-${tr.H.length} המחזורים הקרובים, בתקציב שלך.</small>`:'<p>אין העברה שמשפרת משמעותית. אפשר לשמור את ההעברה לשבוע הבא.</p>';
   const pr=pc.length?card('מחירים הלילה',`<ul>${pc.map(x=>`<li>${x.c.d>0?'<b class="pcu up">▲</b>':'<b class="pcu dn">▼</b>'} <b>${nmb(x.p.name)}</b> <small>${x.c.d>0?'צפוי לעלות':'צפוי לרדת'}${x.c.d<0&&tr&&tr.o&&tr.o.id===x.p.id?'. מתאים להעברה המומלצת: למכור לפני הירידה':''}</small></li>`).join('')}</ul>`):'';
-  const ch=chipsLeft(me.id,g);
+  const ch=chipsNow(me.id);
   return sec('pre-me',`שלך, ${esc(me.he)}`,`<p class="lede2">${esc(`מקום ${pos} בליגה, ${gap?`${gap} נקודות מהפסגה`:'בפסגה'}. הצפי שלך למחזור ${g}: ${xv.toFixed(1)} נקודות (מקום ${xr+1} מתוך ${M.xp.length} בליגה).`)}</p>
    <div class="mecs">${card('לבדוק לפני הדדליין',chk,inj.length?'warn':'ok')}${card('הקפטן שלך',cap)}${(()=>{try{const b=preLineup(g,me);return b?card('ספסל מול הרכב',`<div class="swp"><div class="so">${shirt(b.o.team,b.o.pos===1)}<span>${nmb(b.o.name)}</span></div><span class="arr" aria-hidden="true">←</span><div class="si">${shirt(b.i.team,b.i.pos===1)}<span>${nmb(b.i.name)}</span></div></div><small><b class="up2"><bdi dir="ltr">+${b.gain.toFixed(1)}</bdi></b> נק' צפויות אם ${esc(b.i.name)} נכנס להרכב במקום ${esc(b.o.name)}.</small>`,'warn'):'';}catch(e){return '';}})()}${card('ההעברה שלך',mv)}${pr}${card("צ'יפים",`<p>${esc(ch==='אין'?'לא נשארו צ\'יפים בחצי הזה.':`נשארו: ${ch}.`)}</p>${ch!=='אין'?`<small>${esc(`עוד ${left} מחזורים עד שהם פגים.`)}</small>`:''}`)}</div>
    <p class="note"><a href="#coach-${me.slug}">לפלאנר שלך ←</a> · לא אתה? <button type="button" class="lnk" data-me="">להחליף</button></p>`);}
