@@ -843,7 +843,7 @@ details.how>summary{min-height:36px}
 .kclose{margin:0 0 14px}.kch{margin:0 0 8px;font-size:17px}.kps{display:flex;flex-wrap:wrap;gap:6px}.kpc{display:inline-flex;align-items:center;gap:5px;background:var(--card);border-radius:999px;padding:4px 10px 4px 6px;font-size:14px}.kpc svg,.kpc img{width:20px;height:20px}.kpc em{font-style:normal;font-weight:900;color:light-dark(#00874a,#00ff85)}.kpc.kb{outline:1.5px dashed var(--soft)}.kbl{margin:10px 0 6px;font-size:14px;color:var(--soft)}
 .hmnext{background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 14px}.hmnh{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}.hmnh span{flex:1;font-weight:800;font-size:15px}.hmnh b{font:900 15px Heebo,sans-serif;color:light-dark(#00874a,#00ff85);white-space:nowrap}.hmnh i{font-style:normal;color:var(--soft)}
 .hmchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hmchip{font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--bg);color:var(--ink);text-decoration:none;border:1px solid var(--hair)}.hmchip.dn{border-color:color-mix(in srgb,var(--red) 45%,transparent)}
-.hmmon{border-inline-start:4px solid #ffd400}.hmprev{display:grid;gap:2px;background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 14px;text-decoration:none;color:var(--ink)}.hmprev .hmnk{font-size:12.5px;color:var(--soft);font-weight:700}.hmprev b{font-size:15.5px;line-height:1.3}.hmprev small{font-size:13px;color:var(--soft)}
+.mhd{font:900 20px/1.25 Heebo,sans-serif;margin:0 0 10px}.mrace{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}.mrace text{font-family:Heebo,sans-serif;fill:var(--ink)}.mrh{font-size:11px;font-weight:700;text-anchor:middle;opacity:.65}.mrn{font-size:11px;font-weight:800;text-anchor:middle}.mrace .mrn.k{fill:#2b0033}.mrl{font-size:14px;font-weight:800}.mrp{font-weight:700;opacity:.55}.mrv{font-size:14px;font-weight:900;text-anchor:start}.mcp{font-size:13px;color:var(--soft);margin:4px 0 0;line-height:1.45}#f-month .nfg{margin-top:12px}#f-month .walink{margin-top:14px}.hmmon{border-inline-start:4px solid #ffd400}.hmprev{display:grid;gap:2px;background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 14px;text-decoration:none;color:var(--ink)}.hmprev .hmnk{font-size:12.5px;color:var(--soft);font-weight:700}.hmprev b{font-size:15.5px;line-height:1.3}.hmprev small{font-size:13px;color:var(--soft)}
 .hmpulse{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 18px;padding:10px 14px;border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);font-size:13.5px}.hmpulse b{font-weight:800}
 .lvmv{font-style:normal;font-weight:800;font-size:.85em;margin-inline-start:4px}.lvmv.up{color:#00a85a}.lvmv.dn{color:var(--red,#e90052)}
 </style>
@@ -1135,11 +1135,9 @@ function renderFinal(g){try{topLoad();}catch(e){}
    <div class="lvsd" id="lvsd" hidden></div>${ord.map(z=>`<template data-lvsdt="${z.m.slug}">${fpanel(z)}</template>`).join('')}
 <p class="lvhint">המספר הגדול: נקודות במחזור · לחיצה על מאמן לפירוט שלו</p>${monthLine(g)?`<p class="mline">${esc(monthLine(g))}</p>`:''}`);
   {const ph=phaseOf(g);if(ph&&g===ph[2]&&ph[2]>ph[1]){const MF=monthFacts(ph);
-    const rows=MF.T.map(z=>{const r=MF.T.findIndex(q=>q.v===z.v)+1,mv=MF.pos0(z.m)!=null?MF.pos0(z.m)-MF.pos1(z.m):0;return `<tr${z.v===MF.T[0].v?' class="mtop"':''}><td class="pos">${r}</td><td><a class="team" href="#coach-${z.m.slug}">${cdot(z.m)}${esc(z.m.he)}</a></td><td class="n"><b class="mpts">${z.v}</b></td><td class="n mgws" dir="ltr">${z.gws.join(' · ')}</td><td class="n">${MF.pos1(z.m)}${mv?`<span class="mv ${mv>0?'up':'dn'}">${mv>0?'▲':'▼'}${Math.abs(mv)}</span>`:''}</td></tr>`;}).join('');
-    h+=sec('f-month',`סיכום ${ph[0]}`,`<p class="lvk">מחזורים ${ph[1]}–${ph[2]}. ${esc(andJ(MF.top.map(z=>z.m.he)))} ${plV(MF.top.length,'אלוף','אלופי')} ${esc(ph[0])} עם ${MF.T[0].v}.</p>
-      <div class="mkings" style="grid-template-columns:repeat(${MF.kings.length},minmax(0,1fr))">${MF.kings.map(k=>`<div><span>מלך מחזור ${k.q}</span><b>${k.who.map(m=>cdot(m)+esc(m.he)).join(' · ')}</b><em>${k.hi}</em></div>`).join('')}</div>
-      <table class="lvt mtab"><thead><tr><th>#</th><th>מאמן</th><th class="n">ב${esc(ph[0])}</th><th class="n">מחזור אחר מחזור</th><th class="n">בטבלה</th></tr></thead><tbody>${rows}</tbody></table>
-      <ul class="fsp">${MF.spice.map(z=>`<li>${esc(z.t)}</li>`).join('')}</ul>${pill('month',`תמונת ${esc(ph[0])} לווטסאפ`)}`);}}
+    const MJ=monthJuice(ph),mc=c=>`<div class="nfc t-${c.tone}"><b><bdi dir="ltr">${esc(c.n)}</bdi></b><span>${esc(c.t)}</span>${c.s?`<small>${esc(c.s)}</small>`:''}</div>`;
+    h+=sec('f-month',`סיכום ${ph[0]}`,`<p class="mhd">${esc(monthHead(ph))}</p>${monthRaceSvg(ph)}<p class="mcp">מי היה איפה בטבלת ${esc(ph[0])} אחרי כל מחזור. בעיגול: הנקודות שלו. זהב: מלך המחזור.</p>
+      <div class="nfg">${MJ.slice(0,6).map(mc).join('')}</div>${MJ.length>6?`<details class="fold inner"><summary><span class="ft">עוד ${MJ.length-6===1?'סיפור אחד':`${MJ.length-6} סיפורים`} מ${esc(ph[0])}</span><span class="chev" aria-hidden="true"></span></summary><div class="nfg">${MJ.slice(6).map(mc).join('')}</div></details>`:''}${pill('month',`תמונת ${esc(ph[0])} לווטסאפ`)}`);}}
   {const NF0=finalCards(g),AU=((D.gw[g]||{}).final||{}).poster&&D.gw[g].final.poster.cards?numFacts(g).filter(c=>!NF0.some(z=>z.n===c.n)):[],NF=AU.length?[...NF0.slice(0,6),...AU]:NF0,card=c=>`<div class="nfc t-${c.tone||'n'}"><b><bdi dir="ltr">${esc(c.n)}</bdi></b><span>${esc(c.t)}</span>${c.s?`<small>${esc(c.s)}</small>`:''}</div>`;
     if(NF.length)h+=sec('f-num','המספרים של המחזור',`<div class="nfg">${NF.slice(0,6).map(card).join('')}</div>${NF.length>6?`<details class="fold inner"><summary><span class="ft">עוד ${Math.min(NF.length,12)-6} מספרים</span><span class="chev" aria-hidden="true"></span></summary><div class="nfg">${NF.slice(6,12).map(card).join('')}</div></details>`:''}`);}
   {const kc=kingClose(g);if(kc)h+=sec('f-king','המלך מקרוב',kc);}
@@ -2856,50 +2854,78 @@ function monthFacts(ph){const ms=MG(),N=ms.length,G=[];for(let q=ph[1];q<=ph[2];
   S.forEach(z=>{z.t=z.t.replace(/\bHaaland\b/g,'האלנד');});
   return {G,T,top,sec2,bot,kings,spice:S.sort((a,b)=>b.w-a.w).filter((z,k,A)=>A.findIndex(y=>y.t===z.t)===k).slice(0,4),la,wa,pos0,pos1};}
 /* the month WhatsApp image, in the same 2:3 card as the gameweek one */
-/* the month's numbers: best gameweek, captain burn, bench, climber; ties named in full */
-function monthCards(ph){const ms=MG(),GWS=[];for(let q=ph[1];q<=ph[2];q++)GWS.push(q);const C=[],top=(arr,f,dir=1)=>{const v=arr.map(f),m=dir>0?Math.max(...v):Math.min(...v);return {v:m,W:arr.filter(z=>f(z)===m)};};
-  /* the best gameweek is already on the kings tiles */
-  {const c=top(ms.map(m=>({m,v:sum(GWS.map(q=>capPts(m.id,q)))})),z=>z.v);C.push({n:String(c.v),t:`${andJ(c.W.map(z=>z.m.he))}: הכי הרבה מהסרט`,s:'נקודות קפטן בחודש',tone:'g'});}
-  {const c=top(ms.map(m=>({m,v:sum(GWS.map(q=>md(m.id).cr[q-1]||0))})),z=>z.v);if(c.v>0)C.push({n:String(c.v),t:`${andJ(c.W.map(z=>z.m.he))} ${plV(c.W.length,'שרף','שרפו')} על הסרט`,s:'נקודות שהלכו על קפטן לא נכון',tone:'b'});}
-  {const c=top(ms.map(m=>({m,v:sum(GWS.map(q=>md(m.id).d[q-1]&&md(m.id).d[q-1].chip==='bboost'?0:md(m.id).bench[q-1]))})),z=>z.v);if(c.v>0)C.push({n:String(c.v),t:`${andJ(c.W.map(z=>z.m.he))} ${plV(c.W.length,'שכח','שכחו')} על הספסל`,s:'נקודות על הספסל בחודש',tone:'b'});}
-  {const p0=m=>ph[1]>1?posAt(ph[1]-1,m.id):null,last=Math.min(ph[2],D.current);if(ph[1]>1){const c=top(ms.map(m=>({m,v:p0(m)-posAt(last,m.id),a:p0(m),b:posAt(last,m.id)})),z=>z.v);if(c.v>1)C.push({n:`▲${c.v}`,t:`${andJ(c.W.map(z=>z.m.he))} ${plV(c.W.length,'טיפס','טיפסו')} בטבלה`,s:c.W.length===1?`ממקום ${c.W[0].a} למקום ${c.W[0].b}`:'',tone:'g'});else{const w=top(ms.map(m=>({m,a:md(m.id).orank[ph[1]-2],b:md(m.id).orank[last-1]})).filter(z=>z.a&&z.b),z=>z.a-z.b),sh=v=>v>=1e6?(v/1e6).toFixed(2)+'M':Math.round(v/1e3)+'K';if(w.W.length&&w.v>0)C.push({n:`▲${sh(w.v)}`,t:`${andJ(w.W.map(z=>z.m.he))} ${plV(w.W.length,'טיפס','טיפסו')} הכי הרבה בדירוג העולמי`,s:w.W.length===1?`מ-${sh(w.W[0].a)} ל-${sh(w.W[0].b)}`:'',tone:'g'});}}}
-  return C.slice(0,4);}
+/* the month as a race: the place in the month's own table after every gameweek, and the points of that gameweek inside the dot */
+function monthRace(ph){const ms=MG(),G=[];for(let q=ph[1];q<=Math.min(ph[2],D.current);q++)G.push(q);
+  const cum=(m,q)=>sum(G.filter(x=>x<=q).map(x=>net(m.id,x-1))),R=ms.map(m=>({m,y:[],p:[],k:[]}));
+  G.forEach((q,i)=>{const o=[...R].sort((a,b)=>cum(b.m,q)-cum(a.m,q)||(i?a.y[i-1]-b.y[i-1]:net(b.m.id,q-1)-net(a.m.id,q-1))||posAt(q,a.m.id)-posAt(q,b.m.id)),hi=Math.max(...ms.map(m=>net(m.id,q-1)));o.forEach((r,j)=>{r.y[i]=j;r.p[i]=net(r.m.id,q-1);r.k[i]=r.p[i]===hi;});});
+  const L=G[G.length-1];R.forEach(r=>{r.v=cum(r.m,L);r.r=1+R.filter(z=>cum(z.m,L)>cum(r.m,L)).length;});return {G,R:R.sort((a,b)=>a.y[G.length-1]-b.y[G.length-1])};}
+const sh=v=>v>=1e6?(v/1e6).toFixed(2)+'M':Math.round(v/1e3)+'K';
+/* the stories of the month, best first: n (number), t (what), s (context), w (how interesting). Only what really happened gets in; ties are named in full */
+function monthJuice(ph){const ms=MG(),N=ms.length,G=[];for(let q=ph[1];q<=ph[2];q++)G.push(q);const C=[],he=a=>andJ(a.map(m=>m.he)),add=(k,w,n,t,s,tone)=>C.push({k,w,n:String(n),t,s:s||'',tone:tone||'n'});
+  const pick=(f,dir=1,L=ms)=>{const v=L.map(f),x=dir>0?Math.max(...v):Math.min(...v);return {v:x,W:L.filter(m=>f(m)===x)};},tot=(m,A)=>sum(A.map(q=>net(m.id,q-1))),rk=(m,A)=>1+ms.filter(z=>tot(z,A)>tot(m,A)).length,T=m=>tot(m,G),top=pick(T);
+  const PM=PHM(),ix=PM.findIndex(p=>p[1]===ph[1]),mG=p=>{const a=[];for(let q=p[1];q<=p[2];q++)a.push(q);return a;},prev=PM.slice(0,Math.max(0,ix));
+  /* captain flop, and then points on the bench */
+  {const X=[];ms.forEach(m=>{const by={};G.forEach(q=>{const d=md(m.id).d[q-1];if(d&&d.cap&&d.cap[2]&&d.cap[1]<=3){const o=by[d.cap[0]]=by[d.cap[0]]||{s:0,n:0,q};o.s+=d.cap[1];o.n++;}
+      (d&&d.bn||[]).forEach(b=>{const o=by[b[0]];if(o&&q>o.q&&b[1]>=8)X.push({m,p:b[0],s:o.s,n:o.n,b:b[1]});});});});
+    if(X.length){const mx=Math.max(...X.map(z=>z.b));add('cb',92,mx,'קפטן? פלופ. ספסל? חגיגה',X.slice(0,2).map(z=>`${z.m.he} עם ${z.p}: ${z.s} בסרט${z.n>1?` (${z.n===2?'פעמיים':`${z.n} פעמים`})`:''}, ${z.b} מהספסל`).join('. '),'b');}}
+  /* last in the month, month after month */
+  {const lo=pick(T,-1);if(lo.W.length===1){const m=lo.W[0];let n=1;for(let i=prev.length-1;i>=0&&pick(z=>tot(z,mG(prev[i])),-1).W.includes(m);i--)n++;const won=prev.filter(p=>pick(z=>tot(z,mG(p))).W.includes(m)).map(p=>p[0]);
+      if(n>1)add('last',90,n,`חודשים ברצף ש${m.he} אחרון`,won.length?`אלוף ${andJ(won)}, למי שעוד זוכר`:'מישהו צריך חיבוק','b');}}
+  /* the champion with a perfect lineup and captain every week */
+  {const lr=m=>sum(G.map(q=>md(m.id).lr[q-1]||0)),P=pick(m=>T(m)+lr(m));if(!P.W.some(m=>top.W.includes(m)))add('perf',88,P.v,`${he(P.W)} ${plV(P.W.length,'היה אלוף','היו אלופי')} ${ph[0]} עם הרכב מושלם`,P.W.length===1?`אם כולם היו בלי טעויות בספסל ובקפטן. בפועל: ${T(P.W[0])}`:'בלי טעויות בספסל ובקפטן','b');}
+  /* first in one half, last in the other */
+  if(G.length>=4){const h=Math.floor(G.length/2),A=G.slice(0,h),B=G.slice(-h),rg=a=>`\u2066${a[0]}–${a[a.length-1]}\u2069`;const a1=ms.filter(m=>rk(m,A)===1&&!ms.some(z=>tot(z,B)<tot(m,B))),b1=ms.filter(m=>rk(m,B)===1&&!ms.some(z=>tot(z,A)<tot(m,A)));
+    if(a1.length)add('flip',86,`▼${N-1}`,`${he(a1)} ${plV(a1.length,'פתח','פתחו')} הכי חזק וסגר${a1.length>1?'ו':''} הכי חלש`,`ראשון במחזורים ${rg(A)}, אחרון במחזורים ${rg(B)}`,'b');
+    else if(b1.length)add('flip',86,`▲${N-1}`,`${he(b1)} ${plV(b1.length,'התעורר','התעוררו')} באמצע החודש`,`אחרון במחזורים ${rg(A)}, ראשון במחזורים ${rg(B)}`,'g');}
+  /* one player's share of everything the league scored */
+  if(G.every(q=>((D.gw[q]||{}).preview||{}).eo)){const P={};G.forEach(q=>D.gw[q].preview.eo.forEach(r=>{P[r[0]]=(P[r[0]]||0)+sum(ms.map(m=>r[6][m.id]||0))*(r[5]||0);}));const [n,v]=Object.entries(P).sort((a,b)=>b[1]-a[1])[0]||['',0],pc=Math.round(v/sum(ms.map(T))*100);if(pc>=12)add('mvp',80,pc+'%',`מהנקודות של כל הליגה הגיעו מ${n==='Haaland'?'האלנד':'־'+n}`,`${v} נקודות לשבעה מאמנים, כולל הסרט`.replace('לשבעה',N===7?'לשבעה':`ל־${N}`),'n');}
+  /* transfers, only while the player was really held, and only windows that ended by the end of the month */
+  {const X=ms.flatMap(m=>(md(m.id).ledger||[]).filter(r=>r[0]>=ph[1]&&r[0]<=ph[2]&&(!r[6]||r[6]==='sold')&&(r[7]||0)<=ph[2]).map(r=>({m,r,v:r[3]-r[4]})));if(X.length){const hi=Math.max(...X.map(z=>z.v)),lo=Math.min(...X.map(z=>z.v)),f=z=>`${z.m.he}: ${z.r[1]} במקום ${z.r[2]}`;
+      if(hi>=12){const W=X.filter(z=>z.v===hi),B=X.filter(z=>z.v===lo);add('tr',78,`+${hi}`,`ההעברה של החודש. ${W.map(f).join(', ')}`,lo<=-8?`הכי עקומה: ${B.map(z=>`${z.m.he}, ${z.r[1]} במקום ${z.r[2]}`).join(', ')} (\u2066−${-lo}\u2069)`:'','g');}}}
+  /* a free fall in the world within two gameweeks */
+  {let b=null;ms.forEach(m=>G.forEach(q=>{const a=md(m.id).orank[q-3],c=md(m.id).orank[q-1];if(q-2>=ph[1]&&a&&c&&c/a>=1.6&&c-a>=1e5&&(!b||c/a>b.r))b={m,a,c,r:c/a};}));if(b)add('fall',76,`▼${sh(b.c-b.a)}`,`${b.m.he} בנפילה חופשית בעולם`,`מ־${sh(b.a)} ל־${sh(b.c)} בתוך שבועיים`,'b');}
+  {const cp=m=>sum(G.map(q=>capPts(m.id,q))),h=pick(cp),l=pick(cp,-1);add('cap',70,h.v,`${he(h.W)} ${plV(h.W.length,'הוציא','הוציאו')} הכי הרבה מהסרט`,`${he(l.W)} הכי פחות: ${l.v}${l.v<h.v/2?', פחות מחצי':''}`,'g');}
+  if(ph[1]>1){const o=ms.filter(m=>md(m.id).orank[ph[1]-2]&&md(m.id).orank[ph[2]-1]),d=m=>md(m.id).orank[ph[1]-2]-md(m.id).orank[ph[2]-1];if(o.length){const w=pick(d,1,o);if(w.v>=5e4)add('climb',66,`▲${sh(w.v)}`,`${he(w.W)} ${plV(w.W.length,'טיפס','טיפסו')} הכי הרבה בעולם`,w.W.length===1?`מ־${sh(md(w.W[0].id).orank[ph[1]-2])} ל־${sh(md(w.W[0].id).orank[ph[2]-1])}`:'','g');}}
+  {const b=pick(m=>sum(G.map(q=>md(m.id).d[q-1]&&md(m.id).d[q-1].chip==='bboost'?0:md(m.id).bench[q-1])));if(b.v>=15)add('bench',60,b.v,`${he(b.W)} ${plV(b.W.length,'שכח','שכחו')} על הספסל`,'הכי הרבה בליגה החודש','b');}
+  {const wa=D.glob&&D.glob.avg,w=wa?ms.filter(m=>G.every(q=>net(m.id,q-1)>wa[q-1])):[];if(w.length&&w.length<N)add('steady',55,`${G.length}/${G.length}`,`${he(w)} מעל הממוצע העולמי בכל מחזור`,'משעמם? אולי. עובד? כן','g');}
+  return C.sort((a,b)=>b.w-a.w);}
+/* the headline: where the champion came from */
+function monthHead(ph){const T=monthTable(ph,ph[2]),top=T.filter(z=>z.v===T[0].v),N=T.length,PM=PHM(),p=PM[PM.findIndex(x=>x[1]===ph[1])-1],w=andJ(top.map(z=>z.m.he));
+  if(top.length>1)return `${w} חולקים את ${ph[0]} עם ${T[0].v}`;
+  if(p){const P=monthTable(p,p[2]),me=P.find(z=>z.m.id===top[0].m.id),r=1+P.filter(z=>z.v>me.v).length;if(r===1)return `${w} לקח את ${ph[0]}, חודש שני ברצף`;if(r>=Math.ceil(N/2)+1)return `${w} לקח את ${ph[0]}, חודש אחרי שסיים במקום ${['','','שני','שלישי','רביעי','חמישי','שישי','שביעי'][r]||r}`;}
+  const nx=T.find(z=>z.v<T[0].v),d=nx?T[0].v-nx.v:0;return `${w} לקח את ${ph[0]} עם ${T[0].v}${nx?`, ${d===1?'נקודה אחת':`${d} נקודות`} לפני ${andJ(T.filter(z=>z.v===nx.v).map(z=>z.m.he))}`:''}`;}
+/* the same race as an inline picture for the page */
+function monthRaceSvg(ph){const {G,R}=monthRace(ph),n=G.length,W=372,rh=38,H=R.length*rh+24,x0=20,x1=W-112,X=i=>x0+(n>1?i*(x1-x0)/(n-1):0),Y=j=>24+rh/2+j*rh,r=n>6?11:13;
+  return `<svg class="mrace" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`המקום בטבלת ${ph[0]} אחרי כל מחזור: ${R.map(z=>`${z.r}. ${z.m.he} ${z.v}`).join(', ')}`)}" direction="ltr">${G.map((q,i)=>`<text x="${X(i)}" y="12" class="mrh">${q}</text>`).join('')}
+   ${R.map(z=>`<polyline points="${z.y.map((j,i)=>`${X(i).toFixed(1)},${Y(j)}`).join(' ')}" fill="none" stroke="${coachCol(z.m)}" stroke-width="${z.r===1?5:3}" stroke-linejoin="round" opacity="${z.r===1?1:.75}"/>`).join('')}
+   ${R.map(z=>z.y.map((j,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(j)}" r="${r}" fill="${z.k[i]?'#ffd400':'var(--bg)'}" stroke="${coachCol(z.m)}" stroke-width="2.5"/><text x="${X(i).toFixed(1)}" y="${Y(j)+4}" class="mrn${z.k[i]?' k':''}">${z.p[i]}</text>`).join('')).join('')}
+   ${R.map((z,j)=>`<text x="${W-2}" y="${Y(j)+5}" class="mrl" direction="rtl" text-anchor="start"><tspan class="mrp">${z.r}</tspan> ${esc(z.m.he)}</text><text x="${x1+20}" y="${Y(j)+5}" class="mrv">${z.v}</text>`).join('')}</svg>`;}
 function posterMonthCard(g,ph){
-  const M=monthFacts(ph),ms=MG(),N=ms.length,{HB}=FK,W=1080,SC=2,R0=W-54,L0=54,CW=W-108;
-  const ink='#ffffff',soft='#d8c8e0',dim='#a893b3',GRN='#00ff85',GOLD='#ffd400',PNK='#ff5c96';const F=(w,s)=>`${w} ${s}px ${HB}`;
-  const top=M.top,mg=M.sec2.length?M.T[0].v-M.sec2[0].v:0;
-  const head=`${andJ(top.map(z=>z.m.he))} ${plV(top.length,'אלוף','אלופי')} ${ph[0]} עם ${M.T[0].v}${top.length===1&&mg&&mg<=3?`, ${mg===1?'נקודה אחת':`${mg} נקודות`} לפני ${andJ(M.sec2.map(z=>z.m.he))}`:''}`;
-  const hl=fkLines(head,F(900,44),CW,2),MC=monthCards(ph),cw=(CW-16)/2,cl=MC.map(c=>({c,tl:fkLines(c.t,F(800,24),cw-40,2),sl:c.s?fkLines(c.s,F(600,20),cw-40,2):[]})),chh=z=>30+60+z.tl.length*31+z.sl.length*26+18,rowsC=[];for(let k=0;k<cl.length;k+=2)rowsC.push(Math.max(chh(cl[k]),cl[k+1]?chh(cl[k+1]):0));
-  const G=26,rowH=60,hHead=96+hl.length*54,hAv=M.wa!=null?64:0,hK=140,hT=46+N*rowH,hSp=cl.length?46+sum(rowsC)+(rowsC.length-1)*14:0;
-  const H=hHead+[hAv,hK,hT,hSp].filter(Boolean).reduce((a,b)=>a+b+G,0)+60;
+  const M=monthFacts(ph),{HB}=FK,W=1080,SC=2,R0=W-54,L0=54,CW=W-108;
+  const ink='#ffffff',soft='#d8c8e0',dim='#b9a5c3',GRN='#00ff85',GOLD='#ffd400',PNK='#ff5c96';const F=(w,s)=>`${w} ${s}px ${HB}`;
+  const {G:GW,R}=monthRace(ph),n=GW.length,hl=fkLines(monthHead(ph),F(900,54),CW-20,2),MC=monthJuice(ph).slice(0,6),cw=(CW-16)/2,cl=MC.map(c=>({c,tl:fkLines(c.t,F(800,25),cw-44,2),sl:c.s?fkLines(c.s,F(600,21),cw-44,3):[]})),chh=z=>30+60+z.tl.length*32+z.sl.length*27+16,rowsC=[];for(let k=0;k<cl.length;k+=2)rowsC.push(Math.max(chh(cl[k]),cl[k+1]?chh(cl[k+1]):0));
+  const Gp=30,rh=62,hHead=96+hl.length*64,hR=46+44+R.length*rh+18,hSp=cl.length?46+sum(rowsC)+(rowsC.length-1)*14:0,hA=M.wa!=null?40:0,H=hHead+hR+Gp+hSp+Gp+hA+20;
   const cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;const x=cv.getContext('2d');x.scale(SC,SC);
   const t=(s,X,Y,f,c,al='right',dir='rtl')=>{x.direction=dir;x.font=f;x.fillStyle=c;x.textAlign=al;x.fillText(String(s),X,Y);x.direction='rtl';};
-  const fit=(s,f,mw)=>{s=String(s);if(fkTw(s,f)<=mw)return s;while(s.length>2&&fkTw(s+'…',f)>mw)s=s.slice(0,-1);return s+'…';};
   const rr=(X,Y,w,h,r,fill)=>{x.beginPath();x.roundRect(X,Y,w,h,r);x.fillStyle=fill;x.fill();};
-  const dot=(X,Y,m,r=7)=>{x.beginPath();x.arc(X,Y,r,0,Math.PI*2);x.fillStyle=coachCol(m);x.fill();};
-  const sect=(s,Y,sub)=>{t(s,R0,Y,F(900,31),ink);if(sub)t(sub,R0-fkTw(s,F(900,31))-14,Y,F(600,21),dim);};
   const bg=x.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2b0033');bg.addColorStop(1,'#13001a');x.fillStyle=bg;x.fillRect(0,0,W,H);
   const gl=x.createRadialGradient(W*.8,60,0,W*.8,60,560);gl.addColorStop(0,'rgba(255,200,0,.22)');gl.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gl;x.fillRect(0,0,W,H);
   fkLogo(x,L0+30,58,30);t(`פסיכו פאנטזי · סיכום ${ph[0]} · מחזורים \u2066${ph[1]}–${ph[2]}\u2069`,R0,56,F(800,25),GOLD);
-  hl.forEach((s,k)=>t(s,R0,122+k*54,F(900,44),ink));let y=hHead;
-  if(hAv){const la=M.la,wa=M.wa,mx=Math.max(la,wa)*1.08,bw=CW-400,bx=L0+16;rr(L0,y,CW,hAv,18,'rgba(255,255,255,.06)');
-    t(`ממוצע ${ph[0]}`,R0-18,y+28,F(800,22),soft);t(`סך ${M.G.length} המחזורים`,R0-18,y+52,F(600,21),dim);
-    [[la,GRN,`הליגה ${la.toFixed(1)}`],[wa,'rgba(255,255,255,.5)',`העולם ${wa}`]].forEach(([v,c,lab],q)=>{const yy=y+12+q*24,w=bw*v/mx;rr(bx,yy,w,16,8,c);t(lab,bx+w+10,yy+15,F(800,21),q?soft:GRN,'left');});y+=hAv+G;}
-  /* the kings of each gameweek */
-  {const n=M.kings.length,kw=(CW-(n-1)*12)/n;M.kings.forEach((k,q)=>{const X=R0-(q+1)*kw-q*12;rr(X,y,kw,hK,20,'rgba(255,212,0,.10)');
-    t(`מחזור ${k.q}`,X+kw/2,y+34,F(700,22),soft,'center');const nm=k.who.map(m=>m.he),one=nm.join(', ');if(fkTw(one,F(900,30))<=kw-16)t(one,X+kw/2,y+78,F(900,30),ink,'center');else{const h=Math.ceil(nm.length/2),L=[nm.slice(0,h).join(', ')+(nm.length>1?',':''),nm.slice(h).join(', ')].filter(Boolean);let fs=24;while(fs>12&&L.some(l=>fkTw(l,F(900,fs))>kw-12))fs--;L.forEach((l,q2)=>t(l,X+kw/2,y+62+q2*25,F(900,fs),ink,'center'));}t(String(k.hi),X+kw/2,y+120,F(900,34),GOLD,'center','ltr');});
-    y+=hK+G;}
-  /* the month table */
-  {sect(`הטבלה של ${ph[0]}`,y+26,'נקודות בחודש · בקטן: מחזור אחר מחזור');y+=46;
-    M.T.forEach((z,j)=>{const yy=y+j*rowH,cy=yy+rowH/2,r=M.T.findIndex(q=>q.v===z.v)+1,isTop=z.v===M.T[0].v;rr(L0,yy+4,CW,rowH-8,16,isTop?'rgba(255,212,0,.13)':'rgba(255,255,255,.05)');
-      t(r,R0-16,cy+9,F(900,25),isTop?GOLD:dim,'right','ltr');dot(R0-52,cy,z.m,7);t(z.m.he,R0-68,cy+9,F(800,27),ink);
-      const mv=M.pos0(z.m)!=null?M.pos0(z.m)-M.pos1(z.m):0,ov=M.pos1(z.m);t(`בטבלה: ${ov}${mv?` (${mv>0?'▲':'▼'}${Math.abs(mv)})`:''}`,R0-68-fkTw(z.m.he,F(800,27))-22,cy+8,F(600,20),dim);
-      t(z.gws.join(' · '),L0+120,cy+8,F(700,21),soft,'left','ltr');rr(L0+12,cy-20,90,40,20,isTop?GOLD:'rgba(255,255,255,.12)');t(String(z.v),L0+57,cy+10,F(900,27),isTop?'#2b0033':ink,'center','ltr');});
-    y+=N*rowH+G;}
-  if(hSp){sect(`המספרים של ${ph[0]}`,y+26);y+=46;const TONE={g:GRN,b:PNK,n:GOLD};
-    rowsC.forEach((rh,r)=>{[0,1].forEach(col=>{const z=cl[r*2+col];if(!z)return;const X=R0-(col+1)*cw-col*16,RX=X+cw-20,c=TONE[z.c.tone]||GOLD;rr(X,y,cw,rh,22,'rgba(255,255,255,.065)');x.fillStyle=c;x.fillRect(X+cw-6,y+18,6,rh-36);
-      t(fit(z.c.n,F(900,58),cw-40),RX,y+82,F(900,58),c,'right','ltr');z.tl.forEach((s,q)=>t(s,RX,y+114+q*31,F(800,24),ink));z.sl.forEach((s,q)=>t(s,RX,y+110+z.tl.length*31+q*26,F(600,20),dim));});y+=rh+14;});}
-  return waOut(cv,Math.min(H,Math.ceil(y+30)));
+  hl.forEach((s,k)=>t(s,R0,128+k*64,F(900,54),ink));let y=hHead;
+  /* the race */
+  {t(`המרוץ של ${ph[0]}`,R0,y+26,F(900,32),ink);t('מי היה איפה אחרי כל מחזור. בעיגול: הנקודות שלו. זהב: מלך המחזור',R0-fkTw(`המרוץ של ${ph[0]}`,F(900,32))-16,y+25,F(600,20),dim);y+=46;
+    rr(L0,y,CW,hR-46,24,'rgba(255,255,255,.05)');const x0=L0+48,x1=R0-330,X=i=>x0+(n>1?i*(x1-x0)/(n-1):0),Y=j=>y+44+rh/2+j*rh;
+    GW.forEach((q,i)=>t(`מחזור ${q}`,X(i),y+32,F(700,18),dim,'center'));
+    rr(R0-286,Y(0)-27,272,54,16,'rgba(255,212,0,.16)');
+    R.slice().reverse().forEach(z=>{x.beginPath();z.y.forEach((j,i)=>i?x.lineTo(X(i),Y(j)):x.moveTo(X(i),Y(j)));x.strokeStyle=coachCol(z.m);x.lineWidth=z.r===1?9:5;x.lineJoin='round';x.globalAlpha=z.r===1?1:.8;x.stroke();x.globalAlpha=1;});
+    R.forEach(z=>z.y.forEach((j,i)=>{x.beginPath();x.arc(X(i),Y(j),22,0,Math.PI*2);x.fillStyle=z.k[i]?GOLD:'#22002b';x.fill();x.lineWidth=4;x.strokeStyle=coachCol(z.m);x.stroke();t(z.p[i],X(i),Y(j)+7,F(800,z.p[i]>99?18:21),z.k[i]?'#2b0033':ink,'center','ltr');}));
+    R.forEach((z,j)=>{const c=z.r===1;t(z.r,R0-28,Y(j)+10,F(900,26),c?GOLD:dim,'right','ltr');t(z.m.he,R0-62,Y(j)+10,F(800,30),ink);t(z.v,R0-272,Y(j)+10,F(900,30),c?GOLD:soft,'left','ltr');});
+    y+=hR-46+Gp;}
+  if(hSp){t(`מה הלך ב${ph[0]}`,R0,y+26,F(900,32),ink);y+=46;const TONE={g:GRN,b:PNK,n:GOLD};
+    rowsC.forEach((h,r)=>{[0,1].forEach(col=>{const z=cl[r*2+col];if(!z)return;const X=R0-(col+1)*cw-col*16,RX=X+cw-22,c=TONE[z.c.tone]||GOLD;rr(X,y,cw,h,22,'rgba(255,255,255,.065)');x.fillStyle=c;x.fillRect(X+cw-6,y+18,6,h-36);
+      t(z.c.n,RX,y+80,F(900,60),c,'right','ltr');z.tl.forEach((s,q)=>t(s,RX,y+114+q*32,F(800,25),ink));z.sl.forEach((s,q)=>t(s,RX,y+112+z.tl.length*32+q*27,F(600,21),soft));});y+=h+14;});y+=Gp-14;}
+  if(hA)t(`ממוצע ${ph[0]}: הליגה ${M.la.toFixed(1)}, העולם ${M.wa}`,W/2,y+14,F(700,23),soft,'center');
+  return waOut(cv,Math.min(H,Math.ceil(y+hA+10)));
 }
 
 function posterMonthFPL(g,ph,ST){
