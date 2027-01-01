@@ -1999,7 +1999,7 @@ function posterPreCard(g){
   {sect('על מי לשים את הסרט',y+26,'לפי התחזית');y+=46;if(habL){t(habL,R0,y+18,F(600,21),soft);y+=30;}
     const cw=(CW-2*14)/3;caps.forEach((p,k)=>{const X0=R0-(k+1)*cw-k*14,cx=X0+cw/2,top=k===0;rr(X0,y,cw,164,20,top?'rgba(0,255,133,.16)':'rgba(255,255,255,.06)');
       cvShirt(x,cx,y+40,46,p.team,p.pos===1);t(fit(p.name,F(900,26),cw-20),cx,y+96,F(900,26),ink,'center','ltr');
-      t(p.opp.map(o=>`${o.t} ${o.h==='H'?'(בית)':'(חוץ)'}`).join(' + '),cx,y+124,F(600,20),soft,'center');t(`${p.xp.toFixed(1)} נק׳ צפויות · ${p.xi.length===N?'אצל כולם':`אצל ${p.xi.length}`}`,cx,y+152,F(800,21),top?GRN:soft,'center');});
+      t(p.opp.map(o=>`${o.t} ${o.h==='H'?'(בית)':'(חוץ)'}`).join(' + '),cx,y+124,F(600,20),soft,'center');t(`${p.xp.toFixed(1)} צפי · ${p.own.length===N?'אצל כולם':p.own.length<=2?`אצל ${andJ(p.own.map(m=>m.he))}`:`אצל ${p.own.length}`}`,cx,y+152,F(800,21),top?GRN:soft,'center');});
     y+=164+G;}
   /* the move for each coach */
   if(hTr){sect('ההעברה שהייתי עושה',y+26,'ל־3 המחזורים הקרובים');y+=46;
