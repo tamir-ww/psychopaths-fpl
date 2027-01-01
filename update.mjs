@@ -66,9 +66,10 @@ async function build(get, CUR, log = () => {}) {
     T[id].filter(t => t.event <= G && !fh.has(t.event)).forEach(t => {
       const later = T[id].filter(u => u.element_out === t.element_in && u.event > t.event && !fh.has(u.event)).sort((a, b) => a.event - b.event)[0];
       const end = later ? later.event - 1 : G; let ip = 0, op = 0, n = 0;
-      let lastG = t.event; for (let g = t.event; g <= end; g++) { if (fh.has(g)) continue; ip += pts(g, t.element_in); op += pts(g, t.element_out); n++; lastG = g; }
+      const ph = (bs.phases || []).find(p => p.name !== 'Overall' && p.start_event <= t.event && t.event <= p.stop_event), mEnd = ph ? ph.stop_event : t.event; let mv = 0;
+      let lastG = t.event; for (let g = t.event; g <= end; g++) { if (fh.has(g)) continue; if (g <= mEnd) mv += pts(g, t.element_in) - pts(g, t.element_out); ip += pts(g, t.element_in); op += pts(g, t.element_out); n++; lastG = g; }
       const wc = chipAt(id, t.event) === 'wildcard';
-      rows.push([t.event, nm(t.element_in), nm(t.element_out), ip, op, wc ? 1 : 0, wc ? 'wc' : '', lastG, n]);
+      rows.push([t.event, nm(t.element_in), nm(t.element_out), ip, op, wc ? 1 : 0, wc ? 'wc' : '', lastG, n, mv]);
     });
     rows.sort((a, b) => a[0] - b[0]); o.ledger = rows;
     // sold: what each sold player made after he left, until bought back (wildcards and free hits excluded)
