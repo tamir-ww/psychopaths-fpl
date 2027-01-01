@@ -843,7 +843,7 @@ details.how>summary{min-height:36px}
 .kclose{margin:0 0 14px}.kch{margin:0 0 8px;font-size:17px}.kps{display:flex;flex-wrap:wrap;gap:6px}.kpc{display:inline-flex;align-items:center;gap:5px;background:var(--card);border-radius:999px;padding:4px 10px 4px 6px;font-size:14px}.kpc svg,.kpc img{width:20px;height:20px}.kpc em{font-style:normal;font-weight:900;color:light-dark(#00874a,#00ff85)}.kpc.kb{outline:1.5px dashed var(--soft)}.kbl{margin:10px 0 6px;font-size:14px;color:var(--soft)}
 .hmnext{background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 14px}.hmnh{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}.hmnh span{flex:1;font-weight:800;font-size:15px}.hmnh b{font:900 15px Heebo,sans-serif;color:light-dark(#00874a,#00ff85);white-space:nowrap}.hmnh i{font-style:normal;color:var(--soft)}
 .hmchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hmchip{font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--bg);color:var(--ink);text-decoration:none;border:1px solid var(--hair)}.hmchip.dn{border-color:color-mix(in srgb,var(--red) 45%,transparent)}
-.hmprev{display:grid;gap:2px;background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 14px;text-decoration:none;color:var(--ink)}.hmprev .hmnk{font-size:12.5px;color:var(--soft);font-weight:700}.hmprev b{font-size:15.5px;line-height:1.3}.hmprev small{font-size:13px;color:var(--soft)}
+.hmmon{border-inline-start:4px solid #ffd400}.hmprev{display:grid;gap:2px;background:var(--card);border-radius:16px;padding:12px 14px;margin:0 0 14px;text-decoration:none;color:var(--ink)}.hmprev .hmnk{font-size:12.5px;color:var(--soft);font-weight:700}.hmprev b{font-size:15.5px;line-height:1.3}.hmprev small{font-size:13px;color:var(--soft)}
 .hmpulse{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 18px;padding:10px 14px;border-radius:14px;background:var(--card);text-decoration:none;color:var(--ink);font-size:13.5px}.hmpulse b{font-weight:800}
 .lvmv{font-style:normal;font-weight:800;font-size:.85em;margin-inline-start:4px}.lvmv.up{color:#00a85a}.lvmv.dn{color:var(--red,#e90052)}
 </style>
@@ -984,7 +984,7 @@ function autoFinal(g){
   trs.sort((a,b)=>b[2]-a[2]);
   if(trs.length&&trs[0][2]>=3){const [m,t,v]=trs[0];J.push(['ההעברה של המחזור',m.he,`${t[0]} (${t[1]}) נכנס במקום ${t[2]} (${t[3]}): ${sgt(v)} כבר בשבוע הראשון.`]);}
   if(trs.length&&trs[trs.length-1][2]<=-3){const [m,t,v]=trs[trs.length-1];J.push(['ההעברה שכדאי לשכוח',m.he,`${t[0]} (${t[1]}) נכנס, ${t[2]} שיצא עשה ${t[3]}. ${sgt(v)} בשבוע הראשון.`]);}
-  ms.forEach(m=>{const d=md(m.id).d[i];if(d.chip)J.push([`${CHIP[d.chip]} של ${m.he}`,m.he,`${m.he} הפעיל ${CHIP[d.chip]} ועשה ${md(m.id).pts[i]}, ${md(m.id).pts[i]>=lavg?'מעל':'מתחת ל'}ממוצע הליגה (${lavg}).`]);});
+  ms.forEach(m=>{const d=md(m.id).d[i];if(d.chip)J.push([`${CHIP[d.chip]} של ${m.he}`,m.he,`${m.he} הפעיל ${CHIP[d.chip]} ועשה ${md(m.id).pts[i]}, ${md(m.id).pts[i]>=lavg?'מעל ':'מתחת ל'}ממוצע הליגה (${lavg}).`]);});
   if(g>1){const mv=ms.map(m=>[m,posAt(g-1,m.id)-posAt(g,m.id)]).sort((a,b)=>b[1]-a[1]);
     if(mv[0][1]>=2)J.push([`${mv[0][0].he} עולה ${mv[0][1]} מקומות`,mv[0][0].he,`ממקום ${posAt(g-1,mv[0][0].id)} למקום ${posAt(g,mv[0][0].id)} בשבוע אחד.`]);
     const l=mv[mv.length-1];if(l[1]<=-2)J.push([`${l[0].he} נופל ${-l[1]} מקומות`,l[0].he,`ממקום ${posAt(g-1,l[0].id)} למקום ${posAt(g,l[0].id)}.`]);
@@ -1778,11 +1778,11 @@ const XFF={1:1.3,2:1.15,3:1,4:0.85,5:0.72};
 function avail(ppg,tp,nG){const n=Math.max(1,nG||(D.planner&&D.planner.gw)||D.current),apps=ppg>0?tp/ppg:0;return 0.35+0.65*Math.min(1,apps/n);}
 function rateOf(ppg,form,tp){return 0.7*ppg*(tp==null?1:avail(ppg,tp))+0.3*(form||0);}
 function pvXp(g){const P=D.gw[g]&&D.gw[g].preview;if(!P||!P.eo||!D.planner)return null;const ms=MG(),F=Object.assign({},pvFdr(g),D.gw[g].fdr||{}),past=g<=D.current,E=Object.values(D.planner.E);
-  const rows=P.eo.map(r=>{const nm=r[0].replace(' (GK)',''),e=E.find(x=>x[0]===nm&&x[1]===r[1]);let ppg=e?e[19]:0;const tp=e?e[4]:0;
+  const rows=P.eo.map(r=>{const nm=r[0].replace(' (GK)',''),e0=E.find(x=>x[0]===nm&&x[1]===r[1]),row=e0||!D.players?null:D.players.r.find(x=>x[1]===nm&&D.players.t[x[2]]===r[1]),e=e0||(row?{4:row[7],9:row[9],19:row[6]}:null);let ppg=e?e[19]:0;const tp=e?e[4]:0;
     let apps=ppg>0?Math.round(tp/ppg):0,nG=D.planner.gw;if(e&&past&&g===D.planner.gw){const pl=(r[7]||0)>0?1:0;if(apps-pl>0)ppg=(tp-r[5])/(apps-pl);apps-=pl;nG=g-1;}
     ppg*=0.35+0.65*Math.min(1,apps/Math.max(1,nG));
     const n=r[2].split('/').filter(Boolean).length,fac=n*(XFF[F[r[1]]]||1),av=!past&&e&&e[9]!=null?e[9]/100:1;
-    if(D.pm&&D.pm.gw===g-1&&e){const id=Object.keys(D.planner.E).find(k=>D.planner.E[k]===e);if(id){const v=preXp(g,PE(id));if(v!=null)return {r,name:nm,team:r[1],xp:v};}}
+    if(D.pm&&D.pm.gw===g-1&&e){const id=row?row[0]:Object.keys(D.planner.E).find(k=>D.planner.E[k]===e);if(id){const v=preXp(g,row?plFromRow(row):PE(id));if(v!=null)return {r,name:nm,team:r[1],xp:v};}}
     return {r,name:nm,team:r[1],xp:KX()*ppg*fac*av};});
   const C=ms.map(m=>{let xp=0,best=null;rows.forEach(o=>{const mu=o.r[6][m.id]||0;if(mu>0){xp+=mu*o.xp;if(!best||mu*o.xp>best.v)best={n:o.name,v:mu*o.xp,c:mu>=2};}});xp-=P.hits[m.id]||0;return {m,xp,best,act:g<=D.current?md(m.id).pts[g-1]:null};}).sort((a,b)=>b.xp-a.xp);
   return C;}
@@ -2349,11 +2349,15 @@ function renderHome(){const H=homeMoment(),g=H.g,ms=MG(),me=meGet();let hero='',
     side=`<div class="hmnext"><a class="hmnh" href="#gw${ng}-pre"><span>מחזור ${ng} · הדדליין ${esc(dlRel(dl))}</span><b id="hmcd">${esc(cdTxt(new Date(dl)-Date.now()))}</b><i aria-hidden="true">←</i></a>${ch.length?`<div class="hmchips">${ch.map(([t,id,cl])=>`<a class="hmchip ${cl}" href="#gw${ng}-pre" data-hmjump="${id}">${esc(t)}</a>`).join('')}</div>`:''}</div>`;}
   else if(H.k!=='final'&&D.current>=1&&H.g>D.current){const c=D.current,i=c-1,pts=ms.map(m=>md(m.id).pts[i]),hi=Math.max(...pts),lo=Math.min(...pts),K=ms.filter(m=>md(m.id).pts[i]===hi),Fl=ms.filter(m=>md(m.id).pts[i]===lo),C=(D.gw[c]&&D.gw[c].final)||{};
     side=`<a class="hmprev" href="#gw${c}-final"><span class="hmnk">מחזור ${c} שהיה</span><b>${esc(C.headline||`מלך: ${andJ(K.map(m=>m.he))} ${hi}`)}</b><small>מלך: ${esc(andJ(K.map(m=>m.he)))} ${hi} · תחתית: ${esc(andJ(Fl.map(m=>m.he)))} ${lo}</small></a>`;}
+  /* a month that has just ended: its summary, until the next gameweek is closed */
+  let mon='';try{const c=D.current,ph=c&&phaseOf(c);if(ph&&c===ph[2]&&ph[2]>ph[1]){const T=monthTable(ph,c),w=T.filter(z=>z.v===T[0].v),n=T.filter(z=>z.v===(T.find(y=>y.v<T[0].v)||{}).v);
+    mon=`<a class="hmprev hmmon" href="#gw${c}-final" data-hmjump="f-month"><span class="hmnk">סיכום ${esc(ph[0])}</span><b>${esc(andJ(w.map(z=>z.m.he)))} ${plV(w.length,'אלוף','אלופי')} ${esc(ph[0])} עם ${T[0].v}</b><small>${n.length?`אחריו ${esc(andJ(n.map(z=>z.m.he)))} עם ${n[0].v} · `:''}לטבלה ולתמונה של החודש ←</small></a>`;}}catch(e){console.warn(e);}
   let pulse='';try{const c=D.current;if(c>=3&&c<38){const od=oddsAt(c),W=[...od].sort((a,b)=>b.w-a.w),Lw=[...od].sort((a,b)=>b.l-a.l),p=x=>x<0.01?'<1%':Math.round(x*100)+'%',ml=monthLine(c);
     pulse=`<a class="hmpulse" href="#season"><span><b>אליפות:</b> ${W.slice(0,2).map(x=>`${esc(x.m.he)} ${p(x.w)}`).join(' · ')}</span><span><b>הבור:</b> ${esc(Lw[0].m.he)} ${p(Lw[0].l)}</span>${ml?`<span>${esc(ml)}</span>`:''}</a>`;}}catch(e){}
   $('view').innerHTML=`<section class="band hm"><div class="in">
     <div class="hmhero">${hero}<div class="hmact">${shareRow('')}<a class="btn ghost hmgo" href="${stage}">${H.k==='pre'?'לכל ההכנות למחזור':H.k==='final'?'לסיכום המלא':'לדף המחזור'} ←</a></div><p class="status" id="st" role="status"></p></div>
     ${side}
+    ${mon}
     ${tb}
     ${pulse}
     ${cd?`<h2 class="hmh2">שווה לשים לב</h2><div class="hmcs">${cd}</div>`:''}
@@ -2858,7 +2862,7 @@ function monthCards(ph){const ms=MG(),GWS=[];for(let q=ph[1];q<=ph[2];q++)GWS.pu
   {const c=top(ms.map(m=>({m,v:sum(GWS.map(q=>capPts(m.id,q)))})),z=>z.v);C.push({n:String(c.v),t:`${andJ(c.W.map(z=>z.m.he))}: הכי הרבה מהסרט`,s:'נקודות קפטן בחודש',tone:'g'});}
   {const c=top(ms.map(m=>({m,v:sum(GWS.map(q=>md(m.id).cr[q-1]||0))})),z=>z.v);if(c.v>0)C.push({n:String(c.v),t:`${andJ(c.W.map(z=>z.m.he))} ${plV(c.W.length,'שרף','שרפו')} על הסרט`,s:'נקודות שהלכו על קפטן לא נכון',tone:'b'});}
   {const c=top(ms.map(m=>({m,v:sum(GWS.map(q=>md(m.id).d[q-1]&&md(m.id).d[q-1].chip==='bboost'?0:md(m.id).bench[q-1]))})),z=>z.v);if(c.v>0)C.push({n:String(c.v),t:`${andJ(c.W.map(z=>z.m.he))} ${plV(c.W.length,'שכח','שכחו')} על הספסל`,s:'נקודות על הספסל בחודש',tone:'b'});}
-  {const p0=m=>ph[1]>1?posAt(ph[1]-1,m.id):null,last=Math.min(ph[2],D.current);if(ph[1]>1){const c=top(ms.map(m=>({m,v:p0(m)-posAt(last,m.id),a:p0(m),b:posAt(last,m.id)})),z=>z.v);if(c.v>0)C.push({n:`▲${c.v}`,t:`${andJ(c.W.map(z=>z.m.he))} ${plV(c.W.length,'טיפס','טיפסו')} בטבלה`,s:c.W.length===1?`ממקום ${c.W[0].a} למקום ${c.W[0].b}`:'',tone:'g'});}}
+  {const p0=m=>ph[1]>1?posAt(ph[1]-1,m.id):null,last=Math.min(ph[2],D.current);if(ph[1]>1){const c=top(ms.map(m=>({m,v:p0(m)-posAt(last,m.id),a:p0(m),b:posAt(last,m.id)})),z=>z.v);if(c.v>1)C.push({n:`▲${c.v}`,t:`${andJ(c.W.map(z=>z.m.he))} ${plV(c.W.length,'טיפס','טיפסו')} בטבלה`,s:c.W.length===1?`ממקום ${c.W[0].a} למקום ${c.W[0].b}`:'',tone:'g'});else{const w=top(ms.map(m=>({m,a:md(m.id).orank[ph[1]-2],b:md(m.id).orank[last-1]})).filter(z=>z.a&&z.b),z=>z.a-z.b),sh=v=>v>=1e6?(v/1e6).toFixed(2)+'M':Math.round(v/1e3)+'K';if(w.W.length&&w.v>0)C.push({n:`▲${sh(w.v)}`,t:`${andJ(w.W.map(z=>z.m.he))} ${plV(w.W.length,'טיפס','טיפסו')} הכי הרבה בדירוג העולמי`,s:w.W.length===1?`מ-${sh(w.W[0].a)} ל-${sh(w.W[0].b)}`:'',tone:'g'});}}}
   return C.slice(0,4);}
 function posterMonthCard(g,ph){
   const M=monthFacts(ph),ms=MG(),N=ms.length,{HB}=FK,W=1080,SC=2,R0=W-54,L0=54,CW=W-108;
@@ -2883,7 +2887,7 @@ function posterMonthCard(g,ph){
     [[la,GRN,`הליגה ${la.toFixed(1)}`],[wa,'rgba(255,255,255,.5)',`העולם ${wa}`]].forEach(([v,c,lab],q)=>{const yy=y+12+q*24,w=bw*v/mx;rr(bx,yy,w,16,8,c);t(lab,bx+w+10,yy+15,F(800,21),q?soft:GRN,'left');});y+=hAv+G;}
   /* the kings of each gameweek */
   {const n=M.kings.length,kw=(CW-(n-1)*12)/n;M.kings.forEach((k,q)=>{const X=R0-(q+1)*kw-q*12;rr(X,y,kw,hK,20,'rgba(255,212,0,.10)');
-    t(`מחזור ${k.q}`,X+kw/2,y+34,F(700,22),soft,'center');const nmS=k.who.map(m=>m.he).join(', ');t(fit(nmS,F(900,30),kw-24),X+kw/2,y+78,F(900,30),ink,'center');t(String(k.hi),X+kw/2,y+120,F(900,34),GOLD,'center','ltr');});
+    t(`מחזור ${k.q}`,X+kw/2,y+34,F(700,22),soft,'center');const nm=k.who.map(m=>m.he),one=nm.join(', ');if(fkTw(one,F(900,30))<=kw-16)t(one,X+kw/2,y+78,F(900,30),ink,'center');else{const h=Math.ceil(nm.length/2),L=[nm.slice(0,h).join(', ')+(nm.length>1?',':''),nm.slice(h).join(', ')].filter(Boolean);let fs=24;while(fs>12&&L.some(l=>fkTw(l,F(900,fs))>kw-12))fs--;L.forEach((l,q2)=>t(l,X+kw/2,y+62+q2*25,F(900,fs),ink,'center'));}t(String(k.hi),X+kw/2,y+120,F(900,34),GOLD,'center','ltr');});
     y+=hK+G;}
   /* the month table */
   {sect(`הטבלה של ${ph[0]}`,y+26,'נקודות בחודש · בקטן: מחזור אחר מחזור');y+=46;
@@ -3410,8 +3414,8 @@ function posterFinalCard(g){
 /* the opening headline when nobody wrote one: chips and hits first, then the captains, then the wildest bet */
 function openHead(g){const P=D.gw[g].preview,E=eoModel(g),ms=MG(),N=ms.length,heI=id=>(ms.find(m=>String(m.id)===String(id))||{}).he||'';if(!P.autoHead||!E)return HEn(P.headline||'');
   const caps=[...E.caps].sort((a,c)=>c.cap.length-a.cap.length),cs=caps.length===1?`כולם על ${HEn(caps[0].name)}`:caps.find(c=>c.cap.length===1&&caps[0].cap.length>=N-2)?(()=>{const z=caps.find(c=>c.cap.length===1);return `${z.cap[0].he} הלך לבד עם ${HEn(z.name)}`;})():`${caps[0].cap.length} על ${HEn(caps[0].name)}, ${caps.slice(1).map(c=>`${c.cap.length===1?'אחד':c.cap.length} על ${HEn(c.name)}`).join(', ')}`;
-  const ch=Object.entries(P.chips||{}),hit=Object.entries(P.hits||{}),CHV={bboost:"שלף בנץ' בוסט",'3xc':'שלף טריפל קפטן',freehit:'שלף פרי היט',wildcard:'שלף וויילדקארד'};
-  const lead=ch.length?`${andJ(ch.map(([id,c])=>`${heI(id)} ${CHV[c]||'שלף צ\'יפ'}`))}`:hit.length?`${andJ(hit.map(([id,h])=>heI(id)))} ${hit.length>1?'לקחו':'לקח'} מינוס`:'';
+  const ch=Object.entries(P.chips||{}),hit=Object.entries(P.hits||{}),byC={};ch.forEach(([id,c])=>(byC[c]=byC[c]||[]).push(heI(id)));
+  const lead=ch.length?`${andJ(Object.entries(byC).map(([c,w])=>`${andJ(w)} ${w.length>1?'שלפו':'שלף'} ${CHIP[c]||'צ\'יפ'}`))}`:hit.length?`${andJ(hit.map(([id,h])=>heI(id)))} ${hit.length>1?'לקחו':'לקח'} מינוס`:'';
   if(lead)return caps.length>2?lead:`${lead}, ו${cs}`;
   const d=(P.diffs||[]).slice().sort((a,c)=>a[6]-c[6])[0];return d&&caps.length===1?`${cs}, ו${heI(d[1])} מהמר על ${d[0]}`:cs;}
 function openNum(g){const P=D.gw[g].preview,E=eoModel(g),ms=MG(),N=ms.length,C=[],b=g-1,heI=id=>(ms.find(m=>String(m.id)===String(id))||{}).he||'';
@@ -3434,6 +3438,7 @@ function openNum(g){const P=D.gw[g].preview,E=eoModel(g),ms=MG(),N=ms.length,C=[
   if(P.diffs&&P.diffs.length){const lo=Math.min(...P.diffs.map(d=>d[6])),W=P.diffs.filter(d=>d[6]===lo);
     C.push({k:'diff',n:`${lo}%`,t:`${W.map(d=>`${d[0]} של ${heI(d[1])}`).join(', ')}, ${W.length>1?'הדיפרנשלים הכי פרועים':'הדיפרנשל הכי פרוע'}`,s:`רק ${lo}% מהעולם ${W.length>1?'מחזיקים בהם':'מחזיקים בו'}. אומץ או טירוף`,tone:'g'});
     const cnt={};P.diffs.forEach(d=>cnt[d[1]]=(cnt[d[1]]||0)+1);const mx=Math.max(...Object.values(cnt)),who=Object.keys(cnt).filter(k=>cnt[k]===mx);
+    if(mx>=3&&who.length===1&&W.every(d=>String(d[1])===String(who[0])))C.splice(C.findIndex(c=>c.k==='diff'),1);
     if(mx>=3)C.push({k:'uniq',n:String(mx),t:who.length===1?`שחקנים ש${heI(who[0])} פותח איתם ואף אחד אחר לא`:`${andJ(who.map(heI))}: לכל אחד ${mx} שחקנים שאף אחד אחר לא נוגע בהם`,s:who.length===1?P.diffs.filter(d=>String(d[1])===String(who[0])).map(d=>d[0]).join(', '):'',tone:'n'});}
   {const PR=[];ms.forEach((a,i)=>ms.slice(i+1).forEach(c=>PR.push([a,c,E.pl.filter(p=>p.st.some(m=>m.id===a.id)&&p.st.some(m=>m.id===c.id)).length])));
     if(PR.length){const hi=Math.max(...PR.map(z=>z[2])),lo=Math.min(...PR.map(z=>z[2])),Hh=PR.filter(z=>z[2]===hi),Lo=PR.filter(z=>z[2]===lo),nm=L=>L.map(z=>`${z[0].he} ו${z[1].he}`).join(', ');
@@ -3449,7 +3454,7 @@ function openNum(g){const P=D.gw[g].preview,E=eoModel(g),ms=MG(),N=ms.length,C=[
     const tch=Object.entries(T.ch||{}),lch=Object.entries(P.chips||{});
     if(tch.length||lch.length)C.push({k:'tchip',n:`${sum(tch.map(z=>z[1]))}%`.replace(/^(\d+)%$/,(a,b)=>`${pc(+b)}%`),t:tch.length?`מהטופ 100 הפעילו צ'יפ: ${tch.map(([c,k])=>`${CHIP[c]||c} ${pc(k)}%`).join(', ')}`:`אף אחד מהטופ 100 לא הפעיל צ'יפ`,s:`אצלנו: ${lch.length?lch.map(([id,c])=>`${heI(id)}, ${CHIP[c]||c}`).join(' · '):'אף אחד'}`,tone:'n'});}
   const ORD=['cap','chip','hit','tcap','pred','duel','six','diff','uniq','tchip','sim','dif','tr'];
-  const hd=openHead(g);return C.filter(c=>!hd.includes(c.t)).sort((a,c)=>ORD.indexOf(a.k)-ORD.indexOf(c.k));}
+  const hd=openHead(g);return C.filter(c=>!hd.includes(c.t)&&!(c.k==='chip'&&P.autoHead)).sort((a,c)=>ORD.indexOf(a.k)-ORD.indexOf(c.k));}
 /* during the matches: what already moved the league */
 function liveNum(g){const L=liveData(g),R=L.M.rows,ms=MG(),C=[],V=L.done;
   const nowTop=R.filter(r=>r.pos===1||r.top),was=R.filter(r=>r.prev===1);
@@ -3526,7 +3531,7 @@ function posterOpenNum(g){const Pv=D.gw[g].preview,E=eoModel(g);if(!E)return pos
   const box=M?{lab:'המשחק של המחזור',tone:'n',title:`${M.home} נגד ${M.away}${M.when?` · ${M.when}`:''}`,lines:[M.own.slice(0,5).map(p=>`${p.name} ${p.st.length}/${E.N}`).join(' · '),[M.up.v>0.4?`${M.up.m.he} ${plV(M.up.n,'הכי מרוויח','הכי מרוויחים')} ממנו`:'',M.dn.v<-0.4?`${M.dn.m.he} ${plV(M.dn.n,'הכי חשוף','הכי חשופים')}`:''].filter(Boolean).join(' · ')].filter(Boolean)}:null;
   const K=(D.gw[g].kick||[]).filter(k=>k[2]).sort((a,c)=>Date.parse(a[2])-Date.parse(c[2]))[0];
   const hd=openHead(g),saysCap=caps.length===1&&hd.includes(HEn(caps[0].name));
-  return posterNum({top:`פסיכו פאנטזי · מחזור ${g} · אחרי הדדליין`,head:hd,band:saysCap?null:band,cards:hd.includes('שלף')?C.map(c=>/^אצלנו: /.test(c.s||'')?{...c,s:''}:c):C,ctitle:'המספרים של הפתיחה',box,
+  return posterNum({top:`פסיכו פאנטזי · מחזור ${g} · אחרי הדדליין`,head:hd,band:saysCap?null:band,cards:/של[ףפ]/.test(hd)?C.map(c=>/^אצלנו: /.test(c.s||'')?{...c,s:''}:c):C,ctitle:'המספרים של הפתיחה',box,
     foot:[K&&Date.parse(K[2])>Date.now()?`שריקת פתיחה: ${K[0]}–${K[1]} · ${new Date(K[2]).toLocaleString('he-IL',{weekday:'long',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jerusalem'})}`:'']});}
 function posterLiveNum(g){const L=liveData(g),{M,F}=L,FS=[...F].sort((a,b)=>a.t-b.t),nxt=FS.find(f=>f.st===1)||FS.find(f=>f.st===0);
   const capLeft=r=>r.cap&&F.some(f=>(f.h===r.cap.team||f.a===r.cap.team)&&f.st<2);
